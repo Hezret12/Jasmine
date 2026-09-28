@@ -1,0 +1,56 @@
+import type { DashboardOverview } from "@/features/dashboard/types";
+
+export const mockDashboard: DashboardOverview = {
+  stats: {
+    totalUsers: { value: 12_846, change: 8.2 },
+    totalProducts: { value: 1_294, change: 3.1 },
+    totalOrders: { value: 3_571, change: 12.6 },
+    revenue: { value: 284_392, change: -2.4 },
+  },
+  revenue: [
+    { month: "Oct", revenue: 182_400, previous: 151_200 },
+    { month: "Nov", revenue: 214_900, previous: 176_300 },
+    { month: "Dec", revenue: 268_300, previous: 221_800 },
+    { month: "Jan", revenue: 196_100, previous: 170_400 },
+    { month: "Feb", revenue: 204_700, previous: 168_900 },
+    { month: "Mar", revenue: 231_500, previous: 189_200 },
+    { month: "Apr", revenue: 242_800, previous: 198_600 },
+    { month: "May", revenue: 259_300, previous: 214_100 },
+    { month: "Jun", revenue: 251_900, previous: 220_700 },
+    { month: "Jul", revenue: 276_400, previous: 232_500 },
+    { month: "Aug", revenue: 291_400, previous: 241_300 },
+    { month: "Sep", revenue: 284_392, previous: 238_900 },
+  ],
+  orders: [
+    { day: "Mon", orders: 482, returns: 21 },
+    { day: "Tue", orders: 518, returns: 18 },
+    { day: "Wed", orders: 564, returns: 26 },
+    { day: "Thu", orders: 497, returns: 19 },
+    { day: "Fri", orders: 623, returns: 31 },
+    { day: "Sat", orders: 701, returns: 34 },
+    { day: "Sun", orders: 586, returns: 22 },
+  ],
+  userGrowth: [
+    { month: "Apr", newUsers: 812, activeUsers: 7_420 },
+    { month: "May", newUsers: 934, activeUsers: 7_980 },
+    { month: "Jun", newUsers: 1_021, activeUsers: 8_610 },
+    { month: "Jul", newUsers: 1_186, activeUsers: 9_340 },
+    { month: "Aug", newUsers: 1_302, activeUsers: 10_120 },
+    { month: "Sep", newUsers: 1_418, activeUsers: 10_960 },
+  ],
+  activity: [
+    { id: "a1", type: "order", actor: "Priya Raman", message: "placed order #ORD-10482", meta: "$1,284.00", date: "2026-09-28T09:42:00Z" },
+    { id: "a2", type: "product", actor: "Marcus Chen", message: "updated stock for Aero Wireless Headphones", meta: "+120 units", date: "2026-09-28T09:10:00Z" },
+    { id: "a3", type: "user", actor: "Sofia Alvarez", message: "joined as Manager", date: "2026-09-28T08:31:00Z" },
+    { id: "a4", type: "refund", actor: "Olivia Bennett", message: "refunded order #ORD-10461", meta: "$89.90", date: "2026-09-27T17:55:00Z" },
+    { id: "a5", type: "order", actor: "Kenji Tanaka", message: "placed order #ORD-10479", meta: "$342.50", date: "2026-09-27T16:12:00Z" },
+    { id: "a6", type: "product", actor: "Hannah Novak", message: "published Linen Lounge Set", date: "2026-09-27T14:03:00Z" },
+  ],
+  topProducts: [
+    { id: "prd_001", name: "Aero Wireless Headphones", category: "electronics", unitsSold: 1_284, revenue: 256_672 },
+    { id: "prd_011", name: "Linen Lounge Set", category: "apparel", unitsSold: 964, revenue: 124_356 },
+    { id: "prd_039", name: "Trail Running Shoes", category: "sports", unitsSold: 812, revenue: 113_680 },
+    { id: "prd_021", name: "Stoneware Dinner Set", category: "home", unitsSold: 604, revenue: 72_480 },
+    { id: "prd_031", name: "Hydrating Face Serum", category: "beauty", unitsSold: 1_530, revenue: 58_140 },
+  ],
+};
