@@ -1,73 +1,59 @@
 import { createRandom } from "@/lib/mock";
+import { mockFlavors } from "@/features/catalog/mockData";
 import { getInventoryStatus } from "@/features/products/constants";
-import type { Product, ProductCategory, ProductStatus } from "@/features/products/types";
+import type { Product, ProductStatus } from "@/features/products/types";
 
-const CATALOG: Record<ProductCategory, { names: string[]; price: [number, number]; description: string }> = {
-  electronics: {
-    names: ["Aero Wireless Headphones", "Pulse Smart Speaker", "Nova USB-C Hub", "Orbit Charging Dock", "Lumen Desk Lamp Pro", "Echo Earbuds Mini", "Vector Mechanical Keyboard", "Halo Webcam 4K", "Drift Portable SSD 1TB", "Beam Projector Mini"],
-    price: [39, 349],
-    description: "Premium build quality with a clean, minimal design. Includes a 2-year warranty and free firmware updates.",
-  },
-  apparel: {
-    names: ["Linen Lounge Set", "Merino Crew Sweater", "Everyday Oxford Shirt", "Relaxed Chino Pant", "Organic Cotton Tee", "Quilted Field Jacket", "Wool Blend Overcoat", "Heavyweight Hoodie", "Pleated Midi Skirt", "Ribbed Knit Cardigan"],
-    price: [24, 289],
-    description: "Responsibly sourced materials and a relaxed fit designed for everyday wear. Machine washable.",
-  },
-  home: {
-    names: ["Stoneware Dinner Set", "Oak Serving Board", "Linen Duvet Cover", "Ceramic Pour-Over Set", "Woven Throw Blanket", "Glass Carafe", "Terracotta Planter", "Cast Iron Skillet", "Scented Soy Candle", "Bamboo Bath Towels"],
-    price: [18, 219],
-    description: "Thoughtfully crafted pieces for the modern home, made in small batches by independent studios.",
-  },
-  beauty: {
-    names: ["Hydrating Face Serum", "Daily Mineral SPF 50", "Botanical Cleansing Oil", "Repair Night Cream", "Vitamin C Brightening Drops", "Clay Detox Mask", "Rosewater Toner", "Lip Treatment Balm"],
-    price: [14, 96],
-    description: "Clean, dermatologist-tested formula. Vegan, cruelty-free and suitable for sensitive skin.",
-  },
-  sports: {
-    names: ["Trail Running Shoes", "Performance Yoga Mat", "Insulated Water Bottle", "Adjustable Dumbbell Set", "Resistance Band Kit", "Cycling Rain Jacket", "Hiking Daypack 24L", "Foam Recovery Roller"],
-    price: [19, 399],
-    description: "Built for performance and durability. Tested by athletes in real-world conditions.",
-  },
-  accessories: {
-    names: ["Leather Card Wallet", "Minimal Steel Watch", "Canvas Weekender Bag", "Polarized Sunglasses", "Silk Square Scarf", "Everyday Tote", "Leather Belt Classic", "Travel Tech Pouch"],
-    price: [22, 259],
-    description: "Timeless accessories made from premium materials, designed to last for years.",
-  },
+/** English descriptions for the admin (the public site uses the localized catalog copy). */
+const DESCRIPTIONS: Record<string, string> = {
+  "gara-lemon": "Classic iced black tea with a bright citrus accent. Deep, full-bodied taste with a refreshing lemon note.",
+  "forest-berries": "A juicy mix of blueberry, blackberry and raspberry with a light tartness and natural sweetness.",
+  "green-mint": "Light, invigorating green tea with the aroma of fresh mint. Ideal for a hot day.",
+  "green-lemon": "Delicate green tea with citrus freshness and a bright lemon finish.",
+  pomegranate: "Ruby-coloured tea with the rich taste of ripe pomegranate — pleasantly tart and sweet.",
+  "gara-mint": "Refreshing black tea with cool mint and a long, minty aftertaste.",
+  peach: "Sweet aroma of ripe peach with a velvety, mellow fruit character.",
 };
 
-const STATUS_WEIGHTS: ProductStatus[] = ["active", "active", "active", "active", "active", "draft", "archived"];
+/** Every flavour is sold as a single bottle and as a wholesale case. */
+const FORMATS = [
+  { suffix: "500 ml", code: "500", unitsPerPack: 1, stock: [900, 4800] },
+  { suffix: "Case of 12 × 500 ml", code: "C12", unitsPerPack: 12, stock: [0, 420] },
+] as const;
+
+const STATUS_WEIGHTS: ProductStatus[] = ["active", "active", "active", "active", "active", "active", "draft", "archived"];
+const LOW_STOCK_THRESHOLD = 60;
 
 function generateProducts(): Product[] {
   const random = createRandom(7);
   const products: Product[] = [];
 
-  (Object.keys(CATALOG) as ProductCategory[]).forEach((category, categoryIndex) => {
-    const { names, price: [min, max], description } = CATALOG[category];
-    names.forEach((name, index) => {
-      const price = random.int(min, max) + (random.next() > 0.5 ? 0.99 : 0);
-      const stockRoll = random.next();
-      const stock = stockRoll < 0.1 ? 0 : stockRoll < 0.25 ? random.int(1, 9) : random.int(12, 480);
-      const lowStockThreshold = 10;
-      const createdMonth = random.int(1, 8);
+  mockFlavors.forEach((flavor, flavorIndex) => {
+    const bottlePrice = random.int(8, 12) + (random.next() > 0.5 ? 0.5 : 0);
+
+    FORMATS.forEach((format) => {
+      const price = Math.round(bottlePrice * format.unitsPerPack * (format.unitsPerPack > 1 ? 0.9 : 1) * 100) / 100;
+      const stock = random.next() < 0.15 ? random.int(0, LOW_STOCK_THRESHOLD) : random.int(format.stock[0], format.stock[1]);
       const number = products.length + 1;
 
       products.push({
         id: `prd_${String(number).padStart(3, "0")}`,
-        name,
-        sku: `${category.slice(0, 3).toUpperCase()}-${String(1000 + categoryIndex * 100 + index)}`,
-        description,
-        category,
-        status: random.pick(STATUS_WEIGHTS),
+        name: `${flavor.name} · ${format.suffix}`,
+        sku: `JSM-${flavor.slug.replace(/-/g, "").slice(0, 4).toUpperCase()}-${format.code}`,
+        description: DESCRIPTIONS[flavor.slug] ?? "",
+        category: flavor.category,
+        // The newest flavour is always live; the rest get a realistic mix.
+        status: flavor.slug === "peach" ? "active" : random.pick(STATUS_WEIGHTS),
+        image: flavor.image,
         price,
-        compareAtPrice: random.next() > 0.7 ? Math.round(price * 1.25) : null,
-        cost: Math.round(price * 0.45 * 100) / 100,
+        compareAtPrice: random.next() > 0.75 ? Math.round(price * 1.15) : null,
+        cost: Math.round(price * 0.48 * 100) / 100,
         stock,
-        lowStockThreshold,
-        inventoryStatus: getInventoryStatus({ stock, lowStockThreshold }),
+        lowStockThreshold: LOW_STOCK_THRESHOLD,
+        inventoryStatus: getInventoryStatus({ stock, lowStockThreshold: LOW_STOCK_THRESHOLD }),
         trackInventory: true,
-        featured: random.next() > 0.8,
-        unitsSold: random.int(12, 2400),
-        createdAt: `2026-0${createdMonth}-${String(random.int(1, 28)).padStart(2, "0")}T10:00:00Z`,
+        featured: flavorIndex < 3 && format.unitsPerPack === 1,
+        unitsSold: random.int(1200, 18_000) / (format.unitsPerPack > 1 ? 6 : 1) | 0,
+        createdAt: `2026-0${random.int(1, 8)}-${String(random.int(1, 28)).padStart(2, "0")}T10:00:00Z`,
         updatedAt: `2026-09-${String(random.int(1, 28)).padStart(2, "0")}T${String(random.int(8, 19)).padStart(2, "0")}:30:00Z`,
       });
     });
