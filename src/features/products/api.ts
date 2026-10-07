@@ -23,6 +23,7 @@ function toProduct(values: ProductFormValues, base?: Product): Product {
     description: values.description,
     category: values.category,
     status: values.status,
+    image: base?.image ?? null,
     price: values.price,
     compareAtPrice: values.compareAtPrice ?? null,
     cost: values.cost ?? null,

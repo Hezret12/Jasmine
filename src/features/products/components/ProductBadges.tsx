@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { cn } from "@/lib/utils";
 import { formatNumber } from "@/lib/format";
 import { StatusBadge } from "@/components/shared/StatusBadge";
@@ -8,9 +10,18 @@ export function ProductStatusBadge({ status }: { status: ProductStatus }) {
   return <StatusBadge status={status} config={PRODUCT_STATUS_CONFIG} />;
 }
 
-/** Placeholder thumbnail (category icon on a tinted tile) until product images exist. */
-export function ProductThumb({ category, className }: { category: ProductCategory; className?: string }) {
+/** Product photo, or the category icon on a tinted tile when there is none. */
+export function ProductThumb({ category, image, className }: { category: ProductCategory; image?: string | null; className?: string }) {
   const { icon: Icon, className: tint } = PRODUCT_CATEGORY_META[category];
+
+  if (image) {
+    return (
+      <span className={cn("relative block size-10 shrink-0 overflow-hidden rounded-lg border bg-muted", className)}>
+        <Image src={image} alt="" fill sizes="128px" className="object-cover" />
+      </span>
+    );
+  }
+
   return (
     <span className={cn("grid size-10 shrink-0 place-items-center rounded-lg border border-black/5", tint, className)}>
       <Icon className="size-[45%]" strokeWidth={1.75} />
@@ -18,10 +29,10 @@ export function ProductThumb({ category, className }: { category: ProductCategor
   );
 }
 
-export function ProductIdentity({ product }: { product: Pick<Product, "name" | "sku" | "category"> }) {
+export function ProductIdentity({ product }: { product: Pick<Product, "name" | "sku" | "category" | "image"> }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <ProductThumb category={product.category} />
+      <ProductThumb category={product.category} image={product.image} />
       <div className="grid min-w-0 leading-tight">
         <span className="truncate font-medium">{product.name}</span>
         <span className="truncate font-mono text-xs text-muted-foreground">{product.sku}</span>

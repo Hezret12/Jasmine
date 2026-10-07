@@ -166,7 +166,7 @@ export function ProductDetailsView({ id }: { id: string }) {
         <div className="grid gap-6 lg:col-span-2">
           <Card>
             <CardContent className="flex flex-col gap-5 sm:flex-row">
-              <ProductThumb category={product.category} className="size-28 rounded-xl sm:size-32" />
+              <ProductThumb category={product.category} image={product.image} className="size-28 rounded-xl sm:size-32" />
               <div className="grid content-start gap-2">
                 <h2 className="text-h3">Description</h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">{product.description || "No description yet."}</p>

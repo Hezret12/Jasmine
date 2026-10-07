@@ -78,7 +78,7 @@ export function ProductForm({ mode, defaultValues, onSubmit, onCancel }: Product
                   <FormItem>
                     <FormLabel>Product name</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g. Aero Wireless Headphones" {...field} />
+                      <Input placeholder="e.g. Sowuk Gara Çaý · 500 ml" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

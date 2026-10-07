@@ -80,7 +80,7 @@ export function RecentOrders({ className }: { className?: string }) {
     <Card className={cn("overflow-hidden", className)}>
       <CardHeader className="border-b">
         <CardTitle>Recent orders</CardTitle>
-        <CardDescription>Latest orders across all channels</CardDescription>
+        <CardDescription>Latest orders from distributors and retail partners</CardDescription>
         <CardAction>
           <Button asChild variant="ghost" size="sm">
             <Link href="/admin/orders">
@@ -118,12 +118,12 @@ export function TopProducts({ items, isLoading, className }: { items?: Dashboard
           : items.map((item) => (
               <Link key={item.id} href={`/admin/products/${item.id}`} className="group grid gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
                 <div className="flex items-center gap-3">
-                  <ProductThumb category={item.category} className="size-9" />
+                  <ProductThumb category={item.category} image={item.image} className="size-9" />
                   <div className="grid min-w-0 flex-1 leading-tight">
                     <span className="truncate text-sm font-medium group-hover:text-primary">{item.name}</span>
                     <span className="text-xs text-muted-foreground">{formatNumber(item.unitsSold)} sold</span>
                   </div>
-                  <span className="text-sm font-medium tabular-nums">${formatCompactNumber(item.revenue)}</span>
+                  <span className="text-sm font-medium tabular-nums">{formatCurrency(item.revenue, { notation: "compact", maximumFractionDigits: 1 })}</span>
                 </div>
                 <div className="h-1 overflow-hidden rounded-full bg-muted">
                   <div className="h-full rounded-full bg-primary/70" style={{ width: `${(item.revenue / maxRevenue) * 100}%` }} />

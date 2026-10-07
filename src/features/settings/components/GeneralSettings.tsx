@@ -127,7 +127,7 @@ export function GeneralSettings() {
                     <FormLabel>Workspace URL</FormLabel>
                     <div className="flex">
                       <span className="inline-flex items-center rounded-l-md border border-r-0 bg-muted px-3 text-sm text-muted-foreground">
-                        jasmine.app/
+                        mizemez.com/
                       </span>
                       <FormControl>
                         <Input className="rounded-l-none" {...field} />

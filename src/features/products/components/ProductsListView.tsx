@@ -43,7 +43,7 @@ export function ProductsListView() {
     <div className="grid gap-6">
       <PageHeader
         title="Products"
-        description="Manage your catalog, pricing and inventory across every channel."
+        description="Manage the JASMÍN line-up, pricing and stock for every pack format."
         actions={
           <>
             <Button variant="outline" onClick={() => toast.info("Import is coming soon", { description: "CSV import will be available with the API." })}>

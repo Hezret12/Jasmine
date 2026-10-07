@@ -28,5 +28,5 @@ export interface DashboardOverview {
   orders: { day: string; orders: number; returns: number }[];
   userGrowth: { month: string; newUsers: number; activeUsers: number }[];
   activity: ActivityItem[];
-  topProducts: { id: string; name: string; category: ProductCategory; unitsSold: number; revenue: number }[];
+  topProducts: { id: string; name: string; category: ProductCategory; image: string | null; unitsSold: number; revenue: number }[];
 }

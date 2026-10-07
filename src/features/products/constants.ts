@@ -1,34 +1,22 @@
-import {
-  DumbbellIcon,
-  HeadphonesIcon,
-  LampIcon,
-  ShirtIcon,
-  SparklesIcon,
-  WatchIcon,
-  type LucideIcon,
-} from "lucide-react";
+import { CherryIcon, CitrusIcon, CupSodaIcon, LeafIcon, type LucideIcon } from "lucide-react";
 
 import type { Option } from "@/lib/types";
 import type { StatusConfig } from "@/components/shared/StatusBadge";
 import type { InventoryStatus, Product, ProductCategory, ProductStatus } from "@/features/products/types";
 
 export const PRODUCT_CATEGORY_OPTIONS: Option<ProductCategory>[] = [
-  { value: "electronics", label: "Electronics" },
-  { value: "apparel", label: "Apparel" },
-  { value: "home", label: "Home & Living" },
-  { value: "beauty", label: "Beauty" },
-  { value: "sports", label: "Sports" },
-  { value: "accessories", label: "Accessories" },
+  { value: "black_tea", label: "Black tea" },
+  { value: "green_tea", label: "Green tea" },
+  { value: "berry", label: "Berry" },
+  { value: "fruit", label: "Fruit" },
 ];
 
-/** Icon + token-based tint used for product thumbnails until real images exist. */
+/** Icon + token-based tint used as the thumbnail for products without a photo. */
 export const PRODUCT_CATEGORY_META: Record<ProductCategory, { icon: LucideIcon; className: string }> = {
-  electronics: { icon: HeadphonesIcon, className: "bg-chart-1/12 text-chart-1" },
-  apparel: { icon: ShirtIcon, className: "bg-chart-5/12 text-chart-5" },
-  home: { icon: LampIcon, className: "bg-chart-3/20 text-warning-foreground" },
-  beauty: { icon: SparklesIcon, className: "bg-chart-5/10 text-chart-5" },
-  sports: { icon: DumbbellIcon, className: "bg-chart-4/15 text-success" },
-  accessories: { icon: WatchIcon, className: "bg-chart-2/15 text-info" },
+  black_tea: { icon: CupSodaIcon, className: "bg-chart-1/12 text-chart-1" },
+  green_tea: { icon: LeafIcon, className: "bg-chart-2/15 text-success" },
+  berry: { icon: CherryIcon, className: "bg-chart-5/12 text-chart-5" },
+  fruit: { icon: CitrusIcon, className: "bg-chart-3/20 text-warning-foreground" },
 };
 
 export const PRODUCT_STATUS_OPTIONS: Option<ProductStatus>[] = [

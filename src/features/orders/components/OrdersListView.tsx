@@ -49,7 +49,7 @@ export function OrdersListView() {
     <div className="grid gap-6">
       <PageHeader
         title="Orders"
-        description="Track, fulfil and manage every order across your sales channels."
+        description="Track, fulfil and manage every order from distributors and retail partners."
         actions={
           <Button variant="outline" onClick={() => toast.success("Export started", { description: "We'll email you the CSV shortly." })}>
             <DownloadIcon />

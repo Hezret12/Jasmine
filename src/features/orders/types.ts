@@ -20,7 +20,7 @@ export interface Order {
   customerEmail: string;
   status: OrderStatus;
   paymentStatus: PaymentStatus;
-  channel: "Online store" | "Mobile app" | "Marketplace";
+  channel: "Distributor" | "Retail chain" | "HoReCa";
   items: OrderItem[];
   itemsCount: number;
   subtotal: number;

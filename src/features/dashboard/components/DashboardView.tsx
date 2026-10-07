@@ -32,7 +32,7 @@ export function DashboardView() {
     <div className="grid gap-6">
       <PageHeader
         title={`Welcome back, ${currentUser.name.split(" ")[0]}`}
-        description="Here's how your store is performing."
+        description="Here's how JASMÍN sales are performing."
         actions={
           <>
             <Select value={range} onValueChange={setRange}>

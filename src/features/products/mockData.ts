@@ -52,7 +52,7 @@ function generateProducts(): Product[] {
         inventoryStatus: getInventoryStatus({ stock, lowStockThreshold: LOW_STOCK_THRESHOLD }),
         trackInventory: true,
         featured: flavorIndex < 3 && format.unitsPerPack === 1,
-        unitsSold: random.int(1200, 18_000) / (format.unitsPerPack > 1 ? 6 : 1) | 0,
+        unitsSold: Math.round(random.int(1200, 18_000) / (format.unitsPerPack > 1 ? 6 : 1)),
         createdAt: `2026-0${random.int(1, 8)}-${String(random.int(1, 28)).padStart(2, "0")}T10:00:00Z`,
         updatedAt: `2026-09-${String(random.int(1, 28)).padStart(2, "0")}T${String(random.int(8, 19)).padStart(2, "0")}:30:00Z`,
       });

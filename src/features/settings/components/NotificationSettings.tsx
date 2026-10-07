@@ -26,7 +26,7 @@ const GROUPS: { title: string; items: { name: keyof NotificationSettingsValues; 
     title: "Workspace",
     items: [
       { name: "newTeamMembers", label: "Team changes", description: "When someone joins, leaves or changes role." },
-      { name: "productUpdates", label: "Product updates", description: "New features and improvements to Jasmine." },
+      { name: "productUpdates", label: "Product updates", description: "New features and improvements to the admin." },
       { name: "securityAlerts", label: "Security alerts", description: "Sign-ins from new devices and password changes." },
     ],
   },

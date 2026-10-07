@@ -7,15 +7,15 @@ const STATUS_WEIGHTS: OrderStatus[] = [
   "delivered", "delivered", "delivered", "delivered", "shipped", "shipped", "processing", "processing", "pending", "pending", "cancelled", "refunded",
 ];
 
-const CHANNELS: Order["channel"][] = ["Online store", "Online store", "Online store", "Mobile app", "Mobile app", "Marketplace"];
+const CHANNELS: Order["channel"][] = ["Distributor", "Distributor", "Distributor", "Retail chain", "Retail chain", "HoReCa"];
 
 const ADDRESSES = [
-  "221 Mission St, San Francisco, CA 94105",
-  "85 Broad St, New York, NY 10004",
-  "1100 Congress Ave, Austin, TX 78701",
-  "10 Queen Street Place, London EC4R 1BE",
-  "Torstraße 140, 10119 Berlin",
-  "88 Queens Quay W, Toronto, ON M5J 0B8",
+  "Tejen bazary, 12-nji bölüm, Änew",
+  "Türkmenbaşy köçesi 45, Balkanabat",
+  "Görogly köçesi 78, Daşoguz",
+  "Atamyrat Nyýazow köçesi 110, Türkmenabat",
+  "Magtymguly köçesi 23, Mary",
+  "Bitarap Türkmenistan şaýoly 204, Aşgabat",
 ];
 
 function paymentFor(status: OrderStatus, roll: number): PaymentStatus {
@@ -36,11 +36,11 @@ function generateOrders(count: number): Order[] {
     const lineCount = random.int(1, 3);
     const items: OrderItem[] = Array.from({ length: lineCount }, () => {
       const product = random.pick(products);
-      return { productId: product.id, name: product.name, sku: product.sku, quantity: random.int(1, 3), unitPrice: product.price };
+      return { productId: product.id, name: product.name, sku: product.sku, quantity: random.int(4, 40), unitPrice: product.price };
     });
     const subtotal = items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0);
-    const shipping = subtotal > 150 ? 0 : 9.9;
-    const tax = Math.round(subtotal * 0.08 * 100) / 100;
+    const shipping = subtotal > 1500 ? 0 : 45;
+    const tax = Math.round(subtotal * 0.15 * 100) / 100;
     // Newest first: spread orders back from Sep 28 over ~two months.
     const day = new Date(Date.UTC(2026, 8, 28, 20 - (index % 12), 5 + ((index * 13) % 50)));
     day.setUTCDate(day.getUTCDate() - Math.floor(index * 0.9));
