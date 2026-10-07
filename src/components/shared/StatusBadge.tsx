@@ -14,7 +14,7 @@ interface StatusBadgeProps<TStatus extends string> {
   className?: string;
 }
 
-/** Renders any feature status (user, product, order...) from a status → {label, variant} map. */
+/** Renders any feature status (user, product, article...) from a status → {label, variant} map. */
 export function StatusBadge<TStatus extends string>({ status, config, dot = true, className }: StatusBadgeProps<TStatus>) {
   const { label, variant } = config[status] ?? { label: status, variant: "neutral" };
   return (

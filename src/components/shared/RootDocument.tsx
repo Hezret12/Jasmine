@@ -1,3 +1,5 @@
+import "@/app/globals.css";
+
 import { fontVariables } from "@/lib/fonts";
 import { themeInitScript } from "@/lib/theme";
 import { Toaster } from "@/components/ui/sonner";
@@ -11,8 +13,10 @@ interface RootDocumentProps {
 
 /**
  * The `<html>` / `<body>` shell shared by every area of the app (public site,
- * auth, admin, 404). Each area renders it from its own layout so the document
- * language can follow the route.
+ * auth, admin, 404). Each area is its own root layout and renders this shell,
+ * so the document language follows the route (`/ru` → `lang="ru"`, …) and
+ * moving between areas or languages is a full page load: the shell and its
+ * inline theme script only ever render on the server.
  */
 export function RootDocument({ lang, children }: RootDocumentProps) {
   return (

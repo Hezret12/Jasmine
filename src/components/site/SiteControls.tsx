@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GlobeIcon, MoonIcon, PaletteIcon, SnowflakeIcon, SunIcon } from "lucide-react";
 
@@ -13,19 +12,26 @@ import { useTheme } from "@/hooks/use-theme";
 const pillClass =
   "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card/60 px-3 text-xs font-semibold tracking-widest whitespace-nowrap uppercase backdrop-blur-md transition-colors outline-none hover:border-primary/60 hover:bg-card focus-visible:ring-[3px] focus-visible:ring-ring/40";
 
-/** Links to the same page in the other language (a real link, so crawlers follow it). */
+/**
+ * Links to the same page in the other language.
+ *
+ * A plain `<a>` on purpose: the language is part of the document shell (`<html lang>`),
+ * which is rendered on the server together with the inline theme script. A full page
+ * load keeps that shell server-rendered; a client-side transition would rebuild it in
+ * the browser and drop the visitor's theme.
+ */
 export function LocaleSwitcher({ locale, label }: { locale: Locale; label: string }) {
   const pathname = usePathname();
   const next = locales.find((item) => item !== locale) ?? locale;
 
   return (
-    <Link href={switchLocalePath(pathname, next)} hrefLang={next} aria-label={`${label}: ${localeConfig[next].name}`} className={pillClass}>
+    <a href={switchLocalePath(pathname, next)} hrefLang={next} aria-label={`${label}: ${localeConfig[next].name}`} className={pillClass}>
       <GlobeIcon aria-hidden className="size-3.5 text-primary" />
       {localeConfig[locale].label}
       <span aria-hidden className="text-muted-foreground">
         / {localeConfig[next].label}
       </span>
-    </Link>
+    </a>
   );
 }
 

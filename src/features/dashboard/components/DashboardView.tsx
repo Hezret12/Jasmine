@@ -1,56 +1,41 @@
 "use client";
 
-import { useState } from "react";
-import { toast } from "sonner";
-import { DollarSignIcon, DownloadIcon, PackageIcon, ShoppingCartIcon, UsersIcon } from "lucide-react";
+import Link from "next/link";
+import { FileClockIcon, NewspaperIcon, PackageIcon, PenLineIcon, PlusIcon, UsersIcon } from "lucide-react";
 
-import { formatCurrency, formatNumber } from "@/lib/format";
+import { formatNumber } from "@/lib/format";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { StatCard, StatCardSkeleton } from "@/components/admin/StatCard";
 import { ErrorState } from "@/components/shared/ErrorState";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { currentUser } from "@/features/auth/mockData";
-import { ChartCardSkeleton, OrdersChart, RevenueChart, UserGrowthChart } from "@/features/dashboard/components/charts";
-import { RecentActivity, RecentOrders, TopProducts } from "@/features/dashboard/components/widgets";
+import { ChartCardSkeleton, VisitsChart } from "@/features/dashboard/components/VisitsChart";
+import { CatalogOverview, LatestNews, QuickActions, RecentActivity } from "@/features/dashboard/components/widgets";
 import { useDashboardOverview } from "@/features/dashboard/hooks";
 
-const RANGES = [
-  { value: "7d", label: "Last 7 days" },
-  { value: "30d", label: "Last 30 days" },
-  { value: "90d", label: "Last 90 days" },
-  { value: "12m", label: "Last 12 months" },
-];
-
 export function DashboardView() {
-  const [range, setRange] = useState("30d");
-  const { data, isLoading, error, refetch } = useDashboardOverview(range);
+  const { data, isLoading, error, refetch } = useDashboardOverview();
   const showSkeleton = isLoading && !data;
 
   return (
     <div className="grid gap-6">
       <PageHeader
         title={`Welcome back, ${currentUser.name.split(" ")[0]}`}
-        description="Here's how JASMÍN sales are performing."
+        description="Everything that is live on the JASMÍN website, at a glance."
         actions={
           <>
-            <Select value={range} onValueChange={setRange}>
-              <SelectTrigger className="w-40" aria-label="Date range">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent align="end">
-                {RANGES.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Button onClick={() => toast.success("Report is being generated", { description: "You'll get an email when it's ready." })}>
-              <DownloadIcon />
-              <span className="hidden sm:inline">Download report</span>
-              <span className="sm:hidden">Report</span>
+            <Button asChild variant="outline">
+              <Link href="/admin/products/create">
+                <PlusIcon />
+                Add product
+              </Link>
+            </Button>
+            <Button asChild>
+              <Link href="/admin/news/create">
+                <PenLineIcon />
+                New article
+              </Link>
             </Button>
           </>
         }
@@ -58,50 +43,34 @@ export function DashboardView() {
 
       {error ? (
         <Card>
-          <ErrorState description="We couldn't load your dashboard metrics." onRetry={refetch} />
+          <ErrorState description="We couldn't load the dashboard." onRetry={refetch} />
         </Card>
       ) : (
         <>
-          <section aria-label="Key metrics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <section aria-label="Content overview" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {showSkeleton || !data ? (
               [0, 1, 2, 3].map((key) => <StatCardSkeleton key={key} />)
             ) : (
               <>
-                <StatCard label="Total revenue" icon={DollarSignIcon} value={formatCurrency(data.stats.revenue.value, { maximumFractionDigits: 0 })} change={data.stats.revenue.change} />
-                <StatCard label="Total orders" icon={ShoppingCartIcon} value={formatNumber(data.stats.totalOrders.value)} change={data.stats.totalOrders.change} />
-                <StatCard label="Total users" icon={UsersIcon} value={formatNumber(data.stats.totalUsers.value)} change={data.stats.totalUsers.change} />
-                <StatCard label="Total products" icon={PackageIcon} value={formatNumber(data.stats.totalProducts.value)} change={data.stats.totalProducts.change} />
+                <StatCard label="Products in catalog" icon={PackageIcon} value={formatNumber(data.stats.publishedProducts)} />
+                <StatCard label="Published news" icon={NewspaperIcon} value={formatNumber(data.stats.publishedNews)} />
+                <StatCard label="Drafts" icon={FileClockIcon} value={formatNumber(data.stats.drafts)} />
+                <StatCard label="Team members" icon={UsersIcon} value={formatNumber(data.stats.teamMembers)} />
               </>
             )}
           </section>
 
           <div className="grid gap-6 xl:grid-cols-3">
-            {showSkeleton || !data ? (
-              <>
-                <ChartCardSkeleton className="xl:col-span-2" />
-                <ChartCardSkeleton />
-              </>
-            ) : (
-              <>
-                <RevenueChart data={data.revenue} className="xl:col-span-2" />
-                <OrdersChart data={data.orders} />
-              </>
-            )}
+            {showSkeleton || !data ? <ChartCardSkeleton className="xl:col-span-2" /> : <VisitsChart data={data.visits} className="xl:col-span-2" />}
+            <QuickActions />
           </div>
 
           <div className="grid gap-6 xl:grid-cols-3">
-            <RecentOrders className="xl:col-span-2" />
+            <LatestNews className="xl:col-span-2" />
             <RecentActivity items={data?.activity} isLoading={showSkeleton} />
           </div>
 
-          <div className="grid gap-6 xl:grid-cols-3">
-            {showSkeleton || !data ? (
-              <ChartCardSkeleton className="xl:col-span-2" />
-            ) : (
-              <UserGrowthChart data={data.userGrowth} className="xl:col-span-2" />
-            )}
-            <TopProducts items={data?.topProducts} isLoading={showSkeleton} />
-          </div>
+          <CatalogOverview />
         </>
       )}
     </div>

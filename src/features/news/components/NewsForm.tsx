@@ -5,6 +5,7 @@ import { useForm, useWatch, type Control } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { PUBLISH_STATUS_OPTIONS } from "@/lib/publish-status";
+import { slugify } from "@/lib/slug";
 import { FormActions } from "@/components/shared/FormActions";
 import { FormSection } from "@/components/shared/FormSection";
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { NEWS_COVER_OPTIONS } from "@/features/news/constants";
 import { newsFormSchema, type NewsFormValues } from "@/features/news/schemas";
-import { slugify, todayIsoDate } from "@/features/news/utils";
+import { todayIsoDate } from "@/features/news/utils";
 
 type FormControlType = Control<NewsFormValues>;
 

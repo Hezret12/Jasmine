@@ -2,7 +2,7 @@
 
 /**
  * Sheet — the project's drawer component (slides in from any edge).
- * Used for the mobile navigation and side panels such as order details.
+ * Used for the mobile navigation and side panels.
  */
 import * as React from "react";
 import { Dialog as SheetPrimitive } from "radix-ui";

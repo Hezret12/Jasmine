@@ -4,15 +4,16 @@ import { ArrowLeftIcon } from "lucide-react";
 
 import { defaultLocale, localizePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
+import { baseMetadata } from "@/lib/seo";
 import { Logo } from "@/components/shared/Logo";
 import { RootDocument } from "@/components/shared/RootDocument";
 
 const t = getDictionary(defaultLocale).notFound;
 
-export const metadata: Metadata = { title: t.title };
+export const metadata: Metadata = { ...baseMetadata, title: t.title };
 
-/** Global 404. Rendered outside every area layout, so it brings its own document shell. */
-export default function NotFound() {
+/** 404 for any URL that matches no route. Served without a layout, so it brings its own document shell. */
+export default function GlobalNotFound() {
   const homeHref = localizePath(defaultLocale);
 
   return (

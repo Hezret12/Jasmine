@@ -1,6 +1,6 @@
 # Mizemez Lezzet · JASMÍN — Frontend
 
-Production-quality **UI-only** frontend for the JASMÍN iced-tea brand by Mizemez Lezzet: a bilingual (RU / TK) public site, authentication screens and an admin dashboard. There's no backend yet. Every screen runs on centralized mock data through a thin API layer, so a real REST backend (e.g. Nest.js + PostgreSQL) can be connected later without rewriting pages.
+Production-quality **UI-only** frontend for the JASMÍN iced-tea brand by Mizemez Lezzet: a bilingual (RU / TK) public site, authentication screens and an admin that works as the site's content panel (products, news, site texts). There's no backend yet. Every screen runs on centralized mock data through a thin API layer, so a real REST backend (e.g. Nest.js + PostgreSQL) can be connected later without rewriting pages.
 
 ## Stack
 
@@ -29,11 +29,12 @@ npm run lint
 | Site    | `/` → `/ru`; `/{ru,tk}`, `/{ru,tk}/catalog`, `/about`, `/about-us`, `/news`, `/news/[slug]`, `/contacts` |
 | SEO     | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`             |
 | Auth    | `/login`, `/forgot-password`                                       |
-| Admin   | `/admin/dashboard`                                                 |
+| Admin   | `/admin/dashboard` |
+|         | `/admin/products`, `/admin/products/create`, `/admin/products/[slug]/edit` |
+|         | `/admin/news`, `/admin/news/create`, `/admin/news/[slug]/edit` |
+|         | `/admin/content?section=home|flavours|about|about-us|news|contacts|navigation|seo` |
 |         | `/admin/users`, `/admin/users/create`, `/admin/users/[id]`, `/admin/users/[id]/edit` |
-|         | `/admin/products`, `/admin/products/create`, `/admin/products/[id]`, `/admin/products/[id]/edit` |
-|         | `/admin/orders`                                                    |
-|         | `/admin/settings?tab=general\|profile\|notifications\|security\|billing` |
+|         | `/admin/settings?tab=general|profile|security` |
 
 ## Project structure
 
@@ -43,7 +44,7 @@ src/
 │   ├── [locale]/             # Public site, statically generated per language
 │   ├── (auth)/               # Split-screen auth layout
 │   ├── admin/                # Sidebar + header layout, loading & error boundaries
-│   ├── layout.tsx            # Metadata defaults (the <html> shell is `shared/RootDocument`)
+│   ├── global-not-found.tsx  # 404 (each area above is its own root layout)
 │   ├── sitemap.ts · robots.ts · manifest.ts
 │   └── globals.css           # ★ Design tokens
 ├── components/
@@ -63,8 +64,10 @@ src/
 │       ├── constants.ts      # Options, labels, status → badge mapping
 │       ├── types.ts
 │       └── mockData.ts
-│   (auth, products, orders, dashboard, settings, notifications follow the same shape;
-│    catalog, news, distributors and contact feed the public site)
+│   (auth, dashboard, settings follow the same shape)
+│   catalog/ · news/          # Shared by the public site and the admin (Products, News)
+│   content/                  # Site-content editor over the i18n dictionaries
+│   distributors/ · contact/  # Public site only
 ├── i18n/                     # ★ Locale config + RU / TK dictionaries (all public copy)
 ├── hooks/                    # Generic hooks (async data, table state, media query, theme…)
 ├── lib/                      # utils (cn), formatters, constants, api-client, mock helpers,
@@ -105,6 +108,21 @@ Full dark palette under `.dark`. The toggle (admin header, site header, auth scr
 - JSON-LD: `Organization` + `WebSite` (site layout), `BreadcrumbList` (inner pages), `ItemList` of `Product` (catalog) and `NewsArticle` (news).
 - Set `NEXT_PUBLIC_SITE_URL` to the production domain — it drives canonicals, the sitemap and structured data.
 - Admin and auth routes are `noindex` and disallowed in `robots.txt`.
+
+## Admin = content panel for the site
+
+The admin only manages what the public site shows — there is no ordering, pricing, payments or notifications.
+
+| Section | What it edits | Source shared with the site |
+| --- | --- | --- |
+| **Products** | Catalog flavours: name, category, photo, accent colour, texts in RU / TK, draft or published | `features/catalog` |
+| **News** | Articles in RU / TK with cover, date, URL, draft or published | `features/news` |
+| **Site content** | Every text on the site, RU and TK side by side, grouped by page | `src/i18n/dictionaries` via `features/content` |
+| **Users** | Team accounts with Admin / Editor / Viewer roles | `features/users` |
+
+Drafts never reach the public site: `getFlavors()` and `getNewsArticles()` return published items only.
+
+**While on mock data**, changes made in the admin live in the browser's memory: they show up across the admin (lists, dashboard counts) and reset on reload. The public pages are prerendered from the seed files, so they pick up admin edits once the API functions are backed by a real backend.
 
 ## Data flow & backend integration
 

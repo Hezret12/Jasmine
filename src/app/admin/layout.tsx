@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+
+import { baseMetadata, baseViewport } from "@/lib/seo";
 
 import { Header } from "@/components/admin/Header";
 import { MobileSidebar, Sidebar } from "@/components/admin/Sidebar";
@@ -6,9 +8,12 @@ import { SidebarProvider } from "@/components/admin/SidebarProvider";
 import { RootDocument } from "@/components/shared/RootDocument";
 
 export const metadata: Metadata = {
+  ...baseMetadata,
   title: { default: "Admin", template: "%s · Mizemez Admin" },
   robots: { index: false, follow: false },
 };
+
+export const viewport: Viewport = baseViewport;
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -2,11 +2,32 @@
  * SEO helpers for the public site: per-page metadata (canonical, hreflang,
  * Open Graph, Twitter) and schema.org JSON-LD builders.
  */
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import { siteConfig } from "@/config/site";
 import { defaultLocale, localeConfig, locales, localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
+
+/** Metadata defaults shared by every root layout (public site, auth, admin, 404). */
+export const baseMetadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: `${siteConfig.brand} — ${siteConfig.name}`,
+    template: `%s · ${siteConfig.name}`,
+  },
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  formatDetection: { telephone: false },
+};
+
+export const baseViewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1510" },
+  ],
+};
 
 export function absoluteUrl(path = "") {
   return `${siteConfig.url}${path}`;

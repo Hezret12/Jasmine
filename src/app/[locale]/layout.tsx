@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import { locales } from "@/i18n/config";
 import { getLocaleContext, type LocaleParams } from "@/i18n";
-import { organizationJsonLd } from "@/lib/seo";
+import { baseMetadata, baseViewport, organizationJsonLd } from "@/lib/seo";
 import { getFeaturedFlavors } from "@/features/catalog/api";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { RootDocument } from "@/components/shared/RootDocument";
@@ -21,8 +21,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const { t } = await getLocaleContext(params);
-  return { description: t.meta.description, keywords: t.meta.keywords };
+  return { ...baseMetadata, description: t.meta.description, keywords: t.meta.keywords };
 }
+
+export const viewport: Viewport = baseViewport;
 
 export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: LocaleParams }) {
   const { locale, t } = await getLocaleContext(params);

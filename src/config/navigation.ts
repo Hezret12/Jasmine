@@ -3,10 +3,11 @@
  * this config, so adding a page or gating it behind a permission happens here.
  */
 import {
+  FilePenLineIcon,
   LayoutDashboardIcon,
+  NewspaperIcon,
   PackageIcon,
   SettingsIcon,
-  ShoppingCartIcon,
   UsersIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -31,16 +32,19 @@ export const adminNavigation: NavGroup[] = [
     items: [{ title: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboardIcon, permission: "dashboard.view" }],
   },
   {
-    label: "Management",
+    label: "Website",
     items: [
-      { title: "Users", href: "/admin/users", icon: UsersIcon, permission: "users.read" },
       { title: "Products", href: "/admin/products", icon: PackageIcon, permission: "products.read" },
-      { title: "Orders", href: "/admin/orders", icon: ShoppingCartIcon, badge: "12", permission: "orders.read" },
+      { title: "News", href: "/admin/news", icon: NewspaperIcon, permission: "news.read" },
+      { title: "Site content", href: "/admin/content", icon: FilePenLineIcon, permission: "content.edit" },
     ],
   },
   {
-    label: "System",
-    items: [{ title: "Settings", href: "/admin/settings", icon: SettingsIcon, permission: "settings.manage" }],
+    label: "Workspace",
+    items: [
+      { title: "Users", href: "/admin/users", icon: UsersIcon, permission: "users.read" },
+      { title: "Settings", href: "/admin/settings", icon: SettingsIcon, permission: "settings.manage" },
+    ],
   },
 ];
 
@@ -59,9 +63,10 @@ export function isNavItemActive(pathname: string, href: string) {
 export const segmentLabels: Record<string, string> = {
   admin: "Admin",
   dashboard: "Dashboard",
-  users: "Users",
   products: "Products",
-  orders: "Orders",
+  news: "News",
+  content: "Site content",
+  users: "Users",
   settings: "Settings",
   create: "Create",
   edit: "Edit",

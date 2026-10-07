@@ -34,8 +34,8 @@ export function DeleteUserDialog({ user, onOpenChange, onDeleted }: DeleteUserDi
       title="Delete this user?"
       description={
         <>
-          <span className="font-medium text-foreground">{name}</span> will lose access immediately. Their order history is
-          kept. This action can&apos;t be undone.
+          <span className="font-medium text-foreground">{name}</span> will lose access to the admin immediately. Content they
+          created stays on the site. This action can&apos;t be undone.
         </>
       }
       confirmLabel="Delete user"

@@ -1,32 +1,22 @@
-import type { ProductCategory } from "@/features/products/types";
-
-export interface Metric {
-  value: number;
-  /** % change vs previous period */
-  change: number;
-}
-
-export type ActivityType = "order" | "product" | "user" | "refund";
+export type ActivityType = "news" | "product" | "content" | "user";
 
 export interface ActivityItem {
   id: string;
   type: ActivityType;
   actor: string;
   message: string;
-  meta?: string;
   date: string;
 }
 
 export interface DashboardOverview {
+  /** Live counts of what is currently managed in the admin. */
   stats: {
-    totalUsers: Metric;
-    totalProducts: Metric;
-    totalOrders: Metric;
-    revenue: Metric;
+    publishedProducts: number;
+    publishedNews: number;
+    drafts: number;
+    teamMembers: number;
   };
-  revenue: { month: string; revenue: number; previous: number }[];
-  orders: { day: string; orders: number; returns: number }[];
-  userGrowth: { month: string; newUsers: number; activeUsers: number }[];
+  /** Monthly visits to the public site, compared with the same month a year earlier. */
+  visits: { month: string; visits: number; previous: number }[];
   activity: ActivityItem[];
-  topProducts: { id: string; name: string; category: ProductCategory; image: string | null; unitsSold: number; revenue: number }[];
 }
