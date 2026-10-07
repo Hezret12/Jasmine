@@ -13,10 +13,12 @@ interface FlavorCardProps {
   index?: number;
   /** Heading level — `h2` when the card sits directly under the page title. */
   headingLevel?: "h2" | "h3";
+  /** Load the photo eagerly — set for cards visible without scrolling (they are the page's LCP). */
+  priority?: boolean;
 }
 
 /** Catalog card for one flavour. Render inside a list. */
-export function FlavorCard({ flavor, locale, labels, index = 0, headingLevel: Heading = "h3" }: FlavorCardProps) {
+export function FlavorCard({ flavor, locale, labels, index = 0, headingLevel: Heading = "h3", priority = false }: FlavorCardProps) {
   return (
     <li
       id={flavor.slug}
@@ -31,6 +33,7 @@ export function FlavorCard({ flavor, locale, labels, index = 0, headingLevel: He
           src={flavor.image}
           alt={`${siteConfig.brand} ${flavor.name} — ${flavor.subtitle[locale]}`}
           fill
+          priority={priority}
           sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
