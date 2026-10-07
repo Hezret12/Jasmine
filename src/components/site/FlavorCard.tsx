@@ -19,8 +19,9 @@ interface FlavorCardProps {
 export function FlavorCard({ flavor, locale, labels, index = 0, headingLevel: Heading = "h3" }: FlavorCardProps) {
   return (
     <li
+      id={flavor.slug}
       style={{ "--i": index % 3 } as React.CSSProperties}
-      className="group reveal flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-[translate,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-2xl"
+      className="group reveal flex scroll-mt-28 flex-col overflow-hidden rounded-3xl border border-border bg-card transition-[translate,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-2xl"
     >
       <div
         className="relative aspect-[3/4] overflow-hidden"

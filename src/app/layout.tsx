@@ -1,44 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Inter } from "next/font/google";
 
 import { siteConfig } from "@/config/site";
-import { themeInitScript } from "@/lib/theme";
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
-
+/**
+ * App-wide metadata defaults. The `<html>` shell is rendered by each area's own
+ * layout (see `components/shared/RootDocument`) so the document language can
+ * follow the route: `/ru/*` → `lang="ru"`, `/tk/*` → `lang="tk"`, admin → `en`.
+ */
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    default: `${siteConfig.brand} — ${siteConfig.name}`,
     template: `%s · ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#16181f" },
+    { media: "(prefers-color-scheme: light)", color: "#f8f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1510" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    // suppressHydrationWarning: the theme script sets class/style on <html> before React hydrates.
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${geistMono.variable}`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
-      <body className="min-h-dvh font-sans">
-        <TooltipProvider>
-          {children}
-          <Toaster />
-        </TooltipProvider>
-      </body>
-    </html>
-  );
+  return children;
 }
