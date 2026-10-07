@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { NEWS_STATUSES } from "@/features/news/types";
+import { PUBLISH_STATUSES } from "@/lib/publish-status";
 
 const title = z.string().trim().min(3, "Enter a title (at least 3 characters)").max(120, "Keep it under 120 characters");
 const excerpt = z.string().trim().min(10, "Write a short summary (at least 10 characters)").max(200, "Keep it under 200 characters");
@@ -22,7 +22,7 @@ export const newsFormSchema = z.object({
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Lowercase letters, numbers and single dashes only"),
   image: z.string().min(1, "Select a cover image"),
   publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Select a date"),
-  status: z.enum(NEWS_STATUSES, { error: "Select a status" }),
+  status: z.enum(PUBLISH_STATUSES, { error: "Select a status" }),
 });
 
 export type NewsFormValues = z.infer<typeof newsFormSchema>;

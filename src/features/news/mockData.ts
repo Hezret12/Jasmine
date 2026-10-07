@@ -2,7 +2,29 @@ import type { NewsArticle } from "@/features/news/types";
 
 export const mockNews: NewsArticle[] = [
   {
+    slug: "winter-serving-ideas",
+    status: "draft",
+    publishedAt: "2026-10-20",
+    image: "/images/brand/citrus-mint.jpg",
+    title: { ru: "JASMÍN зимой: идеи подачи", tk: "JASMÍN gyşda: hödürlemegiň usullary" },
+    excerpt: {
+      ru: "Холодный чай хорош не только летом — делимся идеями для холодного сезона.",
+      tk: "Sowuk çaý diňe tomusda däl — sowuk möwsüm üçin pikirlerimizi paýlaşýarys.",
+    },
+    body: {
+      ru: [
+        "JASMÍN раскрывается по-новому, если подать его с пряностями: палочкой корицы, бадьяном и долькой апельсина.",
+        "В следующих материалах расскажем о сочетаниях с десертами и о том, как использовать холодный чай в безалкогольных коктейлях.",
+      ],
+      tk: [
+        "JASMÍN-i hoşboý ysly zatlar bilen — darçyn taýajygy, badýan we apelsin dilimi bilen hödürleseňiz, ol täzeçe açylýar.",
+        "Indiki makalalarymyzda süýji tagamlar bilen utgaşmalar we sowuk çaýy alkogolsyz kokteýllerde ulanmak barada gürrüň bereris.",
+      ],
+    },
+  },
+  {
     slug: "setdaly-launch",
+    status: "published",
     publishedAt: "2026-09-15",
     image: "/images/products/peach.jpg",
     title: { ru: "Новый вкус: Şetdaly", tk: "Täze tagam: Şetdaly" },
@@ -23,6 +45,7 @@ export const mockNews: NewsArticle[] = [
   },
   {
     slug: "summer-in-every-sip",
+    status: "published",
     publishedAt: "2026-08-22",
     image: "/images/brand/refresh.jpg",
     title: { ru: "Лето в каждом глотке", tk: "Her owurtda tomus" },
@@ -43,6 +66,7 @@ export const mockNews: NewsArticle[] = [
   },
   {
     slug: "art-of-iced-tea",
+    status: "published",
     publishedAt: "2026-07-10",
     image: "/images/brand/citrus-mint.jpg",
     title: { ru: "Искусство холодного чая", tk: "Sowuk çaýyň sungaty" },
@@ -63,6 +87,7 @@ export const mockNews: NewsArticle[] = [
   },
   {
     slug: "pomegranate-taste-and-benefits",
+    status: "published",
     publishedAt: "2026-06-03",
     image: "/images/products/pomegranate.jpg",
     title: { ru: "Гранат: польза и вкус", tk: "Nar: peýdasy we tagamy" },

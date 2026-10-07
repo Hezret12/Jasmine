@@ -6,13 +6,8 @@ import { formatDate } from "@/lib/format";
 import { defaultLocale, localizePath } from "@/i18n/config";
 import type { DataTableColumn } from "@/components/admin/DataTable";
 import { RowActions } from "@/components/admin/RowActions";
-import { StatusBadge } from "@/components/shared/StatusBadge";
-import { NEWS_STATUS_CONFIG } from "@/features/news/constants";
-import type { NewsArticle, NewsStatus } from "@/features/news/types";
-
-export function NewsStatusBadge({ status }: { status: NewsStatus }) {
-  return <StatusBadge status={status} config={NEWS_STATUS_CONFIG} />;
-}
+import { PublishStatusBadge } from "@/components/shared/PublishStatusBadge";
+import type { NewsArticle } from "@/features/news/types";
 
 export const newsEditHref = (article: Pick<NewsArticle, "slug">) => `/admin/news/${article.slug}/edit`;
 
@@ -52,7 +47,7 @@ export function getNewsColumns({ onDelete }: Options): DataTableColumn<NewsArtic
         </Link>
       ),
     },
-    { id: "status", header: "Status", sortable: true, cell: (article) => <NewsStatusBadge status={article.status} /> },
+    { id: "status", header: "Status", sortable: true, cell: (article) => <PublishStatusBadge status={article.status} /> },
     {
       id: "publishedAt",
       header: "Date",

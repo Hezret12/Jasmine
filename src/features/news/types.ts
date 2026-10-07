@@ -1,13 +1,11 @@
 import type { Localized } from "@/i18n/config";
-
-export const NEWS_STATUSES = ["published", "draft"] as const;
-export type NewsStatus = (typeof NEWS_STATUSES)[number];
+import type { PublishStatus } from "@/lib/publish-status";
 
 export interface NewsArticle {
   /** URL segment and unique id: `/news/<slug>`. */
   slug: string;
   /** Drafts are only visible in the admin. */
-  status: NewsStatus;
+  status: PublishStatus;
   /** ISO date (YYYY-MM-DD). */
   publishedAt: string;
   image: string;
@@ -18,5 +16,5 @@ export interface NewsArticle {
 }
 
 export type NewsFilters = {
-  status: NewsStatus | "all";
+  status: PublishStatus | "all";
 };

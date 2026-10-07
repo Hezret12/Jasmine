@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useForm, useWatch, type Control } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import { PUBLISH_STATUS_OPTIONS } from "@/lib/publish-status";
 import { FormActions } from "@/components/shared/FormActions";
 import { FormSection } from "@/components/shared/FormSection";
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { NEWS_COVER_OPTIONS, NEWS_STATUS_OPTIONS } from "@/features/news/constants";
+import { NEWS_COVER_OPTIONS } from "@/features/news/constants";
 import { newsFormSchema, type NewsFormValues } from "@/features/news/schemas";
 import { slugify, todayIsoDate } from "@/features/news/utils";
 
@@ -174,7 +175,7 @@ export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormPr
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {NEWS_STATUS_OPTIONS.map((option) => (
+                        {PUBLISH_STATUS_OPTIONS.map((option) => (
                           <SelectItem key={option.value} value={option.value}>
                             {option.label}
                           </SelectItem>

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { NewspaperIcon, PlusIcon, SearchXIcon } from "lucide-react";
 
+import { PUBLISH_STATUS_OPTIONS, type PublishStatus } from "@/lib/publish-status";
 import { useTableState } from "@/hooks/use-table-state";
 import { DataTable } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
@@ -15,11 +16,10 @@ import { SearchInput } from "@/components/shared/SearchInput";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { NEWS_STATUS_OPTIONS } from "@/features/news/constants";
 import { DeleteNewsDialog } from "@/features/news/components/DeleteNewsDialog";
 import { getNewsColumns } from "@/features/news/components/newsColumns";
 import { useNewsList } from "@/features/news/hooks";
-import type { NewsArticle, NewsFilters, NewsStatus } from "@/features/news/types";
+import type { NewsArticle, NewsFilters } from "@/features/news/types";
 
 const INITIAL_FILTERS: NewsFilters = { status: "all" };
 const CREATE_HREF = "/admin/news/create";
@@ -52,10 +52,10 @@ export function NewsListView() {
       <Card className="overflow-hidden">
         {/* Status quick filter */}
         <div className="overflow-x-auto border-b px-4 pt-3">
-          <Tabs value={table.filters.status} onValueChange={(value) => table.setFilter("status", value as NewsStatus | "all")}>
+          <Tabs value={table.filters.status} onValueChange={(value) => table.setFilter("status", value as PublishStatus | "all")}>
             <TabsList variant="underline" className="border-b-0">
               <TabsTrigger value="all">All articles</TabsTrigger>
-              {NEWS_STATUS_OPTIONS.map((option) => (
+              {PUBLISH_STATUS_OPTIONS.map((option) => (
                 <TabsTrigger key={option.value} value={option.value}>
                   {option.label}
                 </TabsTrigger>

@@ -1,16 +1,4 @@
 import type { Option } from "@/lib/types";
-import type { StatusConfig } from "@/components/shared/StatusBadge";
-import type { NewsStatus } from "@/features/news/types";
-
-export const NEWS_STATUS_OPTIONS: Option<NewsStatus>[] = [
-  { value: "published", label: "Published" },
-  { value: "draft", label: "Draft" },
-];
-
-export const NEWS_STATUS_CONFIG: Record<NewsStatus, StatusConfig> = {
-  published: { label: "Published", variant: "success" },
-  draft: { label: "Draft", variant: "neutral" },
-};
 
 /**
  * Cover images an editor can pick from. Until media upload is connected to
