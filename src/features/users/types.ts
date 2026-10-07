@@ -1,4 +1,4 @@
-export const USER_ROLES = ["admin", "manager", "staff", "customer"] as const;
+export const USER_ROLES = ["admin", "editor", "viewer"] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 
 export const USER_STATUSES = ["active", "invited", "suspended", "inactive"] as const;
@@ -13,8 +13,6 @@ export interface User {
   role: UserRole;
   status: UserStatus;
   location: string;
-  ordersCount: number;
-  totalSpent: number;
   createdAt: string;
   lastActiveAt: string | null;
 }

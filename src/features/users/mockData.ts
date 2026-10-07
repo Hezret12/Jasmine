@@ -17,7 +17,7 @@ const LOCATIONS = [
   "Türkmenabat, TM", "Mary, TM", "Tejen, TM", "Baýramaly, TM",
 ];
 
-const ROLE_WEIGHTS: UserRole[] = ["admin", "manager", "manager", "staff", "staff", "staff", "customer", "customer", "customer", "customer"];
+const ROLE_WEIGHTS: UserRole[] = ["admin", "editor", "editor", "editor", "viewer", "viewer"];
 const STATUS_WEIGHTS: UserStatus[] = ["active", "active", "active", "active", "active", "invited", "suspended", "inactive"];
 
 /** ASCII version of a Turkmen name for use in e-mail addresses. */
@@ -39,21 +39,16 @@ function generateUsers(count: number): User[] {
     const status = index === 0 ? "active" : random.pick(STATUS_WEIGHTS);
     const createdDay = random.int(1, 28);
     const createdMonth = random.int(1, 9);
-    // "Customers" are the buyers at distributors and retail partners.
-    const isCustomer = role === "customer";
-    const ordersCount = isCustomer ? random.int(1, 42) : 0;
 
     return {
       id: `usr_${String(index + 1).padStart(3, "0")}`,
       firstName,
       lastName,
-      email: `${toAscii(firstName)}.${toAscii(lastName)}${index > 23 ? index : ""}@${isCustomer ? "partner.example.tm" : "mizemez.com"}`,
+      email: `${toAscii(firstName)}.${toAscii(lastName)}${index > 23 ? index : ""}@mizemez.com`,
       phone: `+993 (${random.pick([61, 62, 63, 64, 65])}) ${random.int(10, 99)}-${random.int(10, 99)}-${random.int(10, 99)}`,
       role,
       status,
       location: random.pick(LOCATIONS),
-      ordersCount,
-      totalSpent: ordersCount * random.int(900, 5200),
       createdAt: `2026-${String(createdMonth).padStart(2, "0")}-${String(createdDay).padStart(2, "0")}T${String(random.int(8, 18)).padStart(2, "0")}:${String(random.int(0, 59)).padStart(2, "0")}:00Z`,
       lastActiveAt:
         status === "invited" ? null : `2026-09-${String(random.int(10, 28)).padStart(2, "0")}T${String(random.int(7, 21)).padStart(2, "0")}:15:00Z`,
@@ -61,12 +56,12 @@ function generateUsers(count: number): User[] {
   });
 }
 
-export const mockUsers: User[] = generateUsers(48);
+export const mockUsers: User[] = generateUsers(14);
 
 export const mockUserActivity = [
   { id: "act_1", title: "Signed in from Chrome on Windows", date: "2026-09-28T08:12:00Z" },
   { id: "act_2", title: "Updated product “Şetdaly · 500 ml”", date: "2026-09-27T15:40:00Z" },
-  { id: "act_3", title: "Marked order #ORD-10466 as shipped", date: "2026-09-27T11:05:00Z" },
+  { id: "act_3", title: "Published article “Новый вкус: Şetdaly”", date: "2026-09-27T11:05:00Z" },
   { id: "act_4", title: "Changed account password", date: "2026-09-22T09:30:00Z" },
   { id: "act_5", title: "Accepted team invitation", date: "2026-09-02T14:18:00Z" },
 ];

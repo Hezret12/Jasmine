@@ -1,16 +1,7 @@
-import { APP_CURRENCY, APP_LOCALE, APP_TIMEZONE } from "@/lib/constants";
+import { APP_LOCALE, APP_TIMEZONE } from "@/lib/constants";
 
 // Formatting always uses a fixed locale and time zone so server and client
 // render identical strings (no hydration mismatches).
-
-export function formatCurrency(value: number, options: Intl.NumberFormatOptions = {}) {
-  return new Intl.NumberFormat(APP_LOCALE, {
-    style: "currency",
-    currency: APP_CURRENCY,
-    maximumFractionDigits: 2,
-    ...options,
-  }).format(value);
-}
 
 export function formatNumber(value: number, options: Intl.NumberFormatOptions = {}) {
   return new Intl.NumberFormat(APP_LOCALE, options).format(value);

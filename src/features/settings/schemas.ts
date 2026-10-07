@@ -11,7 +11,6 @@ export const generalSettingsSchema = z.object({
     .regex(/^[a-z0-9-]+$/, "Lowercase letters, numbers and dashes only"),
   supportEmail: email,
   timezone: z.string().min(1, "Select a time zone"),
-  currency: z.string().min(1, "Select a currency"),
 });
 export type GeneralSettingsValues = z.infer<typeof generalSettingsSchema>;
 
@@ -23,16 +22,6 @@ export const profileSettingsSchema = z.object({
   bio: z.string().trim().max(280, "Keep it under 280 characters"),
 });
 export type ProfileSettingsValues = z.infer<typeof profileSettingsSchema>;
-
-export const notificationSettingsSchema = z.object({
-  newOrders: z.boolean(),
-  lowStock: z.boolean(),
-  weeklyReport: z.boolean(),
-  newTeamMembers: z.boolean(),
-  productUpdates: z.boolean(),
-  securityAlerts: z.boolean(),
-});
-export type NotificationSettingsValues = z.infer<typeof notificationSettingsSchema>;
 
 export const changePasswordSchema = z
   .object({

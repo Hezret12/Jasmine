@@ -5,11 +5,10 @@ import { MenuIcon, SearchIcon } from "lucide-react";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/admin/Breadcrumbs";
-import { NotificationsMenu } from "@/components/admin/NotificationsMenu";
 import { UserMenu } from "@/components/admin/UserMenu";
 import { useSidebar } from "@/components/admin/SidebarProvider";
 
-/** Top bar of the admin area: mobile menu, breadcrumbs, global search, notifications and account. */
+/** Top bar of the admin area: mobile menu, breadcrumbs, global search and account. */
 export function Header() {
   const { setMobileOpen } = useSidebar();
 
@@ -41,7 +40,6 @@ export function Header() {
           <SearchIcon />
         </Button>
         <ThemeToggle />
-        <NotificationsMenu />
         <div aria-hidden className="mx-1 hidden h-6 w-px bg-border sm:block" />
         <UserMenu />
       </div>

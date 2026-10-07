@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { EyeIcon, PencilIcon, Trash2Icon } from "lucide-react";
 
-import { formatCurrency, formatDate } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 import type { DataTableColumn } from "@/components/admin/DataTable";
 import { RowActions } from "@/components/admin/RowActions";
 import { UserIdentity, UserRoleBadge, UserStatusBadge } from "@/features/users/components/UserBadges";
@@ -27,13 +27,6 @@ export function getUserColumns({ onDelete }: Options): DataTableColumn<User>[] {
     },
     { id: "role", header: "Role", sortable: true, cell: (user) => <UserRoleBadge role={user.role} /> },
     { id: "status", header: "Status", sortable: true, cell: (user) => <UserStatusBadge status={user.status} /> },
-    {
-      id: "totalSpent",
-      header: "Spent",
-      sortable: true,
-      className: "hidden text-right xl:table-cell",
-      cell: (user) => <span className="tabular-nums">{user.role === "customer" ? formatCurrency(user.totalSpent) : "—"}</span>,
-    },
     {
       id: "createdAt",
       header: "Joined",

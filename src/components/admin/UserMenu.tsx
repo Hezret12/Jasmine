@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDownIcon, CreditCardIcon, LifeBuoyIcon, LogOutIcon, SettingsIcon, UserIcon } from "lucide-react";
+import { ChevronDownIcon, ExternalLinkIcon, LogOutIcon, SettingsIcon, UserIcon } from "lucide-react";
 
 import { currentUser } from "@/features/auth/mockData";
 import { UserAvatar } from "@/components/shared/UserAvatar";
@@ -49,15 +49,9 @@ export function UserMenu() {
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
-            <Link href="/admin/settings?tab=billing">
-              <CreditCardIcon />
-              Billing
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link href="/ru/contacts">
-              <LifeBuoyIcon />
-              Support
+            <Link href="/" target="_blank">
+              <ExternalLinkIcon />
+              Open website
             </Link>
           </DropdownMenuItem>
         </DropdownMenuGroup>

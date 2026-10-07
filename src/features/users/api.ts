@@ -30,8 +30,6 @@ function toUser(values: UserFormValues, base?: User): User {
     role: values.role,
     status: values.status,
     location: base?.location ?? "—",
-    ordersCount: base?.ordersCount ?? 0,
-    totalSpent: base?.totalSpent ?? 0,
     createdAt: base?.createdAt ?? new Date().toISOString(),
     lastActiveAt: base?.lastActiveAt ?? null,
   };

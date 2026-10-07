@@ -4,16 +4,14 @@ import type { UserRole, UserStatus } from "@/features/users/types";
 
 export const USER_ROLE_OPTIONS: Option<UserRole>[] = [
   { value: "admin", label: "Admin" },
-  { value: "manager", label: "Manager" },
-  { value: "staff", label: "Staff" },
-  { value: "customer", label: "Customer" },
+  { value: "editor", label: "Editor" },
+  { value: "viewer", label: "Viewer" },
 ];
 
 export const USER_ROLE_DESCRIPTIONS: Record<UserRole, string> = {
-  admin: "Full access, including billing and settings",
-  manager: "Manage catalog, orders and team members",
-  staff: "Process orders and update products",
-  customer: "Storefront account without admin access",
+  admin: "Full access, including team members and settings",
+  editor: "Create and edit products, news and site content",
+  viewer: "Read-only access to the admin",
 };
 
 export const USER_STATUS_OPTIONS: Option<UserStatus>[] = [

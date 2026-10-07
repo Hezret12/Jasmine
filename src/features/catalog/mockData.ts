@@ -11,6 +11,7 @@ export const flavorCategoryLabels: Record<FlavorCategory, Localized> = {
 export const mockFlavors: Flavor[] = [
   {
     slug: "gara-lemon",
+    status: "published",
     name: "Sowuk Gara Çaý",
     subtitle: { ru: "Холодный чёрный чай с лимоном", tk: "Limonly sowuk gara çaý" },
     description: {
@@ -24,6 +25,7 @@ export const mockFlavors: Flavor[] = [
   },
   {
     slug: "forest-berries",
+    status: "published",
     name: "Tokaý Miweleri",
     subtitle: { ru: "Холодный чай с лесными ягодами", tk: "Tokaý miweli sowuk çaý" },
     description: {
@@ -37,6 +39,7 @@ export const mockFlavors: Flavor[] = [
   },
   {
     slug: "green-mint",
+    status: "published",
     name: "Sowuk Gök Çaý",
     subtitle: { ru: "Холодный зелёный чай с мятой", tk: "Narpyzly sowuk gök çaý" },
     description: {
@@ -50,6 +53,7 @@ export const mockFlavors: Flavor[] = [
   },
   {
     slug: "green-lemon",
+    status: "published",
     name: "Gök Çaý Limon",
     subtitle: { ru: "Холодный зелёный чай с лимоном", tk: "Limonly sowuk gök çaý" },
     description: {
@@ -63,6 +67,7 @@ export const mockFlavors: Flavor[] = [
   },
   {
     slug: "pomegranate",
+    status: "published",
     name: "Pomegranate Nar",
     subtitle: { ru: "Холодный чай с гранатом", tk: "Narly sowuk çaý" },
     description: {
@@ -76,6 +81,7 @@ export const mockFlavors: Flavor[] = [
   },
   {
     slug: "gara-mint",
+    status: "published",
     name: "Gara Çaý Mýata",
     subtitle: { ru: "Холодный чёрный чай с мятой", tk: "Narpyzly sowuk gara çaý" },
     description: {
@@ -89,6 +95,7 @@ export const mockFlavors: Flavor[] = [
   },
   {
     slug: "peach",
+    status: "published",
     name: "Şetdaly",
     subtitle: { ru: "Холодный чай с персиком", tk: "Şetdaly sowuk çaý" },
     description: {

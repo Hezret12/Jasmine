@@ -1,5 +1,5 @@
 /**
- * Settings API — MOCK implementation. Later: PATCH /workspace, PATCH /me, PATCH /me/notifications, POST /me/password.
+ * Settings API — MOCK implementation. Later: PATCH /workspace, PATCH /me, POST /me/password.
  */
 import { simulateLatency } from "@/lib/mock";
 

@@ -1,4 +1,4 @@
-export const SETTINGS_TAB_VALUES = ["general", "profile", "notifications", "security", "billing"] as const;
+export const SETTINGS_TAB_VALUES = ["general", "profile", "security"] as const;
 export type SettingsTab = (typeof SETTINGS_TAB_VALUES)[number];
 
 export function parseSettingsTab(value: string | undefined): SettingsTab {

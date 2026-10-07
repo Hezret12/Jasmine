@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -14,13 +14,10 @@ import {
   MoreHorizontalIcon,
   PencilIcon,
   PhoneIcon,
-  ShoppingBagIcon,
   Trash2Icon,
 } from "lucide-react";
 
-import { formatCurrency, formatDate, formatNumber } from "@/lib/format";
-import { DataTable } from "@/components/admin/DataTable";
-import { EmptyState } from "@/components/admin/EmptyState";
+import { formatDate } from "@/lib/format";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { ErrorState } from "@/components/shared/ErrorState";
 import { UserAvatar } from "@/components/shared/UserAvatar";
@@ -35,10 +32,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { OrderDetailsSheet } from "@/features/orders/components/OrderDetailsSheet";
-import { getOrderColumns } from "@/features/orders/components/orderColumns";
-import { useOrders } from "@/features/orders/hooks";
-import type { Order } from "@/features/orders/types";
 import { NotFoundError } from "@/features/users/api";
 import { USER_ROLE_DESCRIPTIONS, getUserRoleLabel } from "@/features/users/constants";
 import { DeleteUserDialog } from "@/features/users/components/DeleteUserDialog";
@@ -76,16 +69,6 @@ function ProfileCard({ user }: { user: User }) {
             <UserStatusBadge status={user.status} />
           </div>
         </div>
-        <div className="grid grid-cols-2 divide-x rounded-lg border">
-          <div className="grid gap-0.5 p-3 text-center">
-            <span className="text-xs text-muted-foreground">Orders</span>
-            <span className="font-semibold tabular-nums">{formatNumber(user.ordersCount)}</span>
-          </div>
-          <div className="grid gap-0.5 p-3 text-center">
-            <span className="text-xs text-muted-foreground">Total spent</span>
-            <span className="font-semibold tabular-nums">{formatCurrency(user.totalSpent)}</span>
-          </div>
-        </div>
         <dl className="grid gap-4">
           <DetailItem icon={MailIcon} label="Email" value={user.email} />
           <DetailItem icon={PhoneIcon} label="Phone" value={user.phone || "—"} />
@@ -98,40 +81,6 @@ function ProfileCard({ user }: { user: User }) {
           />
         </dl>
       </CardContent>
-    </Card>
-  );
-}
-
-function UserOrders({ user }: { user: User }) {
-  const [selected, setSelected] = useState<Order | null>(null);
-  const { data, isLoading } = useOrders({
-    page: 1,
-    pageSize: 8,
-    filters: { status: "all", paymentStatus: "all", customerId: user.id },
-  });
-  const columns = useMemo(() => getOrderColumns({ onView: setSelected, compact: true }), []);
-
-  return (
-    <Card className="overflow-hidden">
-      <CardHeader className="border-b">
-        <CardTitle>Recent orders</CardTitle>
-        <CardDescription>Latest purchases made by this customer.</CardDescription>
-      </CardHeader>
-      <DataTable
-        columns={columns}
-        data={data?.items}
-        getRowId={(order) => order.id}
-        isLoading={isLoading}
-        loadingRows={4}
-        emptyState={
-          <EmptyState
-            icon={ShoppingBagIcon}
-            title="No orders"
-            description={user.role === "customer" ? "This customer hasn't placed an order yet." : "Team accounts don't place orders."}
-          />
-        }
-      />
-      <OrderDetailsSheet order={selected} onOpenChange={(open) => !open && setSelected(null)} />
     </Card>
   );
 }
@@ -173,9 +122,9 @@ function AccessOverview({ user }: { user: User }) {
         </div>
         <div className="rounded-lg border p-4">
           <p className="text-xs text-muted-foreground">Two-factor authentication</p>
-          <p className="mt-1 font-medium">{user.role === "customer" ? "Not required" : "Enabled"}</p>
+          <p className="mt-1 font-medium">Enabled</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            {user.role === "customer" ? "Optional for storefront accounts." : "Enforced for all team members."}
+            Enforced for all team members.
           </p>
         </div>
       </CardContent>
@@ -263,15 +212,10 @@ export function UserDetailsView({ id }: { id: string }) {
         <Tabs defaultValue="overview" className="lg:col-span-2">
           <TabsList variant="underline">
             <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="orders">Orders</TabsTrigger>
             <TabsTrigger value="activity">Activity</TabsTrigger>
           </TabsList>
           <TabsContent value="overview" className="grid gap-6">
             <AccessOverview user={user} />
-            <UserOrders user={user} />
-          </TabsContent>
-          <TabsContent value="orders">
-            <UserOrders user={user} />
           </TabsContent>
           <TabsContent value="activity">
             <UserActivity />

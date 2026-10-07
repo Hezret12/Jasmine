@@ -1,5 +1,4 @@
 export const APP_LOCALE = "en-US";
-export const APP_CURRENCY = "TMT";
 export const APP_TIMEZONE = "Asia/Ashgabat";
 
 export const DEFAULT_PAGE_SIZE = 10;

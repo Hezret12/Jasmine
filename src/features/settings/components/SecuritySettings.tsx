@@ -167,7 +167,7 @@ export function SecuritySettings() {
       <Card className="border-destructive/30">
         <CardHeader>
           <CardTitle className="text-destructive">Danger zone</CardTitle>
-          <CardDescription>Permanently delete this workspace, including all products, orders and customer data.</CardDescription>
+          <CardDescription>Permanently delete this workspace, including all products, news and site content.</CardDescription>
         </CardHeader>
         <CardContent className="pt-4">
           <Button variant="destructive" onClick={() => setConfirmDelete(true)}>

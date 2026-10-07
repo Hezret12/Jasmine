@@ -27,7 +27,7 @@ export function UserCreateView() {
         backHref="/admin/users"
         backLabel="Users"
         title="Add user"
-        description="Create an account for a team member or customer."
+        description="Create an account for a team member."
       />
       <UserForm mode="create" onSubmit={handleSubmit} onCancel={() => router.push("/admin/users")} />
     </div>

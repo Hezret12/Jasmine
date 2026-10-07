@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { settingsApi } from "@/features/settings/api";
-import { CURRENCY_OPTIONS, TIMEZONE_OPTIONS, mockGeneralSettings } from "@/features/settings/mockData";
+import { TIMEZONE_OPTIONS, mockGeneralSettings } from "@/features/settings/mockData";
 import { generalSettingsSchema, type GeneralSettingsValues } from "@/features/settings/schemas";
 
 function AppearanceCard() {
@@ -142,11 +142,11 @@ export function GeneralSettings() {
                 name="supportEmail"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Support email</FormLabel>
+                    <FormLabel>Contact email</FormLabel>
                     <FormControl>
                       <Input type="email" {...field} />
                     </FormControl>
-                    <FormDescription>Shown to customers on receipts.</FormDescription>
+                    <FormDescription>Receives the messages sent from the contact form.</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -165,30 +165,6 @@ export function GeneralSettings() {
                       </FormControl>
                       <SelectContent>
                         {TIMEZONE_OPTIONS.map((option) => (
-                          <SelectItem key={option.value} value={option.value}>
-                            {option.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="currency"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Store currency</FormLabel>
-                    <Select value={field.value} onValueChange={field.onChange}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select a currency" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {CURRENCY_OPTIONS.map((option) => (
                           <SelectItem key={option.value} value={option.value}>
                             {option.label}
                           </SelectItem>

@@ -46,7 +46,7 @@ export function UsersListView() {
     <EmptyState
       icon={UsersIcon}
       title="No users yet"
-      description="Invite your team or add customers to get started."
+      description="Invite your team to get started."
       action={
         <Button asChild>
           <Link href="/admin/users/create">
@@ -62,7 +62,7 @@ export function UsersListView() {
     <div className="grid gap-6">
       <PageHeader
         title="Users"
-        description="Manage team members and customer accounts, their roles and access."
+        description="Manage the people who can sign in to the admin, their roles and access."
         actions={
           <>
             <Button variant="outline" onClick={() => toast.success("Export started", { description: "We'll email you the CSV shortly." })}>
