@@ -35,3 +35,8 @@ export function formatDate(value: string | Date, format: keyof typeof DATE_FORMA
   const date = typeof value === "string" ? new Date(value) : value;
   return new Intl.DateTimeFormat(APP_LOCALE, { ...DATE_FORMATS[format], timeZone: APP_TIMEZONE }).format(date);
 }
+
+/** `+993 (65) 00-00-00` → `tel:+99365000000`. */
+export function toTelHref(phone: string) {
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}

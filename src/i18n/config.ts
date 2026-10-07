@@ -1,0 +1,33 @@
+/**
+ * Locale configuration for the public site. Every public URL is prefixed with
+ * its locale (`/ru/catalog`, `/tk/catalog`) so each language is a real,
+ * indexable page with its own canonical and hreflang alternates.
+ */
+export const locales = ["ru", "tk"] as const;
+export type Locale = (typeof locales)[number];
+
+export const defaultLocale: Locale = "ru";
+
+/** A value available in every supported language. */
+export type Localized<T = string> = Record<Locale, T>;
+
+export const localeConfig: Record<Locale, { label: string; name: string; openGraph: string; intl: string }> = {
+  ru: { label: "RU", name: "Русский", openGraph: "ru_RU", intl: "ru-RU" },
+  tk: { label: "TK", name: "Türkmençe", openGraph: "tk_TM", intl: "tk-TM" },
+};
+
+export function isLocale(value: string): value is Locale {
+  return (locales as readonly string[]).includes(value);
+}
+
+/** `localizePath("tk", "/catalog")` → `/tk/catalog`. Pass an empty path for the home page. */
+export function localizePath(locale: Locale, path = "") {
+  return `/${locale}${path}`;
+}
+
+/** Same page in another language: `/ru/news/x` → `/tk/news/x`. */
+export function switchLocalePath(pathname: string, locale: Locale) {
+  const [, current, ...rest] = pathname.split("/");
+  const tail = isLocale(current ?? "") ? rest : [current, ...rest].filter(Boolean);
+  return localizePath(locale, tail.length ? `/${tail.join("/")}` : "");
+}

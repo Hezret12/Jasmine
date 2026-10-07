@@ -1,0 +1,105 @@
+"use client";
+
+import { useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { MenuIcon, XIcon } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { mainNavigation, sitePaths } from "@/config/site";
+import { localizePath, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n";
+import { Logo } from "@/components/shared/Logo";
+import { BackgroundToggle, LocaleSwitcher, SiteThemeToggle } from "@/components/site/SiteControls";
+
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+}
+
+interface SiteHeaderProps {
+  locale: Locale;
+  nav: Dictionary["nav"];
+  controls: Dictionary["controls"];
+}
+
+export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > 20, () => false);
+
+  const links = mainNavigation.map((page) => {
+    const href = localizePath(locale, sitePaths[page]);
+    // The home link is only active on the home page itself; other links also cover their sub-pages.
+    const active = page === "home" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+    return { page, href, active, label: nav[page] };
+  });
+
+  return (
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,box-shadow] duration-500",
+        (scrolled || menuOpen) && "glass border-border/50 shadow-sm",
+      )}
+    >
+      <div className="container-page flex items-center justify-between gap-4 py-3">
+        <Logo href={localizePath(locale)} />
+
+        <nav aria-label={nav.main} className="hidden items-center gap-1 lg:flex">
+          {links.map((link) => (
+            <Link
+              key={link.page}
+              href={link.href}
+              aria-current={link.active ? "page" : undefined}
+              className={cn(
+                "rounded-full px-3 py-2 text-sm font-medium tracking-wide whitespace-nowrap uppercase transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",
+                link.active ? "text-primary" : "text-foreground/70 hover:text-foreground",
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <LocaleSwitcher locale={locale} label={controls.switchLanguage} />
+          <BackgroundToggle labels={controls} />
+          <SiteThemeToggle labels={controls} />
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? nav.closeMenu : nav.openMenu}
+            className="grid size-9 place-items-center rounded-full border border-border bg-card/60 backdrop-blur-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 lg:hidden"
+          >
+            {menuOpen ? <XIcon className="size-5" /> : <MenuIcon className="size-5" />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav
+          id="mobile-navigation"
+          aria-label={nav.main}
+          className="container-page flex animate-in flex-col border-t border-border/50 py-4 duration-300 fade-in slide-in-from-top-2 lg:hidden"
+        >
+          {links.map((link) => (
+            <Link
+              key={link.page}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              aria-current={link.active ? "page" : undefined}
+              className={cn(
+                "rounded-lg px-3 py-3 text-sm font-medium tracking-wider uppercase transition-colors",
+                link.active ? "bg-primary/10 text-primary" : "text-foreground/80 hover:bg-card/60",
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+}

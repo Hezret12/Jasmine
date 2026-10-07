@@ -1,71 +1,39 @@
 /**
- * Brand + marketing-site configuration. Rename the product, change links or
- * contact details here — components read from this file.
+ * Brand + public-site configuration. Rename the company, change the domain or
+ * contact details here — components read from this file. Translatable copy
+ * lives in `src/i18n/dictionaries`.
  */
 export const siteConfig = {
-  name: "Jasmine",
-  tagline: "Commerce operations, calmly managed.",
-  description:
-    "Jasmine is the operations workspace for modern commerce teams — manage customers, catalog, orders and revenue from one place.",
-  url: "https://jasmine.example.com",
+  /** Company name. */
+  name: "Mizemez Lezzet",
+  /** Product brand. */
+  brand: "JASMÍN",
+  /** Canonical origin used for metadata, sitemap and structured data. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mizemez.com").replace(/\/$/, ""),
+  foundingYear: 2018,
+  bottleVolume: "500 ml",
   contact: {
-    email: "hello@jasmine.example.com",
-    salesEmail: "sales@jasmine.example.com",
-    phone: "+1 (415) 555-0132",
-    address: "548 Market St, Suite 300, San Francisco, CA 94104",
+    email: "info@mizemez.com",
+    phone: "+993 (65) 00-00-00",
+    factoryPhone: "+993 (12) 00-00-00",
   },
-  social: {
-    x: "https://x.com",
-    linkedin: "https://www.linkedin.com",
-    youtube: "https://www.youtube.com",
-  },
+  /** Default social-share image (1376×768). */
+  ogImage: { url: "/images/brand/hero.jpg", width: 1376, height: 768 },
 } as const;
 
-export interface LinkItem {
-  label: string;
-  href: string;
-}
+/** Public pages, as paths relative to the locale prefix (`/ru`, `/tk`). */
+export const sitePaths = {
+  home: "",
+  catalog: "/catalog",
+  about: "/about",
+  aboutUs: "/about-us",
+  news: "/news",
+  contacts: "/contacts",
+} as const;
 
-export const landingNavigation: LinkItem[] = [
-  { label: "Features", href: "/#features" },
-  { label: "Platform", href: "/#platform" },
-  { label: "Benefits", href: "/#benefits" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
+export type SitePage = keyof typeof sitePaths;
 
-export const footerNavigation: { title: string; links: LinkItem[] }[] = [
-  {
-    title: "Product",
-    links: [
-      { label: "Features", href: "/#features" },
-      { label: "Platform", href: "/#platform" },
-      { label: "Benefits", href: "/#benefits" },
-      { label: "Admin demo", href: "/admin/dashboard" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "About", href: "/about" },
-      { label: "Contact", href: "/contact" },
-      { label: "Careers", href: "/about#careers" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "Documentation", href: "#" },
-      { label: "Changelog", href: "#" },
-      { label: "Status", href: "#" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { label: "Privacy", href: "#" },
-      { label: "Terms", href: "#" },
-      { label: "Security", href: "#" },
-    ],
-  },
-];
+/** Header navigation order. Labels come from `dictionary.nav[page]`. */
+export const mainNavigation: SitePage[] = ["home", "catalog", "about", "aboutUs", "news", "contacts"];
+
+export const footerCompanyNavigation: SitePage[] = ["about", "aboutUs", "news", "contacts"];

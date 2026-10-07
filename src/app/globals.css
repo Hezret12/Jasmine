@@ -2,121 +2,127 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* Active while the public site shows the animated ice background. */
+@custom-variant bg-glass (&:is(.bg-glass *));
 
 /* =============================================================================
    DESIGN TOKENS
    -----------------------------------------------------------------------------
    Single source of truth for the visual language. Components only reference
    semantic tokens (bg-primary, text-muted-foreground, border-border, ...), so
-   applying the final Figma design system means editing the values below —
-   not the components.
+   re-theming means editing the values below — not the components.
+   Palette: Mizemez Lezzet / JASMÍN iced tea (cream paper, amber tea, leaf green).
    ============================================================================= */
 
 :root {
   /* Shape */
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 
-  /* Surfaces */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.21 0.02 265);
-  --canvas: oklch(0.985 0.003 265);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.02 265);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.02 265);
+  /* Surfaces — warm cream paper */
+  --background: hsl(40 33% 96%);
+  --foreground: hsl(0 0% 10%);
+  --canvas: hsl(40 26% 93%);
+  --card: hsl(40 30% 99%);
+  --card-foreground: hsl(0 0% 10%);
+  --popover: hsl(40 30% 99%);
+  --popover-foreground: hsl(0 0% 10%);
 
-  /* Brand */
-  --primary: oklch(0.51 0.2 268);
-  --primary-foreground: oklch(0.985 0.005 268);
-  --secondary: oklch(0.965 0.005 265);
-  --secondary-foreground: oklch(0.25 0.02 265);
+  /* Brand — amber tea + tea-leaf green */
+  --primary: hsl(28 80% 52%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(113 30% 92%);
+  --secondary-foreground: hsl(113 41% 25%);
+  --leaf: hsl(113 41% 25%);
+  --leaf-foreground: hsl(40 33% 96%);
 
   /* Neutral helpers */
-  --muted: oklch(0.965 0.005 265);
-  --muted-foreground: oklch(0.52 0.02 265);
-  --accent: oklch(0.955 0.012 268);
-  --accent-foreground: oklch(0.25 0.03 268);
+  --muted: hsl(40 20% 90%);
+  --muted-foreground: hsl(0 0% 40%);
+  --accent: hsl(40 24% 91%);
+  --accent-foreground: hsl(0 0% 10%);
 
   /* Feedback */
-  --destructive: oklch(0.577 0.215 27);
-  --destructive-foreground: oklch(0.985 0 0);
-  --success: oklch(0.56 0.13 155);
-  --success-foreground: oklch(0.985 0 0);
-  --warning: oklch(0.78 0.15 75);
-  --warning-foreground: oklch(0.42 0.1 60);
-  --info: oklch(0.58 0.14 240);
-  --info-foreground: oklch(0.985 0 0);
+  --destructive: hsl(0 72% 50%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --success: hsl(113 41% 32%);
+  --success-foreground: hsl(0 0% 100%);
+  --warning: hsl(42 96% 53%);
+  --warning-foreground: hsl(32 80% 30%);
+  --info: hsl(200 60% 42%);
+  --info-foreground: hsl(0 0% 100%);
 
   /* Lines & focus */
-  --border: oklch(0.922 0.006 265);
-  --input: oklch(0.9 0.008 265);
-  --ring: oklch(0.51 0.2 268);
+  --border: hsl(40 15% 85%);
+  --input: hsl(40 15% 82%);
+  --ring: hsl(28 80% 52%);
 
-  /* Data visualisation */
-  --chart-1: oklch(0.51 0.2 268);
-  --chart-2: oklch(0.7 0.12 200);
-  --chart-3: oklch(0.77 0.14 75);
-  --chart-4: oklch(0.64 0.14 155);
-  --chart-5: oklch(0.63 0.19 340);
+  /* Data visualisation — the flavour palette */
+  --chart-1: hsl(28 80% 52%);
+  --chart-2: hsl(113 41% 35%);
+  --chart-3: hsl(42 98% 53%);
+  --chart-4: hsl(6 63% 46%);
+  --chart-5: hsl(277 43% 44%);
 
   /* Admin sidebar */
-  --sidebar: oklch(0.99 0.002 265);
-  --sidebar-foreground: oklch(0.35 0.02 265);
-  --sidebar-primary: oklch(0.51 0.2 268);
-  --sidebar-primary-foreground: oklch(0.985 0.005 268);
-  --sidebar-accent: oklch(0.955 0.012 268);
-  --sidebar-accent-foreground: oklch(0.21 0.03 268);
-  --sidebar-border: oklch(0.922 0.006 265);
-  --sidebar-ring: oklch(0.51 0.2 268);
+  --sidebar: hsl(40 30% 98%);
+  --sidebar-foreground: hsl(0 0% 24%);
+  --sidebar-primary: hsl(28 80% 52%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(40 20% 90%);
+  --sidebar-accent-foreground: hsl(0 0% 10%);
+  --sidebar-border: hsl(40 15% 85%);
+  --sidebar-ring: hsl(28 80% 52%);
 }
 
-/* Dark theme tokens — ready to use by adding `class="dark"` on <html>. */
+/* Dark ("steeped") theme — applied with `class="dark"` on <html>. */
 .dark {
-  --background: oklch(0.16 0.015 265);
-  --foreground: oklch(0.96 0.005 265);
-  --canvas: oklch(0.13 0.012 265);
-  --card: oklch(0.19 0.015 265);
-  --card-foreground: oklch(0.96 0.005 265);
-  --popover: oklch(0.19 0.015 265);
-  --popover-foreground: oklch(0.96 0.005 265);
+  --background: hsl(140 20% 7%);
+  --foreground: hsl(40 33% 96%);
+  --canvas: hsl(140 22% 5%);
+  --card: hsl(140 18% 10%);
+  --card-foreground: hsl(40 33% 96%);
+  --popover: hsl(140 18% 10%);
+  --popover-foreground: hsl(40 33% 96%);
 
-  --primary: oklch(0.65 0.18 268);
-  --primary-foreground: oklch(0.16 0.02 268);
-  --secondary: oklch(0.25 0.015 265);
-  --secondary-foreground: oklch(0.96 0.005 265);
+  --primary: hsl(37 90% 51%);
+  --primary-foreground: hsl(140 20% 7%);
+  --secondary: hsl(101 25% 18%);
+  --secondary-foreground: hsl(101 31% 55%);
+  --leaf: hsl(101 31% 55%);
+  --leaf-foreground: hsl(140 20% 7%);
 
-  --muted: oklch(0.25 0.015 265);
-  --muted-foreground: oklch(0.7 0.015 265);
-  --accent: oklch(0.27 0.03 268);
-  --accent-foreground: oklch(0.96 0.005 265);
+  --muted: hsl(140 15% 14%);
+  --muted-foreground: hsl(40 15% 70%);
+  --accent: hsl(140 14% 16%);
+  --accent-foreground: hsl(40 33% 96%);
 
-  --destructive: oklch(0.65 0.2 25);
-  --destructive-foreground: oklch(0.985 0 0);
-  --success: oklch(0.7 0.14 155);
-  --success-foreground: oklch(0.16 0.02 155);
-  --warning: oklch(0.8 0.14 75);
-  --warning-foreground: oklch(0.85 0.12 80);
-  --info: oklch(0.7 0.13 240);
-  --info-foreground: oklch(0.16 0.02 240);
+  --destructive: hsl(0 68% 58%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --success: hsl(101 36% 55%);
+  --success-foreground: hsl(140 20% 7%);
+  --warning: hsl(42 92% 58%);
+  --warning-foreground: hsl(42 90% 72%);
+  --info: hsl(200 60% 62%);
+  --info-foreground: hsl(140 20% 7%);
 
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.65 0.18 268);
+  --border: hsl(140 12% 18%);
+  --input: hsl(140 12% 22%);
+  --ring: hsl(37 90% 51%);
 
-  --chart-1: oklch(0.65 0.18 268);
-  --chart-2: oklch(0.72 0.12 200);
-  --chart-3: oklch(0.8 0.14 75);
-  --chart-4: oklch(0.7 0.14 155);
-  --chart-5: oklch(0.68 0.18 340);
+  --chart-1: hsl(37 90% 51%);
+  --chart-2: hsl(101 31% 55%);
+  --chart-3: hsl(48 95% 62%);
+  --chart-4: hsl(6 70% 60%);
+  --chart-5: hsl(277 50% 68%);
 
-  --sidebar: oklch(0.18 0.015 265);
-  --sidebar-foreground: oklch(0.8 0.01 265);
-  --sidebar-primary: oklch(0.65 0.18 268);
-  --sidebar-primary-foreground: oklch(0.16 0.02 268);
-  --sidebar-accent: oklch(0.25 0.02 268);
-  --sidebar-accent-foreground: oklch(0.96 0.005 265);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.65 0.18 268);
+  --sidebar: hsl(140 19% 8%);
+  --sidebar-foreground: hsl(40 15% 78%);
+  --sidebar-primary: hsl(37 90% 51%);
+  --sidebar-primary-foreground: hsl(140 20% 7%);
+  --sidebar-accent: hsl(140 15% 14%);
+  --sidebar-accent-foreground: hsl(40 33% 96%);
+  --sidebar-border: hsl(140 12% 18%);
+  --sidebar-ring: hsl(37 90% 51%);
 }
 
 /* Map CSS variables to Tailwind utilities (bg-primary, text-success, ...). */
@@ -134,6 +140,8 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-leaf: var(--leaf);
+  --color-leaf-foreground: var(--leaf-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
@@ -168,6 +176,7 @@
   --radius-2xl: calc(var(--radius) + 8px);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-cormorant), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -198,27 +207,95 @@
   --text-h4--letter-spacing: -0.01em;
   --text-h4--font-weight: 600;
 
-  --shadow-xs: 0 1px 2px 0 oklch(0.2 0.02 265 / 0.05);
-  --shadow-sm: 0 1px 3px 0 oklch(0.2 0.02 265 / 0.07), 0 1px 2px -1px oklch(0.2 0.02 265 / 0.05);
-  --shadow-md: 0 4px 10px -2px oklch(0.2 0.02 265 / 0.08), 0 2px 4px -2px oklch(0.2 0.02 265 / 0.05);
-  --shadow-lg: 0 12px 28px -6px oklch(0.2 0.02 265 / 0.12), 0 4px 10px -4px oklch(0.2 0.02 265 / 0.06);
-  --shadow-card: 0 1px 2px 0 oklch(0.2 0.02 265 / 0.04);
+  --shadow-xs: 0 1px 2px 0 oklch(0.25 0.03 70 / 0.05);
+  --shadow-sm: 0 1px 3px 0 oklch(0.25 0.03 70 / 0.07), 0 1px 2px -1px oklch(0.25 0.03 70 / 0.05);
+  --shadow-md: 0 4px 10px -2px oklch(0.25 0.03 70 / 0.08), 0 2px 4px -2px oklch(0.25 0.03 70 / 0.05);
+  --shadow-lg: 0 12px 28px -6px oklch(0.25 0.03 70 / 0.12), 0 4px 10px -4px oklch(0.25 0.03 70 / 0.06);
+  --shadow-card: 0 1px 2px 0 oklch(0.25 0.03 70 / 0.04);
 }
 
-/* Page-level horizontal rhythm shared by landing sections. */
+/* Page-level horizontal rhythm shared by public site sections. */
 @utility container-page {
   width: 100%;
-  max-width: 76rem;
+  max-width: 80rem;
   margin-inline: auto;
-  padding-inline: 1rem;
-
-  @media (width >= 40rem) {
-    padding-inline: 1.5rem;
-  }
+  padding-inline: 1.25rem;
 
   @media (width >= 64rem) {
     padding-inline: 2rem;
   }
+}
+
+/* Frosted surface used by the site header and its mobile menu. */
+@utility glass {
+  background: color-mix(in srgb, var(--card) 60%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+
+/* Slow ambient drift for the blurred colour blobs behind hero sections. */
+@utility animate-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+}
+
+/* Gentle vertical float for hero artwork. */
+@utility animate-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float 7s ease-in-out infinite;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(40px, -30px, 0) scale(1.12);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   Scroll reveal. Add `reveal` to any element (optionally `style="--i: n"` to
+   stagger siblings); <RevealObserver /> adds `is-visible` when it scrolls in.
+   The hidden state only applies once JS has run (`html.js`), so content stays
+   visible for crawlers, no-JS visitors and reduced-motion users.
+   ----------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 80ms);
+    will-change: opacity, transform;
+  }
+
+  html.js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* "Glass" background mode (public site only): the animated ice canvas sits
+   behind the page, so surfaces turn translucent to let it show through. */
+html.bg-glass [data-site] main {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--background) 8%, transparent),
+    color-mix(in srgb, var(--background) 34%, transparent)
+  );
+}
+
+html.bg-glass [data-site] .bg-card {
+  background-color: color-mix(in srgb, var(--card) 72%, transparent);
 }
 
 /* Theme switch: the new theme is revealed as a growing circle (see hooks/use-theme.ts).
@@ -256,6 +333,13 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-feature-settings: normal;
   }
 
   button:not(:disabled),

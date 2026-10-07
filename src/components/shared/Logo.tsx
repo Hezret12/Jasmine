@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LeafIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
@@ -7,17 +8,9 @@ export function LogoMark({ className }: { className?: string }) {
   return (
     <span
       aria-hidden
-      className={cn(
-        "grid size-8 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground shadow-xs",
-        className,
-      )}
+      className={cn("grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground", className)}
     >
-      <svg viewBox="0 0 24 24" fill="none" className="size-[18px]">
-        <path d="M12 3c2.2 2.6 2.2 6.4 0 9-2.2-2.6-2.2-6.4 0-9Z" fill="currentColor" />
-        <path d="M21 12c-2.6 2.2-6.4 2.2-9 0 2.6-2.2 6.4-2.2 9 0Z" fill="currentColor" opacity=".75" />
-        <path d="M12 21c-2.2-2.6-2.2-6.4 0-9 2.2 2.6 2.2 6.4 0 9Z" fill="currentColor" opacity=".55" />
-        <path d="M3 12c2.6-2.2 6.4-2.2 9 0-2.6 2.2-6.4 2.2-9 0Z" fill="currentColor" opacity=".85" />
-      </svg>
+      <LeafIcon className="size-5" fill="currentColor" />
     </span>
   );
 }
@@ -27,9 +20,11 @@ interface LogoProps {
   className?: string;
   /** Hide the wordmark (e.g. collapsed sidebar). */
   iconOnly?: boolean;
+  /** Show the product brand under the company name. */
+  withBrand?: boolean;
 }
 
-export function Logo({ href = "/", className, iconOnly = false }: LogoProps) {
+export function Logo({ href = "/", className, iconOnly = false, withBrand = true }: LogoProps) {
   return (
     <Link
       href={href}
@@ -39,8 +34,16 @@ export function Logo({ href = "/", className, iconOnly = false }: LogoProps) {
       )}
     >
       <LogoMark />
-      {!iconOnly && <span className="text-[17px] font-semibold tracking-tight">{siteConfig.name}</span>}
-      {iconOnly && <span className="sr-only">{siteConfig.name}</span>}
+      {iconOnly ? (
+        <span className="sr-only">{siteConfig.name}</span>
+      ) : (
+        <span className="flex flex-col leading-none">
+          <span className="font-heading text-lg font-semibold tracking-tight">{siteConfig.name}</span>
+          {withBrand && (
+            <span className="mt-0.5 text-[10px] tracking-[0.2em] text-muted-foreground uppercase">{siteConfig.brand}</span>
+          )}
+        </span>
+      )}
     </Link>
   );
 }
