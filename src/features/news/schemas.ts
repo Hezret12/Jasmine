@@ -1,0 +1,28 @@
+import { z } from "zod";
+
+import { NEWS_STATUSES } from "@/features/news/types";
+
+const title = z.string().trim().min(3, "Enter a title (at least 3 characters)").max(120, "Keep it under 120 characters");
+const excerpt = z.string().trim().min(10, "Write a short summary (at least 10 characters)").max(200, "Keep it under 200 characters");
+const body = z.string().trim().min(20, "Write the article text (at least 20 characters)").max(5000, "Keep it under 5,000 characters");
+
+/** Admin news form. Both languages are required because every article is published on `/ru` and `/tk`. */
+export const newsFormSchema = z.object({
+  titleRu: title,
+  titleTk: title,
+  excerptRu: excerpt,
+  excerptTk: excerpt,
+  bodyRu: body,
+  bodyTk: body,
+  slug: z
+    .string()
+    .trim()
+    .min(3, "Use at least 3 characters")
+    .max(80, "Keep it under 80 characters")
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Lowercase letters, numbers and single dashes only"),
+  image: z.string().min(1, "Select a cover image"),
+  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Select a date"),
+  status: z.enum(NEWS_STATUSES, { error: "Select a status" }),
+});
+
+export type NewsFormValues = z.infer<typeof newsFormSchema>;
