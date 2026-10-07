@@ -7,9 +7,10 @@ import { useTheme } from "@/hooks/use-theme";
 import type { Theme } from "@/lib/theme";
 
 /**
- * Full-viewport animated backdrop for the public site's "glass" mode: a chilled
- * steel surface with lemon slices, mint leaves and condensation (painted once
- * to an offscreen canvas), plus slowly melting ice cubes and running droplets.
+ * Full-viewport animated backdrop for the public site's "glass" mode. Two
+ * stacked canvases keep it cheap: a chilled steel surface with lemon slices,
+ * mint leaves and condensation is painted once, and only the transparent layer
+ * above it (melting ice cubes, running droplets) is redrawn while animating.
  */
 
 interface IceCube {
@@ -250,21 +251,31 @@ function drawIceCube(ctx: CanvasRenderingContext2D, cube: IceCube, offsetX: numb
   ctx.restore();
 }
 
+/** Animating ~30 times a second is indistinguishable for this slow motion and halves the work. */
+const FRAME_INTERVAL = 1000 / 30;
+/** Above this pixel density the extra sharpness is invisible on a soft backdrop but costs a lot of fill. */
+const MAX_PIXEL_RATIO = 1.5;
+
 function IceCanvas({ theme }: { theme: Theme }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const backdropRef = useRef<HTMLCanvasElement>(null);
+  const motionRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext("2d");
-    if (!canvas || !context) return;
+    const backdrop = backdropRef.current;
+    const motion = motionRef.current;
+    const backdropContext = backdrop?.getContext("2d");
+    const context = motion?.getContext("2d");
+    if (!backdrop || !motion || !backdropContext || !context) return;
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Phones and reduced-motion users get the still scene: no per-frame work at all.
+    const animate =
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.matchMedia("(min-width: 768px)").matches;
     let width = 0;
     let height = 0;
-    let backdrop: HTMLCanvasElement | null = null;
     let cubes: IceCube[] = [];
     let droplets: Droplet[] = [];
     let frame = 0;
+    let lastPaint = 0;
 
     const createCube = (): IceCube => ({
       x: random(width * 0.05, width * 0.7),
@@ -272,9 +283,9 @@ function IceCanvas({ theme }: { theme: Theme }) {
       size: random(40, 80),
       rotation: random(-0.4, 0.4),
       melt: 0,
-      meltSpeed: random(0.0008, 0.002),
+      meltSpeed: random(0.0016, 0.004),
       wobble: random(0, TAU),
-      wobbleSpeed: random(0.003, 0.008),
+      wobbleSpeed: random(0.006, 0.016),
     });
 
     const createDroplet = (fromTop: boolean): Droplet => {
@@ -283,47 +294,50 @@ function IceCanvas({ theme }: { theme: Theme }) {
         baseX: random(0, width),
         y: fromTop ? -radius : -random(0, height),
         radius,
-        speed: random(0.12, 0.6) + radius * 0.02,
+        speed: random(0.24, 1.2) + radius * 0.04,
         phase: random(0, TAU),
-        phaseSpeed: random(0.004, 0.012),
+        phaseSpeed: random(0.008, 0.024),
         sway: random(0.4, 1.6),
         trail: random(50, 160),
       };
     };
 
-    const paintBackdrop = (ratio: number) => {
-      backdrop = document.createElement("canvas");
-      backdrop.width = width * ratio;
-      backdrop.height = height * ratio;
-      const ctx = backdrop.getContext("2d");
-      if (!ctx) return;
-      ctx.scale(ratio, ratio);
-
-      drawSteel(ctx, width, height, theme);
-      ctx.globalAlpha = PALETTE[theme].garnish;
-      for (let i = 0; i < 4; i++) drawLemonSlice(ctx, random(width * 0.05, width * 0.45), random(height * 0.1, height * 0.9), random(28, 46));
-      for (let i = 0; i < 10; i++) drawMintLeaf(ctx, random(0, width * 0.5), random(0, height), random(14, 26));
-      ctx.globalAlpha = 1;
+    /** The still part of the scene — painted once per resize / theme change, never per frame. */
+    const paintBackdrop = () => {
+      drawSteel(backdropContext, width, height, theme);
+      backdropContext.globalAlpha = PALETTE[theme].garnish;
+      for (let i = 0; i < 4; i++) {
+        drawLemonSlice(backdropContext, random(width * 0.05, width * 0.45), random(height * 0.1, height * 0.9), random(28, 46));
+      }
+      for (let i = 0; i < 10; i++) drawMintLeaf(backdropContext, random(0, width * 0.5), random(0, height), random(14, 26));
+      backdropContext.globalAlpha = 1;
       const condensation = Math.floor((width * height) / 1500);
-      for (let i = 0; i < condensation; i++) drawDroplet(ctx, random(0, width), random(0, height), 1.1 + Math.random() * 3.4);
+      for (let i = 0; i < condensation; i++) {
+        drawDroplet(backdropContext, random(0, width), random(0, height), 1.1 + Math.random() * 3.4);
+      }
     };
 
     const buildScene = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = width * ratio;
-      canvas.height = height * ratio;
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      for (const [canvas, ctx] of [
+        [backdrop, backdropContext],
+        [motion, context],
+      ] as const) {
+        canvas.width = width * ratio;
+        canvas.height = height * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
 
-      paintBackdrop(ratio);
+      paintBackdrop();
       cubes = Array.from({ length: Math.max(7, Math.floor(width / 240)) }, () => ({ ...createCube(), melt: Math.random() }));
       droplets = Array.from({ length: Math.max(14, Math.floor(width / 44)) }, () => createDroplet(false));
     };
 
-    const draw = () => {
+    /** The moving part: melting ice cubes and running droplets on a transparent layer. */
+    const drawMotion = () => {
       context.clearRect(0, 0, width, height);
-      if (backdrop) context.drawImage(backdrop, 0, 0, width, height);
 
       context.globalAlpha = PALETTE[theme].ice;
       for (const cube of cubes) {
@@ -351,9 +365,11 @@ function IceCanvas({ theme }: { theme: Theme }) {
       }
     };
 
-    const loop = () => {
-      draw();
+    const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
+      if (now - lastPaint < FRAME_INTERVAL) return;
+      lastPaint = now;
+      drawMotion();
     };
 
     // Mobile browsers fire `resize` when the address bar collapses; only a real
@@ -361,12 +377,12 @@ function IceCanvas({ theme }: { theme: Theme }) {
     const onResize = () => {
       if (window.innerWidth === width && Math.abs(window.innerHeight - height) < 140) return;
       buildScene();
-      if (reduceMotion) draw();
+      drawMotion();
     };
 
     buildScene();
-    if (reduceMotion) draw();
-    else loop();
+    drawMotion();
+    if (animate) frame = requestAnimationFrame(loop);
     window.addEventListener("resize", onResize);
 
     return () => {
@@ -375,7 +391,12 @@ function IceCanvas({ theme }: { theme: Theme }) {
     };
   }, [theme]);
 
-  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed inset-0 z-[1] size-full" />;
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-[1]">
+      <canvas ref={backdropRef} className="absolute inset-0 size-full" />
+      <canvas ref={motionRef} className="absolute inset-0 size-full" />
+    </div>
+  );
 }
 
 export function IceBackground() {

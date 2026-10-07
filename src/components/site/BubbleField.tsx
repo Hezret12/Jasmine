@@ -83,11 +83,18 @@ export function BubbleField({ density = 40 }: { density?: number }) {
     const observer = new ResizeObserver(resize);
     observer.observe(parent);
     resize();
-    if (!reduceMotion) loop();
+
+    // Run the animation only while the section is actually on screen.
+    const visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting && !reduceMotion) loop();
+    });
+    visibility.observe(parent);
 
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      visibility.disconnect();
     };
   }, [density]);
 
