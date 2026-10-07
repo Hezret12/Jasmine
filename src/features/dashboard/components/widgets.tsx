@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRightIcon, PackageIcon, RotateCcwIcon, ShoppingBagIcon, UserPlusIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { formatCompactNumber, formatCurrency, formatDate, formatNumber } from "@/lib/format";
+import { formatCurrency, formatDate, formatNumber } from "@/lib/format";
 import { DataTable } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { Button } from "@/components/ui/button";

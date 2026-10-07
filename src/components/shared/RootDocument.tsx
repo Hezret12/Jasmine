@@ -18,6 +18,8 @@ export function RootDocument({ lang, children }: RootDocumentProps) {
   return (
     // suppressHydrationWarning: the theme script sets classes/style on <html> before React hydrates.
     <html lang={lang} suppressHydrationWarning className={fontVariables}>
+      {/* A real <head> is required here: this component is the document shell of the App Router. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

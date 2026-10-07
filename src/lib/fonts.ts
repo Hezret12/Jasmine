@@ -1,12 +1,13 @@
 import { Cormorant_Garamond, Geist_Mono, Inter } from "next/font/google";
 
-// `latin-ext` covers Turkmen (ý, ň, ş, ž, ä, ö, ü), `cyrillic` covers Russian.
-const SUBSETS = ["latin", "latin-ext", "cyrillic"] as const;
-
-const inter = Inter({ subsets: [...SUBSETS], variable: "--font-inter", display: "swap" });
+// next/font needs literal options. `latin-ext` covers Turkmen (ý, ň, ş, ž, ä), `cyrillic` covers Russian.
+const inter = Inter({
+  subsets: ["latin", "latin-ext", "cyrillic"],   variable: "--font-inter",
+  display: "swap",
+});
 
 const cormorant = Cormorant_Garamond({
-  subsets: [...SUBSETS],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
