@@ -270,17 +270,20 @@
 @media (prefers-reduced-motion: no-preference) {
   html.js .reveal {
     opacity: 0;
-    transform: translateY(28px);
-    transition:
-      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: calc(var(--i, 0) * 80ms);
-    will-change: opacity, transform;
   }
 
+  /* An animation (not a transition) so it never fights hover transitions on the same element. */
   html.js .reveal.is-visible {
     opacity: 1;
-    transform: none;
+    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
   }
 }
 
