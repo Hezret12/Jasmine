@@ -73,11 +73,21 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
                 {t.hero.ctaAbout}
               </ArrowLink>
             </div>
-            <dl className="mt-12 grid max-w-md animate-in grid-cols-3 gap-4 delay-500 duration-700 fill-mode-both fade-in">
+            {/* Frosted panel so the figures stay legible over the animated background. */}
+            <dl className="mt-12 grid max-w-lg animate-in grid-cols-3 divide-x divide-border overflow-hidden rounded-2xl border border-border bg-card/80 shadow-lg shadow-primary/5 backdrop-blur-md delay-500 duration-700 fill-mode-both fade-in slide-in-from-bottom-4">
               {t.hero.stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col border-l border-border pl-4">
-                  <dt className="order-2 mt-1 text-xs leading-tight text-muted-foreground">{stat.label}</dt>
-                  <dd className="font-heading text-2xl font-semibold text-primary">{stat.value}</dd>
+                <div
+                  key={stat.label}
+                  className="group relative flex flex-col px-3 py-4 transition-colors duration-300 hover:bg-primary/5 sm:px-5 sm:py-5"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-primary to-leaf transition-transform duration-500 ease-out group-hover:scale-x-100"
+                  />
+                  <dt className="order-2 mt-1.5 text-xs leading-snug font-medium text-foreground/70 sm:text-[13px]">{stat.label}</dt>
+                  <dd className="font-heading text-2xl leading-none font-semibold whitespace-nowrap text-primary sm:text-3xl">
+                    {stat.value}
+                  </dd>
                 </div>
               ))}
             </dl>
