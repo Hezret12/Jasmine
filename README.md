@@ -1,6 +1,6 @@
-# Jasmine — Frontend UI Foundation
+# Mizemez Lezzet · JASMÍN — Frontend
 
-Production-quality **UI-only** foundation for a commerce operations SaaS: a public landing site, authentication screens and an admin dashboard. There's no backend yet. Every screen runs on centralized mock data through a thin API layer, so a real REST backend (e.g. Nest.js + PostgreSQL) can be connected later without rewriting pages.
+Production-quality **UI-only** frontend for the JASMÍN iced-tea brand by Mizemez Lezzet: a bilingual (RU / TK) public site, authentication screens and an admin dashboard. There's no backend yet. Every screen runs on centralized mock data through a thin API layer, so a real REST backend (e.g. Nest.js + PostgreSQL) can be connected later without rewriting pages.
 
 ## Stack
 
@@ -20,13 +20,14 @@ npm run build    # production build
 npm run lint
 ```
 
-**Demo login:** `admin@jasmine.dev` / `Password123`. Any other combination shows the error state.
+**Demo login:** `admin@mizemez.com` / `Password123`. Any other combination shows the error state.
 
 ## Routes
 
 | Area    | Route                                                              |
 | ------- | ------------------------------------------------------------------ |
-| Landing | `/`, `/about`, `/contact`                                          |
+| Site    | `/` → `/ru`; `/{ru,tk}`, `/{ru,tk}/catalog`, `/about`, `/about-us`, `/news`, `/news/[slug]`, `/contacts` |
+| SEO     | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`             |
 | Auth    | `/login`, `/forgot-password`                                       |
 | Admin   | `/admin/dashboard`                                                 |
 |         | `/admin/users`, `/admin/users/create`, `/admin/users/[id]`, `/admin/users/[id]/edit` |
@@ -39,10 +40,11 @@ npm run lint
 ```
 src/
 ├── app/                      # Routing only — pages are thin and render feature views
-│   ├── (landing)/            # Public site (Header + Footer layout)
+│   ├── [locale]/             # Public site, statically generated per language
 │   ├── (auth)/               # Split-screen auth layout
 │   ├── admin/                # Sidebar + header layout, loading & error boundaries
-│   ├── layout.tsx            # Fonts, theme init script, Toaster, TooltipProvider
+│   ├── layout.tsx            # Metadata defaults (the <html> shell is `shared/RootDocument`)
+│   ├── sitemap.ts · robots.ts · manifest.ts
 │   └── globals.css           # ★ Design tokens
 ├── components/
 │   ├── ui/                   # shadcn/ui primitives, restyled via tokens
@@ -50,7 +52,8 @@ src/
 │   │                         #   DataPagination, ConfirmDialog, StatusBadge, ThemeToggle…)
 │   ├── admin/                # Admin shell + Sidebar, Header, PageHeader, DataTable,
 │   │                         #   StatCard, EmptyState, RowActions, TableToolbar
-│   └── landing/              # Header, Hero, Features, ProductPreview, Benefits, CTA, Footer
+│   └── site/                 # Public site: SiteHeader, SiteFooter, cards, sections,
+│                             #   IceBackground / BubbleField canvases, RevealObserver
 ├── features/                 # One folder per domain
 │   └── users/
 │       ├── components/       # Feature UI (list view, form, details, columns)
@@ -60,12 +63,15 @@ src/
 │       ├── constants.ts      # Options, labels, status → badge mapping
 │       ├── types.ts
 │       └── mockData.ts
-│   (auth, products, orders, dashboard, settings, notifications, landing follow the same shape)
+│   (auth, products, orders, dashboard, settings, notifications follow the same shape;
+│    catalog, news, distributors and contact feed the public site)
+├── i18n/                     # ★ Locale config + RU / TK dictionaries (all public copy)
 ├── hooks/                    # Generic hooks (async data, table state, media query, theme…)
-├── lib/                      # utils (cn), formatters, constants, api-client, mock helpers
+├── lib/                      # utils (cn), formatters, constants, api-client, mock helpers,
+│                             #   seo.ts (metadata + JSON-LD builders), fonts.ts
 └── config/
     ├── navigation.ts         # ★ Admin sidebar/breadcrumb config with permission keys
-    └── site.ts               # Brand name, landing nav, footer links, contact info
+    └── site.ts               # Brand, domain, contact details, public navigation
 ```
 
 ## Design system
@@ -76,21 +82,29 @@ All visual decisions live in `src/app/globals.css`:
 - **Radius:** `--radius`, which derives `rounded-sm … rounded-2xl`
 - **Typography:** `text-display`, `text-h1 … text-h4` (size, line height, tracking and weight together)
 - **Elevation:** `shadow-xs/sm/md/lg/card`
-- **Fonts:** `--font-sans`, `--font-mono` (loaded in `app/layout.tsx`)
+- **Fonts:** `--font-sans` (Inter), `--font-heading` (Cormorant Garamond, used by `h1–h3` and `font-heading`), `--font-mono` — loaded in `lib/fonts.ts`
+- **Brand extras:** `--leaf` (tea-leaf green), `glass`, `animate-drift`, `animate-float` and the `.reveal` scroll animation
 
 Components use semantic utilities only (`bg-primary`, `text-muted-foreground`, `border-border`). Changing the brand color is a one-line edit.
 
-### Applying the Figma design later
+### Motion
 
-1. Update token values in `globals.css` (colors, radius, shadows, type scale) and fonts in `app/layout.tsx`.
-2. Adjust component variants in `components/ui/*` (e.g. `buttonVariants`, `badgeVariants`) for shape and state details.
-3. Refine composite components (`components/admin`, `components/landing`) for layout and spacing.
-
-Routing, feature modules and data flow stay untouched.
+- **Scroll reveal:** add `reveal` to an element (and `style={{ "--i": n }}` to stagger siblings). `RevealObserver` marks it visible on scroll. The hidden state only applies once JS has run, so crawlers and no-JS visitors always see the content.
+- **Ambient:** drifting colour blobs, a floating hero image, rising bubbles and the optional animated ice background ("glass" mode, toggled in the header).
+- Everything respects `prefers-reduced-motion`.
 
 ### Dark mode
 
-Full dark palette under `.dark`. The toggle (admin header, landing header, auth screens and **Settings → General → Appearance**) switches themes with a **circular reveal** via the View Transitions API, growing from the clicked button. It falls back to an instant switch when the API is unsupported or the user prefers reduced motion. An inline script applies the saved theme (or the OS preference) before first paint, so there's no flash.
+Full dark palette under `.dark`. The toggle (admin header, site header, auth screens and **Settings → General → Appearance**) switches themes with a **circular reveal** via the View Transitions API, growing from the clicked button. It falls back to an instant switch when the API is unsupported or the user prefers reduced motion. An inline script applies the saved theme (or the OS preference) before first paint, so there's no flash.
+
+## Languages & SEO
+
+- Every public URL is locale-prefixed and prerendered (`/ru/...`, `/tk/...`), with the matching `<html lang>`.
+- All copy lives in `src/i18n/dictionaries/{ru,tk}.ts`; `tk.ts` is typed against `ru.ts`, so a missing key is a compile error. Catalog, news and distributor content is localized in each feature's `mockData.ts`.
+- `buildPageMetadata()` in `lib/seo.ts` gives each page its title, description, canonical URL, `hreflang` alternates (`ru`, `tk`, `x-default`), Open Graph and Twitter tags.
+- JSON-LD: `Organization` + `WebSite` (site layout), `BreadcrumbList` (inner pages), `ItemList` of `Product` (catalog) and `NewsArticle` (news).
+- Set `NEXT_PUBLIC_SITE_URL` to the production domain — it drives canonicals, the sitemap and structured data.
+- Admin and auth routes are `noindex` and disallowed in `robots.txt`.
 
 ## Data flow & backend integration
 
