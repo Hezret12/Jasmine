@@ -34,9 +34,20 @@ interface Droplet {
   trail: number;
 }
 
-const PALETTE: Record<Theme, { steel: [string, string, string]; vignette: string; trail: string }> = {
-  light: { steel: ["#D9DFE3", "#BDC5CA", "#AAB4BB"], vignette: "rgba(80,95,105,0.2)", trail: "120,140,150" },
-  dark: { steel: ["#1C2925", "#141E1B", "#0D1513"], vignette: "rgba(0,0,0,0.4)", trail: "150,180,170" },
+interface Palette {
+  steel: [string, string, string];
+  vignette: string;
+  trail: string;
+  /** Opacity of the lemon slices and mint leaves. */
+  garnish: number;
+  /** Opacity of the ice cubes. */
+  ice: number;
+}
+
+// The dark theme dims the bright garnish and ice so light text on top stays readable.
+const PALETTE: Record<Theme, Palette> = {
+  light: { steel: ["#D9DFE3", "#BDC5CA", "#AAB4BB"], vignette: "rgba(80,95,105,0.2)", trail: "120,140,150", garnish: 1, ice: 1 },
+  dark: { steel: ["#1C2925", "#141E1B", "#0D1513"], vignette: "rgba(0,0,0,0.4)", trail: "150,180,170", garnish: 0.3, ice: 0.35 },
 };
 
 const TAU = Math.PI * 2;
@@ -289,8 +300,10 @@ function IceCanvas({ theme }: { theme: Theme }) {
       ctx.scale(ratio, ratio);
 
       drawSteel(ctx, width, height, theme);
+      ctx.globalAlpha = PALETTE[theme].garnish;
       for (let i = 0; i < 4; i++) drawLemonSlice(ctx, random(width * 0.05, width * 0.45), random(height * 0.1, height * 0.9), random(28, 46));
       for (let i = 0; i < 10; i++) drawMintLeaf(ctx, random(0, width * 0.5), random(0, height), random(14, 26));
+      ctx.globalAlpha = 1;
       const condensation = Math.floor((width * height) / 1500);
       for (let i = 0; i < condensation; i++) drawDroplet(ctx, random(0, width), random(0, height), 1.1 + Math.random() * 3.4);
     };
@@ -312,12 +325,14 @@ function IceCanvas({ theme }: { theme: Theme }) {
       context.clearRect(0, 0, width, height);
       if (backdrop) context.drawImage(backdrop, 0, 0, width, height);
 
+      context.globalAlpha = PALETTE[theme].ice;
       for (const cube of cubes) {
         cube.wobble += cube.wobbleSpeed;
         drawIceCube(context, cube, Math.sin(cube.wobble) * 2);
         cube.melt += cube.meltSpeed;
         if (cube.melt >= 1) Object.assign(cube, createCube());
       }
+      context.globalAlpha = 1;
 
       for (const droplet of droplets) {
         droplet.phase += droplet.phaseSpeed;

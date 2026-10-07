@@ -29,27 +29,30 @@ export function LocaleSwitcher({ locale, label }: { locale: Locale; label: strin
   );
 }
 
-type ControlLabels = Dictionary["controls"];
+interface ControlProps {
+  labels: Dictionary["controls"];
+  className?: string;
+}
 
 /** Switches the page backdrop between the animated ice canvas and the flat theme colour. */
-export function BackgroundToggle({ labels }: { labels: ControlLabels }) {
+export function BackgroundToggle({ labels, className }: ControlProps) {
   const { toggleMode } = useBackgroundMode();
 
   // Icon and label swap purely via the `bg-glass` class on <html>, so there is no hydration flicker.
   return (
-    <button type="button" onClick={toggleMode} aria-label={labels.toggleBackground} className={pillClass}>
+    <button type="button" onClick={toggleMode} aria-label={labels.toggleBackground} className={cn(pillClass, className)}>
       <span aria-hidden className="relative grid size-4 place-items-center text-primary">
         <PaletteIcon className="absolute size-4 transition-transform duration-500 bg-glass:scale-0 bg-glass:rotate-90" />
         <SnowflakeIcon className="absolute size-4 scale-0 -rotate-90 transition-transform duration-500 bg-glass:scale-100 bg-glass:rotate-0" />
       </span>
-      <span className="hidden sm:inline bg-glass:sm:hidden">{labels.backgroundColor}</span>
-      <span className="hidden bg-glass:sm:inline">{labels.backgroundGlass}</span>
+      <span className="bg-glass:hidden">{labels.backgroundColor}</span>
+      <span className="hidden bg-glass:inline">{labels.backgroundGlass}</span>
     </button>
   );
 }
 
 /** Light ("chilled") / dark ("steeped") theme switch with a circular reveal from the button. */
-export function SiteThemeToggle({ labels, className }: { labels: ControlLabels; className?: string }) {
+export function SiteThemeToggle({ labels, className }: ControlProps) {
   const { toggleTheme } = useTheme();
 
   return (
@@ -66,8 +69,8 @@ export function SiteThemeToggle({ labels, className }: { labels: ControlLabels; 
         <SunIcon className="absolute size-4 transition-transform duration-500 dark:scale-0 dark:-rotate-90" />
         <MoonIcon className="absolute size-4 scale-0 rotate-90 transition-transform duration-500 dark:scale-100 dark:rotate-0" />
       </span>
-      <span className="hidden sm:inline dark:sm:hidden">{labels.themeLight}</span>
-      <span className="hidden dark:sm:inline">{labels.themeDark}</span>
+      <span className="dark:hidden">{labels.themeLight}</span>
+      <span className="hidden dark:inline">{labels.themeDark}</span>
     </button>
   );
 }

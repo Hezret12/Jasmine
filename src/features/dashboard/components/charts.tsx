@@ -81,7 +81,7 @@ export function RevenueChart({ data, className }: { data: DashboardOverview["rev
               </defs>
               <CartesianGrid {...chartGridProps} />
               <XAxis dataKey="month" {...chartAxisProps} />
-              <YAxis {...chartAxisProps} width={52} tickFormatter={(value: number) => `$${formatCompactNumber(value)}`} />
+              <YAxis {...chartAxisProps} width={52} tickFormatter={(value: number) => formatCompactNumber(value)} />
               <Tooltip
                 content={(props) => (
                   <ChartTooltip

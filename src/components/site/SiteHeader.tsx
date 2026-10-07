@@ -63,8 +63,9 @@ export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
 
         <div className="flex items-center gap-2">
           <LocaleSwitcher locale={locale} label={controls.switchLanguage} />
-          <BackgroundToggle labels={controls} />
-          <SiteThemeToggle labels={controls} />
+          {/* On phones these two move into the menu so the bar never overflows. */}
+          <BackgroundToggle labels={controls} className="max-sm:hidden" />
+          <SiteThemeToggle labels={controls} className="max-sm:hidden" />
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
@@ -98,6 +99,10 @@ export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
               {link.label}
             </Link>
           ))}
+          <div className="mt-3 flex gap-2 border-t border-border/50 pt-4 sm:hidden">
+            <BackgroundToggle labels={controls} />
+            <SiteThemeToggle labels={controls} />
+          </div>
         </nav>
       )}
     </header>
