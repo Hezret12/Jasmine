@@ -43,9 +43,9 @@ export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
       )}
     >
       <div className="container-page flex items-center justify-between gap-4 py-3">
-        <Logo href={localizePath(locale)} />
+        <Logo href={localizePath(locale)} className="shrink-0 whitespace-nowrap" />
 
-        <nav aria-label={nav.main} className="hidden items-center gap-1 lg:flex">
+        <nav aria-label={nav.main} className="hidden items-center gap-1 xl:flex">
           {links.map((link) => (
             <Link
               key={link.page}
@@ -64,15 +64,15 @@ export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
         <div className="flex items-center gap-2">
           <LocaleSwitcher locale={locale} label={controls.switchLanguage} />
           {/* On phones these two move into the menu so the bar never overflows. */}
-          <BackgroundToggle labels={controls} className="max-sm:hidden" />
-          <SiteThemeToggle labels={controls} className="max-sm:hidden" />
+          <BackgroundToggle labels={controls} className="max-sm:hidden" labelClassName="xl:max-2xl:hidden" />
+          <SiteThemeToggle labels={controls} className="max-sm:hidden" labelClassName="xl:max-2xl:hidden" />
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? nav.closeMenu : nav.openMenu}
-            className="grid size-9 place-items-center rounded-full border border-border bg-card/60 backdrop-blur-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 lg:hidden"
+            className="grid size-9 place-items-center rounded-full border border-border bg-card/60 backdrop-blur-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 xl:hidden"
           >
             {menuOpen ? <XIcon className="size-5" /> : <MenuIcon className="size-5" />}
           </button>
@@ -83,7 +83,7 @@ export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
         <nav
           id="mobile-navigation"
           aria-label={nav.main}
-          className="container-page flex animate-in flex-col border-t border-border/50 py-4 duration-300 fade-in slide-in-from-top-2 lg:hidden"
+          className="container-page flex animate-in flex-col border-t border-border/50 py-4 duration-300 fade-in slide-in-from-top-2 xl:hidden"
         >
           {links.map((link) => (
             <Link

@@ -11,7 +11,7 @@ import { useBackgroundMode } from "@/hooks/use-background-mode";
 import { useTheme } from "@/hooks/use-theme";
 
 const pillClass =
-  "inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card/60 px-3 text-xs font-semibold tracking-widest uppercase backdrop-blur-md transition-colors outline-none hover:border-primary/60 hover:bg-card focus-visible:ring-[3px] focus-visible:ring-ring/40";
+  "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card/60 px-3 text-xs font-semibold tracking-widest whitespace-nowrap uppercase backdrop-blur-md transition-colors outline-none hover:border-primary/60 hover:bg-card focus-visible:ring-[3px] focus-visible:ring-ring/40";
 
 /** Links to the same page in the other language (a real link, so crawlers follow it). */
 export function LocaleSwitcher({ locale, label }: { locale: Locale; label: string }) {
@@ -32,10 +32,12 @@ export function LocaleSwitcher({ locale, label }: { locale: Locale; label: strin
 interface ControlProps {
   labels: Dictionary["controls"];
   className?: string;
+  /** Classes for the text label, e.g. to collapse the pill to its icon on narrow headers. */
+  labelClassName?: string;
 }
 
 /** Switches the page backdrop between the animated ice canvas and the flat theme colour. */
-export function BackgroundToggle({ labels, className }: ControlProps) {
+export function BackgroundToggle({ labels, className, labelClassName }: ControlProps) {
   const { toggleMode } = useBackgroundMode();
 
   // Icon and label swap purely via the `bg-glass` class on <html>, so there is no hydration flicker.
@@ -45,14 +47,16 @@ export function BackgroundToggle({ labels, className }: ControlProps) {
         <PaletteIcon className="absolute size-4 transition-transform duration-500 bg-glass:scale-0 bg-glass:rotate-90" />
         <SnowflakeIcon className="absolute size-4 scale-0 -rotate-90 transition-transform duration-500 bg-glass:scale-100 bg-glass:rotate-0" />
       </span>
-      <span className="bg-glass:hidden">{labels.backgroundColor}</span>
-      <span className="hidden bg-glass:inline">{labels.backgroundGlass}</span>
+      <span className={labelClassName}>
+        <span className="bg-glass:hidden">{labels.backgroundColor}</span>
+        <span className="hidden bg-glass:inline">{labels.backgroundGlass}</span>
+      </span>
     </button>
   );
 }
 
 /** Light ("chilled") / dark ("steeped") theme switch with a circular reveal from the button. */
-export function SiteThemeToggle({ labels, className }: ControlProps) {
+export function SiteThemeToggle({ labels, className, labelClassName }: ControlProps) {
   const { toggleTheme } = useTheme();
 
   return (
@@ -69,8 +73,10 @@ export function SiteThemeToggle({ labels, className }: ControlProps) {
         <SunIcon className="absolute size-4 transition-transform duration-500 dark:scale-0 dark:-rotate-90" />
         <MoonIcon className="absolute size-4 scale-0 rotate-90 transition-transform duration-500 dark:scale-100 dark:rotate-0" />
       </span>
-      <span className="dark:hidden">{labels.themeLight}</span>
-      <span className="hidden dark:inline">{labels.themeDark}</span>
+      <span className={labelClassName}>
+        <span className="dark:hidden">{labels.themeLight}</span>
+        <span className="hidden dark:inline">{labels.themeDark}</span>
+      </span>
     </button>
   );
 }

@@ -342,7 +342,14 @@ html.bg-glass [data-site] .bg-card {
   h2,
   h3 {
     font-family: var(--font-heading);
-    font-feature-settings: normal;
+  }
+
+  /* The serif ships old-style figures by default; lining figures read better in stats and prices. */
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-feature-settings: "lnum";
   }
 
   button:not(:disabled),

@@ -121,7 +121,7 @@ export function OrdersChart({ data, className }: { data: DashboardOverview["orde
         />
         <div className="h-64 sm:h-72">
           <ResponsiveContainer width="100%" height="100%" initialDimension={INITIAL_SIZE}>
-            <BarChart data={data} margin={{ left: -16, right: 4, top: 4 }} barGap={4}>
+            <BarChart data={data} margin={{ left: 0, right: 4, top: 4 }} barGap={4}>
               <CartesianGrid {...chartGridProps} />
               <XAxis dataKey="day" {...chartAxisProps} />
               <YAxis {...chartAxisProps} width={44} />
