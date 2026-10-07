@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LifeBuoyIcon, PanelLeftCloseIcon, PanelLeftOpenIcon } from "lucide-react";
+import { ExternalLinkIcon, PanelLeftCloseIcon, PanelLeftOpenIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/shared/Logo";
@@ -13,13 +13,13 @@ import { useSidebar } from "@/components/admin/SidebarProvider";
 
 function HelpCard() {
   return (
-    <div className="rounded-lg border bg-background p-3">
-      <p className="text-sm font-medium">Need a hand?</p>
-      <p className="mt-0.5 text-xs text-muted-foreground">Our team replies in under 3 hours.</p>
+    <div className="rounded-xl border bg-background p-3">
+      <p className="text-sm font-medium">Public website</p>
+      <p className="mt-0.5 text-xs text-muted-foreground">See how the catalog and news look to visitors.</p>
       <Button asChild variant="outline" size="sm" className="mt-3 w-full">
-        <Link href="/contact">
-          <LifeBuoyIcon />
-          Contact support
+        <Link href="/" target="_blank">
+          <ExternalLinkIcon />
+          Open website
         </Link>
       </Button>
     </div>
@@ -39,7 +39,7 @@ export function Sidebar() {
       )}
     >
       <div className={cn("flex h-16 items-center border-b px-4", collapsed && "justify-center px-0")}>
-        <Logo href="/admin/dashboard" iconOnly={collapsed} />
+        <Logo href="/admin/dashboard" iconOnly={collapsed} withBrand={false} />
       </div>
 
       <div className={cn("flex-1 overflow-y-auto px-3 py-5", collapsed && "px-2.5")}>
@@ -78,7 +78,7 @@ export function MobileSidebar() {
         <SheetTitle className="sr-only">Navigation</SheetTitle>
         <SheetDescription className="sr-only">Admin navigation menu</SheetDescription>
         <div className="flex h-16 items-center border-b px-4">
-          <Logo href="/admin/dashboard" />
+          <Logo href="/admin/dashboard" withBrand={false} />
         </div>
         <div className="flex-1 overflow-y-auto px-3 py-5">
           <SidebarNav onNavigate={() => setMobileOpen(false)} />

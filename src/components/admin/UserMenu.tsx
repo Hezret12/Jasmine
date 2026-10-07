@@ -55,7 +55,7 @@ export function UserMenu() {
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
-            <Link href="/contact">
+            <Link href="/ru/contacts">
               <LifeBuoyIcon />
               Support
             </Link>

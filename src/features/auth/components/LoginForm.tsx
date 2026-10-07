@@ -134,7 +134,7 @@ export function LoginForm() {
 
       <p className="text-center text-sm text-muted-foreground">
         Don&apos;t have an account?{" "}
-        <Link href="/contact" className="font-medium text-primary hover:underline">
+        <Link href="/ru/contacts" className="font-medium text-primary hover:underline">
           Talk to sales
         </Link>
       </p>

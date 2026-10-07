@@ -22,17 +22,17 @@ export function StatCard({ label, value, icon: Icon, change, changeLabel = "vs l
   const TrendIcon = change !== undefined && change >= 0 ? ArrowUpRightIcon : ArrowDownRightIcon;
 
   return (
-    <Card className={cn("gap-4 p-5", className)}>
+    <Card className={cn("gap-4 p-5 transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-md", className)}>
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-medium text-muted-foreground">{label}</p>
         {Icon && (
-          <span className="grid size-8 place-items-center rounded-md border bg-muted/40 text-muted-foreground">
+          <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-primary">
             <Icon className="size-4" />
           </span>
         )}
       </div>
       <div className="grid gap-1.5">
-        <p className="text-h2 tabular-nums">{value}</p>
+        <p className="font-heading text-h1 tabular-nums">{value}</p>
         {change !== undefined && (
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <span
