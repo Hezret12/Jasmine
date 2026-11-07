@@ -312,8 +312,8 @@ html.bg-glass [data-site] main {
 html.dark.bg-glass [data-site] main {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--background) 10%, transparent),
-    color-mix(in srgb, var(--background) 40%, transparent)
+    color-mix(in srgb, var(--background) 6%, transparent),
+    color-mix(in srgb, var(--background) 30%, transparent)
   );
 }
 
@@ -322,7 +322,7 @@ html.bg-glass [data-site] .bg-card {
 }
 
 html.dark.bg-glass [data-site] .bg-card {
-  background-color: color-mix(in srgb, var(--card) 78%, transparent);
+  background-color: color-mix(in srgb, var(--card) 84%, transparent);
 }
 
 /* Theme switch: the new theme is revealed as a growing circle (see hooks/use-theme.ts).

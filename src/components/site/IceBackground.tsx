@@ -47,7 +47,7 @@ interface Palette {
 // The dark theme dims the bright garnish and ice so light text on top stays readable.
 const PALETTE: Record<Theme, Palette> = {
   light: { steel: ["#E8F0F4", "#D6E3EA", "#C3D4DE"], vignette: "rgba(40,80,105,0.16)", trail: "90,130,150", garnish: 0.7, ice: 0.9 },
-  dark: { steel: ["#1D3B4C", "#132B3A", "#0B1C27"], vignette: "rgba(0,8,14,0.45)", trail: "140,190,200", garnish: 0.45, ice: 0.35 },
+  dark: { steel: ["#4F6B7A", "#3D5868", "#2B4553"], vignette: "rgba(4,16,24,0.42)", trail: "170,205,215", garnish: 0.6, ice: 0.45 },
 };
 
 const TAU = Math.PI * 2;

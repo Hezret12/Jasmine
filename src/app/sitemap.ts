@@ -23,7 +23,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localizedEntries(sitePaths.home, { changeFrequency: "weekly", priority: 1 }),
     ...localizedEntries(sitePaths.catalog, { changeFrequency: "monthly", priority: 0.9 }),
     ...localizedEntries(sitePaths.news, { changeFrequency: "weekly", priority: 0.8 }),
-    ...localizedEntries(sitePaths.about, { changeFrequency: "yearly", priority: 0.7 }),
     ...localizedEntries(sitePaths.aboutUs, { changeFrequency: "yearly", priority: 0.6 }),
     ...localizedEntries(sitePaths.contacts, { changeFrequency: "yearly", priority: 0.6 }),
     ...articles.flatMap((article) =>
