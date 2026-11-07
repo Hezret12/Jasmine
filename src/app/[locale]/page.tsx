@@ -60,7 +60,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             <h1 className="mt-6 animate-in text-5xl leading-[1.05] font-semibold tracking-tight delay-100 duration-700 fill-mode-both fade-in slide-in-from-bottom-6 sm:text-6xl lg:text-7xl">
               {t.hero.titleLead}
               <br />
-              <span className="text-primary italic">{t.hero.titleAccent}</span>
+              <span className="text-primary">{t.hero.titleAccent}</span>
             </h1>
             <p className="mt-6 max-w-md animate-in text-lg leading-relaxed text-muted-foreground delay-200 duration-700 fill-mode-both fade-in slide-in-from-bottom-6">
               {t.hero.subtitle}

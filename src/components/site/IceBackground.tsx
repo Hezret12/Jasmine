@@ -8,8 +8,7 @@ import type { Theme } from "@/lib/theme";
 
 /**
  * Full-viewport animated backdrop for the public site's "glass" mode. Two
- * stacked canvases keep it cheap: a chilled steel surface with lemon slices,
- * mint leaves and condensation is painted once, and only the transparent layer
+ * stacked canvases keep it cheap: a chilled steel surface with tea leaves and condensation is painted once, and only the transparent layer
  * above it (melting ice cubes, running droplets) is redrawn while animating.
  */
 
@@ -47,8 +46,8 @@ interface Palette {
 
 // The dark theme dims the bright garnish and ice so light text on top stays readable.
 const PALETTE: Record<Theme, Palette> = {
-  light: { steel: ["#D9DFE3", "#BDC5CA", "#AAB4BB"], vignette: "rgba(80,95,105,0.2)", trail: "120,140,150", garnish: 1, ice: 1 },
-  dark: { steel: ["#1C2925", "#141E1B", "#0D1513"], vignette: "rgba(0,0,0,0.4)", trail: "150,180,170", garnish: 0.3, ice: 0.35 },
+  light: { steel: ["#E8F0F4", "#D6E3EA", "#C3D4DE"], vignette: "rgba(40,80,105,0.16)", trail: "90,130,150", garnish: 0.7, ice: 0.9 },
+  dark: { steel: ["#1D3B4C", "#132B3A", "#0B1C27"], vignette: "rgba(0,8,14,0.45)", trail: "140,190,200", garnish: 0.45, ice: 0.35 },
 };
 
 const TAU = Math.PI * 2;
@@ -124,61 +123,19 @@ function drawSteel(ctx: CanvasRenderingContext2D, width: number, height: number,
   ctx.fillRect(0, 0, width, height);
 }
 
-function drawLemonSlice(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(random(0, TAU));
-
-  ctx.fillStyle = "rgba(120,110,70,0.18)";
-  ctx.beginPath();
-  ctx.ellipse(3, 4, radius, radius * 0.95, 0, 0, TAU);
-  ctx.fill();
-
-  const flesh = ctx.createRadialGradient(0, 0, radius * 0.1, 0, 0, radius);
-  flesh.addColorStop(0, "#FFE066");
-  flesh.addColorStop(0.7, "#FFD200");
-  flesh.addColorStop(1, "#F7C030");
-  ctx.fillStyle = flesh;
-  ctx.beginPath();
-  ctx.arc(0, 0, radius, 0, TAU);
-  ctx.fill();
-
-  ctx.strokeStyle = "rgba(230,180,0,0.5)";
-  ctx.lineWidth = 1;
-  for (let segment = 0; segment < 8; segment++) {
-    const angle = (segment / 8) * TAU;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(Math.cos(angle) * radius * 0.92, Math.sin(angle) * radius * 0.92);
-    ctx.stroke();
-  }
-
-  ctx.strokeStyle = "rgba(200,150,0,0.5)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(0, 0, radius, 0, TAU);
-  ctx.stroke();
-
-  ctx.fillStyle = "rgba(255,255,255,0.35)";
-  ctx.beginPath();
-  ctx.ellipse(-radius * 0.3, -radius * 0.3, radius * 0.25, radius * 0.12, -0.6, 0, TAU);
-  ctx.fill();
-  ctx.restore();
-}
-
 function drawMintLeaf(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(random(-0.6, 0.6));
 
-  ctx.fillStyle = "rgba(60,80,40,0.15)";
+  ctx.fillStyle = "rgba(20,60,70,0.15)";
   ctx.beginPath();
   ctx.ellipse(2, 3, size * 0.5, size * 0.9, 0, 0, TAU);
   ctx.fill();
 
   const blade = ctx.createLinearGradient(0, -size, 0, size);
-  blade.addColorStop(0, "#7CB342");
-  blade.addColorStop(1, "#4E8728");
+  blade.addColorStop(0, "#4FC3B8");
+  blade.addColorStop(1, "#1F8A85");
   ctx.fillStyle = blade;
   ctx.beginPath();
   ctx.moveTo(0, -size);
@@ -186,7 +143,7 @@ function drawMintLeaf(ctx: CanvasRenderingContext2D, x: number, y: number, size:
   ctx.bezierCurveTo(-size * 0.6, size * 0.6, -size * 0.6, -size * 0.6, 0, -size);
   ctx.fill();
 
-  ctx.strokeStyle = "rgba(40,70,20,0.6)";
+  ctx.strokeStyle = "rgba(10,70,75,0.55)";
   ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.moveTo(0, -size);
@@ -306,9 +263,6 @@ function IceCanvas({ theme }: { theme: Theme }) {
     const paintBackdrop = () => {
       drawSteel(backdropContext, width, height, theme);
       backdropContext.globalAlpha = PALETTE[theme].garnish;
-      for (let i = 0; i < 4; i++) {
-        drawLemonSlice(backdropContext, random(width * 0.05, width * 0.45), random(height * 0.1, height * 0.9), random(28, 46));
-      }
       for (let i = 0; i < 10; i++) drawMintLeaf(backdropContext, random(0, width * 0.5), random(0, height), random(14, 26));
       backdropContext.globalAlpha = 1;
       const condensation = Math.floor((width * height) / 1500);

@@ -139,6 +139,10 @@ const ru = {
     back: "Назад к новостям",
     published: "Опубликовано",
     latest: "Последние публикации",
+    featured: "Главное",
+    more: "Ещё новости",
+    moreTitle: "Читайте также",
+    readingTime: "мин чтения",
   },
 
   catalog: {
@@ -148,6 +152,9 @@ const ru = {
     ingredients: "Состав",
     volume: "Объём",
     volumeValue: "500 мл",
+    filterLabel: "Категории вкусов",
+    all: "Все",
+    empty: "В этой категории пока нет вкусов.",
   },
 
   about: {

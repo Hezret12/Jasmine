@@ -138,6 +138,10 @@ const tk: Dictionary = {
     back: "Täzeliklere dolanmak",
     published: "Çap edilen senesi",
     latest: "Soňky makalalar",
+    featured: "Esasy",
+    more: "Beýleki täzelikler",
+    moreTitle: "Şeýle hem okaň",
+    readingTime: "min okamak",
   },
 
   catalog: {
@@ -147,6 +151,9 @@ const tk: Dictionary = {
     ingredients: "Düzümi",
     volume: "Göwrümi",
     volumeValue: "500 ml",
+    filterLabel: "Tagam kategoriýalary",
+    all: "Ählisi",
+    empty: "Bu kategoriýada entek tagam ýok.",
   },
 
   about: {

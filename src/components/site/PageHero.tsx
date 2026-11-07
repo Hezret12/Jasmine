@@ -13,7 +13,8 @@ interface PageHeroProps {
 export function PageHero({ eyebrow, title, description, mirrored = false }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden pt-28">
-      <div aria-hidden className="absolute inset-0 -z-10">
+      {/* The mask fades the glow out before the section edge, so the clipped blobs never leave a hard line. */}
+      <div aria-hidden className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">
         <div
           className={cn(
             "absolute top-0 size-96 animate-drift rounded-full blur-[120px]",
