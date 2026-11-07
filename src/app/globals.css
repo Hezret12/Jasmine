@@ -11,118 +11,125 @@
    Single source of truth for the visual language. Components only reference
    semantic tokens (bg-primary, text-muted-foreground, border-border, ...), so
    re-theming means editing the values below — not the components.
-   Palette: Mizemez Lezzet / JASMÍN iced tea (cream paper, amber tea, leaf green).
+   Palette: Mizemez Lezzet / JASMÍN — deep navy ink, glacier teal, mint leaf.
+   Light-theme text/accent pairs are tuned for WCAG AA (>= 4.5:1 on card and
+   background), so the light theme reads as crisply as the dark one.
    ============================================================================= */
 
 :root {
   /* Shape */
   --radius: 0.75rem;
 
-  /* Surfaces — warm cream paper */
-  --background: hsl(40 33% 96%);
-  --foreground: hsl(0 0% 10%);
-  --canvas: hsl(40 26% 93%);
-  --card: hsl(40 30% 99%);
-  --card-foreground: hsl(0 0% 10%);
-  --popover: hsl(40 30% 99%);
-  --popover-foreground: hsl(0 0% 10%);
+  /* Surfaces — cool, crisp paper with navy ink */
+  --background: hsl(204 33% 97%);
+  --foreground: hsl(204 62% 12%);
+  --canvas: hsl(204 28% 94%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(204 62% 12%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(204 62% 12%);
 
-  /* Brand — amber tea + tea-leaf green */
-  --primary: hsl(28 80% 52%);
+  /* Brand — glacier teal + mint leaf */
+  --primary: hsl(186 100% 26%);
   --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(113 30% 92%);
-  --secondary-foreground: hsl(113 41% 25%);
-  --leaf: hsl(113 41% 25%);
-  --leaf-foreground: hsl(40 33% 96%);
+  --secondary: hsl(186 40% 93%);
+  --secondary-foreground: hsl(186 90% 20%);
+  --leaf: hsl(166 62% 28%);
+  --leaf-foreground: hsl(0 0% 100%);
 
   /* Neutral helpers */
-  --muted: hsl(40 20% 90%);
-  --muted-foreground: hsl(0 0% 40%);
-  --accent: hsl(40 24% 91%);
-  --accent-foreground: hsl(0 0% 10%);
+  --muted: hsl(204 26% 94%);
+  --muted-foreground: hsl(204 16% 36%);
+  --accent: hsl(196 32% 94%);
+  --accent-foreground: hsl(204 62% 12%);
 
   /* Feedback */
-  --destructive: hsl(0 72% 50%);
+  --destructive: hsl(0 72% 48%);
   --destructive-foreground: hsl(0 0% 98%);
-  --success: hsl(113 41% 32%);
+  --success: hsl(158 64% 28%);
   --success-foreground: hsl(0 0% 100%);
-  --warning: hsl(42 96% 53%);
-  --warning-foreground: hsl(32 80% 30%);
-  --info: hsl(200 60% 42%);
+  --warning: hsl(40 96% 50%);
+  --warning-foreground: hsl(30 85% 26%);
+  --info: hsl(206 80% 40%);
   --info-foreground: hsl(0 0% 100%);
 
   /* Lines & focus */
-  --border: hsl(40 15% 85%);
-  --input: hsl(40 15% 82%);
-  --ring: hsl(28 80% 52%);
+  --border: hsl(204 24% 88%);
+  --input: hsl(204 20% 82%);
+  --ring: hsl(186 100% 30%);
 
-  /* Data visualisation — the flavour palette */
-  --chart-1: hsl(28 80% 52%);
-  --chart-2: hsl(113 41% 35%);
-  --chart-3: hsl(42 98% 53%);
-  --chart-4: hsl(6 63% 46%);
-  --chart-5: hsl(277 43% 44%);
+  /* Data visualisation */
+  --chart-1: hsl(186 100% 30%);
+  --chart-2: hsl(204 62% 28%);
+  --chart-3: hsl(40 96% 52%);
+  --chart-4: hsl(8 70% 52%);
+  --chart-5: hsl(268 45% 52%);
 
   /* Admin sidebar */
-  --sidebar: hsl(40 30% 98%);
-  --sidebar-foreground: hsl(0 0% 24%);
-  --sidebar-primary: hsl(28 80% 52%);
+  --sidebar: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(204 30% 26%);
+  --sidebar-primary: hsl(186 100% 26%);
   --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(40 20% 90%);
-  --sidebar-accent-foreground: hsl(0 0% 10%);
-  --sidebar-border: hsl(40 15% 85%);
-  --sidebar-ring: hsl(28 80% 52%);
+  --sidebar-accent: hsl(204 26% 94%);
+  --sidebar-accent-foreground: hsl(204 62% 12%);
+  --sidebar-border: hsl(204 24% 88%);
+  --sidebar-ring: hsl(186 100% 30%);
+
+  /* Shadow tint (HSL triplet) — navy in light, near-black in dark. */
+  --shadow-color: 204 60% 14%;
 }
 
-/* Dark ("steeped") theme — applied with `class="dark"` on <html>. */
+/* Dark ("steeped") theme — deep navy with luminous teal. Applied with `class="dark"` on <html>. */
 .dark {
-  --background: hsl(140 20% 7%);
-  --foreground: hsl(40 33% 96%);
-  --canvas: hsl(140 22% 5%);
-  --card: hsl(140 18% 10%);
-  --card-foreground: hsl(40 33% 96%);
-  --popover: hsl(140 18% 10%);
-  --popover-foreground: hsl(40 33% 96%);
+  --background: hsl(204 60% 8%);
+  --foreground: hsl(200 29% 96%);
+  --canvas: hsl(204 64% 6%);
+  --card: hsl(204 54% 12%);
+  --card-foreground: hsl(200 29% 96%);
+  --popover: hsl(204 54% 12%);
+  --popover-foreground: hsl(200 29% 96%);
 
-  --primary: hsl(37 90% 51%);
-  --primary-foreground: hsl(140 20% 7%);
-  --secondary: hsl(101 25% 18%);
-  --secondary-foreground: hsl(101 31% 55%);
-  --leaf: hsl(101 31% 55%);
-  --leaf-foreground: hsl(140 20% 7%);
+  --primary: hsl(180 55% 52%);
+  --primary-foreground: hsl(204 62% 10%);
+  --secondary: hsl(204 45% 17%);
+  --secondary-foreground: hsl(180 55% 72%);
+  --leaf: hsl(162 48% 54%);
+  --leaf-foreground: hsl(204 62% 10%);
 
-  --muted: hsl(140 15% 14%);
-  --muted-foreground: hsl(40 15% 70%);
-  --accent: hsl(140 14% 16%);
-  --accent-foreground: hsl(40 33% 96%);
+  --muted: hsl(204 42% 15%);
+  --muted-foreground: hsl(200 18% 72%);
+  --accent: hsl(204 40% 18%);
+  --accent-foreground: hsl(200 29% 96%);
 
   --destructive: hsl(0 68% 58%);
   --destructive-foreground: hsl(0 0% 98%);
-  --success: hsl(101 36% 55%);
-  --success-foreground: hsl(140 20% 7%);
+  --success: hsl(158 48% 52%);
+  --success-foreground: hsl(204 62% 10%);
   --warning: hsl(42 92% 58%);
   --warning-foreground: hsl(42 90% 72%);
-  --info: hsl(200 60% 62%);
-  --info-foreground: hsl(140 20% 7%);
+  --info: hsl(200 70% 64%);
+  --info-foreground: hsl(204 62% 10%);
 
-  --border: hsl(140 12% 18%);
-  --input: hsl(140 12% 22%);
-  --ring: hsl(37 90% 51%);
+  --border: hsl(204 36% 21%);
+  --input: hsl(204 34% 25%);
+  --ring: hsl(180 55% 52%);
 
-  --chart-1: hsl(37 90% 51%);
-  --chart-2: hsl(101 31% 55%);
-  --chart-3: hsl(48 95% 62%);
-  --chart-4: hsl(6 70% 60%);
-  --chart-5: hsl(277 50% 68%);
+  --chart-1: hsl(180 55% 52%);
+  --chart-2: hsl(206 70% 64%);
+  --chart-3: hsl(42 92% 60%);
+  --chart-4: hsl(8 72% 62%);
+  --chart-5: hsl(268 55% 70%);
 
-  --sidebar: hsl(140 19% 8%);
-  --sidebar-foreground: hsl(40 15% 78%);
-  --sidebar-primary: hsl(37 90% 51%);
-  --sidebar-primary-foreground: hsl(140 20% 7%);
-  --sidebar-accent: hsl(140 15% 14%);
-  --sidebar-accent-foreground: hsl(40 33% 96%);
-  --sidebar-border: hsl(140 12% 18%);
-  --sidebar-ring: hsl(37 90% 51%);
+  --sidebar: hsl(204 60% 9%);
+  --sidebar-foreground: hsl(200 18% 80%);
+  --sidebar-primary: hsl(180 55% 52%);
+  --sidebar-primary-foreground: hsl(204 62% 10%);
+  --sidebar-accent: hsl(204 42% 15%);
+  --sidebar-accent-foreground: hsl(200 29% 96%);
+  --sidebar-border: hsl(204 36% 21%);
+  --sidebar-ring: hsl(180 55% 52%);
+
+  --shadow-color: 204 80% 3%;
 }
 
 /* Map CSS variables to Tailwind utilities (bg-primary, text-success, ...). */
@@ -176,11 +183,19 @@
   --radius-2xl: calc(var(--radius) + 8px);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-xs: 0 1px 2px 0 hsl(var(--shadow-color) / 0.05);
+  --shadow-sm: 0 1px 3px 0 hsl(var(--shadow-color) / 0.08), 0 1px 2px -1px hsl(var(--shadow-color) / 0.06);
+  --shadow-md: 0 6px 16px -4px hsl(var(--shadow-color) / 0.1), 0 2px 4px -2px hsl(var(--shadow-color) / 0.06);
+  --shadow-lg: 0 18px 40px -12px hsl(var(--shadow-color) / 0.18), 0 4px 10px -4px hsl(var(--shadow-color) / 0.08);
+  --shadow-xl: 0 28px 60px -18px hsl(var(--shadow-color) / 0.28), 0 8px 18px -8px hsl(var(--shadow-color) / 0.12);
+  --shadow-2xl: 0 40px 80px -24px hsl(var(--shadow-color) / 0.38);
+  --shadow-card: 0 1px 2px 0 hsl(var(--shadow-color) / 0.05);
 }
 
-/* Typography scale & elevation. Usage: text-display, text-h1 ... text-h4, shadow-card. */
+/* Typography scale. Usage: text-display, text-h1 ... text-h4. */
 @theme {
   --text-display: 3.5rem;
   --text-display--line-height: 1.05;
@@ -206,12 +221,6 @@
   --text-h4--line-height: 1.5;
   --text-h4--letter-spacing: -0.01em;
   --text-h4--font-weight: 600;
-
-  --shadow-xs: 0 1px 2px 0 oklch(0.25 0.03 70 / 0.05);
-  --shadow-sm: 0 1px 3px 0 oklch(0.25 0.03 70 / 0.07), 0 1px 2px -1px oklch(0.25 0.03 70 / 0.05);
-  --shadow-md: 0 4px 10px -2px oklch(0.25 0.03 70 / 0.08), 0 2px 4px -2px oklch(0.25 0.03 70 / 0.05);
-  --shadow-lg: 0 12px 28px -6px oklch(0.25 0.03 70 / 0.12), 0 4px 10px -4px oklch(0.25 0.03 70 / 0.06);
-  --shadow-card: 0 1px 2px 0 oklch(0.25 0.03 70 / 0.04);
 }
 
 /* Page-level horizontal rhythm shared by public site sections. */
@@ -228,7 +237,7 @@
 
 /* Frosted surface used by the site header and its mobile menu. */
 @utility glass {
-  background: color-mix(in srgb, var(--card) 60%, transparent);
+  background: color-mix(in srgb, var(--card) 78%, transparent);
   backdrop-filter: blur(20px) saturate(140%);
 }
 
@@ -288,17 +297,32 @@
 }
 
 /* "Glass" background mode (public site only): the animated ice canvas sits
-   behind the page, so surfaces turn translucent to let it show through. */
+   behind the page, so surfaces turn translucent to let it show through.
+   The light theme keeps a stronger veil and near-opaque cards — navy ink must
+   never sit on a busy, pale canvas — while the dark theme can afford more
+   transparency. */
 html.bg-glass [data-site] main {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--background) 8%, transparent),
-    color-mix(in srgb, var(--background) 34%, transparent)
+    color-mix(in srgb, var(--background) 40%, transparent),
+    color-mix(in srgb, var(--background) 66%, transparent)
+  );
+}
+
+html.dark.bg-glass [data-site] main {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--background) 10%, transparent),
+    color-mix(in srgb, var(--background) 40%, transparent)
   );
 }
 
 html.bg-glass [data-site] .bg-card {
-  background-color: color-mix(in srgb, var(--card) 72%, transparent);
+  background-color: color-mix(in srgb, var(--card) 92%, transparent);
+}
+
+html.dark.bg-glass [data-site] .bg-card {
+  background-color: color-mix(in srgb, var(--card) 78%, transparent);
 }
 
 /* Theme switch: the new theme is revealed as a growing circle (see hooks/use-theme.ts).
@@ -342,14 +366,11 @@ html.bg-glass [data-site] .bg-card {
   h2,
   h3 {
     font-family: var(--font-heading);
+    letter-spacing: -0.02em;
   }
 
-  /* The serif ships old-style figures by default; lining figures read better in stats and prices. */
-  h1,
-  h2,
-  h3,
-  .font-heading {
-    font-feature-settings: "lnum";
+  ::selection {
+    background-color: color-mix(in srgb, var(--primary) 22%, transparent);
   }
 
   button:not(:disabled),

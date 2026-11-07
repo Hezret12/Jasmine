@@ -1,17 +1,29 @@
 import Link from "next/link";
-import { LeafIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 
+/** Brand mark: a tea leaf riding two waves of cold water. Inherits size from `className`. */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <span
-      aria-hidden
-      className={cn("grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground", className)}
-    >
-      <LeafIcon className="size-5" fill="currentColor" />
-    </span>
+    <svg aria-hidden viewBox="0 0 44 36" fill="none" className={cn("h-9 w-11 shrink-0", className)}>
+      {/* Leaf */}
+      <path d="M29.5 3c-7.4.4-12.6 4.6-13.3 11.6 6.9.1 12-4.1 13.3-11.6Z" className="fill-leaf" />
+      <path d="M17.6 13.4c3.2-2.6 6.4-5 10-7.8" className="stroke-leaf-foreground/70" strokeWidth="1.1" strokeLinecap="round" />
+      {/* Waves */}
+      <path
+        d="M3 21.5c3.2-2.6 6.5-2.6 9.7 0s6.5 2.6 9.7 0 6.5-2.6 9.7 0 6.5 2.6 9.7 0"
+        className="stroke-primary"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M3 28.5c3.2-2.6 6.5-2.6 9.7 0s6.5 2.6 9.7 0 6.5-2.6 9.7 0 6.5 2.6 9.7 0"
+        className="stroke-primary/55"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
 
@@ -38,9 +50,9 @@ export function Logo({ href = "/", className, iconOnly = false, withBrand = true
         <span className="sr-only">{siteConfig.name}</span>
       ) : (
         <span className="flex flex-col leading-none">
-          <span className="font-heading text-lg font-semibold tracking-tight">{siteConfig.name}</span>
+          <span className="font-heading text-[15px] font-bold tracking-[0.08em] uppercase">{siteConfig.name}</span>
           {withBrand && (
-            <span className="mt-0.5 text-[10px] tracking-[0.2em] text-muted-foreground uppercase">{siteConfig.brand}</span>
+            <span className="mt-1 text-[10px] font-semibold tracking-[0.28em] text-primary uppercase">{siteConfig.brand}</span>
           )}
         </span>
       )}

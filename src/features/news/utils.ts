@@ -31,3 +31,9 @@ export function todayIsoDate() {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
+
+/** Estimated reading time in whole minutes (~180 words per minute, never below 1). */
+export function readingMinutes(paragraphs: string[]) {
+  const words = paragraphs.join(" ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 180));
+}
