@@ -25,7 +25,6 @@ export const siteConfig = {
 export const sitePaths = {
   home: "",
   catalog: "/catalog",
-  about: "/about",
   aboutUs: "/about-us",
   news: "/news",
   contacts: "/contacts",
@@ -34,6 +33,6 @@ export const sitePaths = {
 export type SitePage = keyof typeof sitePaths;
 
 /** Header navigation order. Labels come from `dictionary.nav[page]`. */
-export const mainNavigation: SitePage[] = ["home", "catalog", "about", "aboutUs", "news", "contacts"];
+export const mainNavigation: SitePage[] = ["home", "catalog", "aboutUs", "news", "contacts"];
 
-export const footerCompanyNavigation: SitePage[] = ["about", "aboutUs", "news", "contacts"];
+export const footerCompanyNavigation: SitePage[] = ["aboutUs", "news", "contacts"];

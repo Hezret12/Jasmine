@@ -18,15 +18,10 @@ const tk: Dictionary = {
         description:
           "JASMÍN sowuk çaýynyň ähli tagamlary: limonly gara çaý, tokaý miweleri, gök çaý, nar, narpyz we şetdaly. Her içginiň düzümi, göwrümi we beýany.",
       },
-      about: {
-        title: "Öndüriji barada",
-        description:
-          "Mizemez Lezzet JASMÍN sowuk çaýyny nähili taýýarlaýar: çig malyň saýlanylyşy, sowuk ekstraksiýa, gaplama we Aşgabatdaky önümçilikde hil gözegçiligi.",
-      },
       aboutUs: {
         title: "Biz barada",
         description:
-          "Mizemez Lezzet toparynyň gymmatlyklary: aç-açan düzüm, ýokary hil hem-de müşderiler, işgärler we daşky gurşaw barada alada.",
+          "Mizemez Lezzet kompaniýasy barada: wezipämiz, Aşgabatdaky doly aýlawly JASMÍN önümçiligi, içginiň döredilişiniň tapgyrlary we gymmatlyklarymyz.",
       },
       news: {
         title: "JASMÍN täzelikleri",
@@ -43,7 +38,6 @@ const tk: Dictionary = {
   nav: {
     home: "Baş sahypa",
     catalog: "Katalog",
-    about: "Öndüriji barada",
     aboutUs: "Biz barada",
     news: "Täzelikler",
     contacts: "Habarlaşmak",
@@ -64,25 +58,37 @@ const tk: Dictionary = {
   },
 
   hero: {
-    eyebrow: "JASMÍN sowuk çaýy",
-    titleLead: "Tebigatyň serginligi",
-    titleAccent: "her owurtda",
+    eyebrow: "Türkmenistanda içgi öndüriji",
+    titleLead: "Mizemez Lezzet —",
+    titleAccent: "häzirki zaman içgi önümçiligi",
     subtitle:
-      "Saýlama çaý ýapraklaryndan we bişen miwelerden taýýarlanan tebigy sowuk çaý. Günüň islendik pursadynda serginlik berýän arassa we sazlaşykly tagam.",
-    ctaCatalog: "Kataloga göz aýlaň",
+      "JASMÍN tebigy sowuk çaýyny doly aýlawly öz zawodymyzda öndürýäris — çig maly saýlamakdan başlap, guýmaga we her tapgyryň hil gözegçiligine çenli.",
     ctaAbout: "Öndüriji barada",
-    imageAlt: "Buzly we täze miweli JASMÍN sowuk çaýynyň çüýşeleri",
+    ctaCatalog: "Önümleriň katalogy",
+    imageAlt: "Aşgabatdaky Mizemez Lezzet önümçilik toplumy",
+    newFlavor: "Täze tagam",
     stats: [
-      { value: "7 tagam", label: "JASMÍN toplumynda" },
-      { value: "500 ml", label: "amatly göwrüm" },
-      { value: "100%", label: "tebigy düzüm" },
+      { value: "2018", label: "esaslandyrylan ýyly" },
+      { value: "50K+", label: "aýda çüýşe" },
+      { value: "100%", label: "hil gözegçiligi" },
     ],
   },
 
+  producer: {
+    eyebrow: "Öndüriji",
+    title: "Her çüýşede däp",
+    lead: "Mizemez Lezzet — tebigy serginlediji içgileri öndüriji. Biz JASMÍN sowuk çaýyny hile we tagama alada edip taýýarlaýarys.",
+    imageAlt: "JASMÍN sowuk çaýynyň guýujy liniýasy",
+    more: "Biz barada giňişleýin",
+  },
+
   features: {
-    eyebrow: "Näme üçin JASMÍN",
+    eyebrow: "Artykmaçlyklar",
     title: "Serginletmek üçin döredildi",
     subtitle: "Her owurdyň kämil bolmagy üçin çaý içmek däplerini we häzirki zaman gaplaýyş tehnologiýalaryny birleşdirdik.",
+    standardLabel: "Biziň ölçegimiz",
+    standardValue: "100%",
+    standardText: "emeli reňkleýjisiz tebigy çaý demlemesi — öz barlaghanamyzda barlanyldy.",
     items: [
       {
         title: "Tebigy düzüm",
@@ -103,30 +109,39 @@ const tk: Dictionary = {
     ],
   },
 
-  refresh: {
-    eyebrow: "Sergin pursat",
-    title: "Serginlik paýlaýan owurt",
-    text: "Buz, bişen sitrus we täze demlenen çaý — JASMÍN-iň her owurdy serginlik bagyşlaýar we iň yssy günde-de teşneligi gandyrýar.",
-    imageAlt: "Buzly we sitrus dilimli sowuk çaý bulgury",
+  offer: {
+    eyebrow: "Teklip",
+    title: "Biz näme hödürleýäris",
+    subtitle: "Iş üçin ygtybarly hyzmatdaş: durnukly üpjünçilik, amatly şertler we müşderileriň halaýan önümleri.",
+    items: [
+      { title: "Lomaý üpjünçilik", description: "Islendik göwrümdäki tapgyrlar zawoddan gönüden-göni, amatly bahadan." },
+      { title: "Ýurt boýunça distribýusiýa", description: "Türkmenistanyň her welaýatynda resmi distribýutorlar." },
+      { title: "Bölek satuw we HoReCa", description: "Dükanlar, kafeler, restoranlar we myhmanhanalar bilen hyzmatdaşlyk." },
+      { title: "Korporatiw sargytlar", description: "Çäreler üçin içgiler we brendli sowgat toplumlary." },
+    ],
+    partnerTitle: "Mizemez Lezzet-iň hyzmatdaşy boluň",
+    partnerText: "Arza galdyryň — işiňiz üçin aýratyn teklip taýýarlarys.",
+    partnerCta: "Arza galdyrmak",
   },
 
   showcase: {
-    eyebrow: "Tagamlar toplumy",
+    eyebrow: "Önümler",
     title: "Öz JASMÍN-iňizi tapyň",
     subtitle: "Ýedi sany aýdyň tagam — limonly nusgawy gara çaýdan şireli şetdala çenli.",
     viewAll: "Ähli tagamlar",
+    listLabel: "Tagamy saýlaň",
   },
 
-  fresh: {
-    eyebrow: "Serginlik jikme-jiklikde",
-    title: "Her owurtda arassa lezzet",
-    subtitle: "Tebigy düzüm, sowuk buz we aýdyň miwe äheňleri — JASMÍN-i hakyky serginlediji edýän zatlar.",
-    captions: ["Sitrus we narpyz", "Ýalpyldawuk serginlik", "Buz we limon", "Tebigy tagam"],
-    tasting: [
-      { title: "Sitrus joşguny", description: "Aýdyň limon we laým ilkinji owurtdan tagamy oýarýar." },
-      { title: "Sergin narpyz", description: "Narpyz äheňi uzak wagtlap serginlik duýgusyny galdyrýar." },
-      { title: "Çaýyň çuňlugy", description: "Asylly çaý demlemesi ýumşak we arassa tagam bilen açylýar." },
-    ],
+  newsletter: {
+    title: "Täzeliklerden habarly boluň",
+    text: "JASMÍN-iň täze tagamlary we wakalary barada ilkinji bolup bilmek üçin ýazylyň.",
+    label: "Habarnama üçin elektron poçta",
+    placeholder: "Elektron poçtaňyz",
+    submit: "Ýazylmak",
+    sending: "Ýazylýar…",
+    success: "Taýýar! JASMÍN täzeliklerine ýazyldyňyz.",
+    invalid: "Dogry elektron poçta salgysyny giriziň",
+    error: "Ýazylmak başartmady. Täzeden synanyşyň.",
   },
 
   news: {
@@ -157,28 +172,27 @@ const tk: Dictionary = {
   },
 
   about: {
-    eyebrow: "Öndüriji barada",
     title: "Her çüýşede däp",
-    lead: "Mizemez Lezzet — tebigy serginlediji içgileri öndüriji. Biz JASMÍN sowuk çaýyny hile, tagama we her bir jikme-jiklige üns berip taýýarlaýarys.",
     paragraphs: [
       "Önümçiligimiz sowuk ekstraksiýa we gaplama üçin häzirki zaman enjamlary bilen üpjün edilen. Çaý ýapragynyň satyn alnyşyndan taýýar önümiň gaplanyşyna çenli her tapgyra gözegçilik edýäris.",
       "JASMÍN-iň her owurdy hakyky lezzet bagyşlar ýaly, saýlama çig mal, synagdan geçen reseptler we berk hil ölçegleri bilen işleýäris.",
       "JASMÍN toplumy — tebigatdan ylham alan ýedi tagam: limonly gara çaý, tokaý miweleri, gök çaý, nar, narpyz we şetdaly. Tebigy düzüm we aýawly tehnologiýa ysy hem-de peýdany saklaýar.",
     ],
-    imageAlt: "Mizemez Lezzet önümçiligindäki JASMÍN sowuk çaýy",
-    teaserImageAlt: "Narly JASMÍN sowuk çaýynyň çüýşesi",
+    imageAlt: "Mizemez Lezzet önümçiligindäki guýujy liniýa",
     stats: [
-      { value: "2018", label: "esaslandyrylan ýyly" },
+      { value: "5", label: "distribýusiýa welaýaty" },
+      { value: "500 ml", label: "çüýşäniň göwrümi" },
+      { value: "24/7", label: "önümçilige gözegçilik" },
       { value: "7", label: "toplumdaky tagam" },
-      { value: "50K+", label: "aýda çüýşe" },
-      { value: "100%", label: "hil gözegçiligi" },
     ],
+    processEyebrow: "Öndüriji",
     processTitle: "JASMÍN nähili döredilýär",
     process: [
       { title: "Çig malyň saýlanylyşy", description: "Iň gowy çaý ýapraklaryny we bişen miweleri ynamdar üpjün edijilerden satyn alýarys." },
       { title: "Sowuk ekstraksiýa", description: "Tagamy we ysy ýokary temperaturanyň täsiri bolmazdan, aýawly alýarys." },
       { title: "Guýmak we gaplamak", description: "Awtomatlaşdyrylan liniýa içgini 500 ml göwrümli çüýşelere guýýar." },
       { title: "Hil gözegçiligi", description: "Her tapgyry dükanlara ugratmazdan öň barlaýarys." },
+      { title: "Distribýusiýa", description: "Taýýar önümi ýurduň ähli welaýatlaryndaky distribýutorlara ugradýarys." },
     ],
   },
 
@@ -193,11 +207,8 @@ const tk: Dictionary = {
     eyebrow: "Biz barada",
     title: "Wezipämiz — serginlik paýlamak",
     lead: "Biz gowy içginiň dogruçyl bolmalydygyna ynanýarys: tebigy, täze we hakykatdan-da tagamly.",
-    paragraphs: [
-      "Mizemez Lezzet — çaýy söýýän adamlaryň topary. Biz tagamlary öwrenýäris, reseptleri synagdan geçirýäris we her bir önümiň ölçeglerimize laýyk gelmegini gazanýarys.",
-      "Maksadymyz — şatlyk getirýän we müşderilerimiziň gündelik durmuşynyň bir bölegine öwrülýän içgileri döretmek.",
-    ],
-    imageAlt: "JASMÍN sowuk gök çaýy",
+    cta: "Önümleriň katalogy",
+    imageAlt: "JASMÍN sowuk çaýynyň guýujy sehi",
     valuesTitle: "Gymmatlyklarymyz",
     values: [
       { title: "Dogruçyllyk", description: "Her etiketkada aç-açan düzüm we düşnükli maglumat." },

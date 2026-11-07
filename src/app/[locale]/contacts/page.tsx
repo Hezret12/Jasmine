@@ -52,7 +52,7 @@ export default async function ContactsPage({ params }: { params: LocaleParams })
             {channels.map(({ icon: Icon, label, value, href }) => (
               <li
                 key={label}
-                className="flex items-start gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40"
+                className="flex items-start gap-4 rounded-[1.25rem] border border-border bg-card p-5 shadow-card transition-colors hover:border-primary/40"
               >
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
                   <Icon aria-hidden className="size-5" />
@@ -71,8 +71,8 @@ export default async function ContactsPage({ params }: { params: LocaleParams })
             ))}
           </ul>
 
-          <div style={{ "--i": 1 } as React.CSSProperties} className="reveal rounded-3xl border border-border bg-card p-7">
-            <h2 className="mb-5 text-2xl font-semibold">{t.contacts.form.title}</h2>
+          <div id="contact-form" style={{ "--i": 1 } as React.CSSProperties} className="reveal scroll-mt-28 rounded-[1.75rem] border border-border bg-card p-7 shadow-card sm:p-8">
+            <h2 className="mb-5 text-2xl font-bold tracking-tight">{t.contacts.form.title}</h2>
             <ContactForm labels={t.contacts.form} />
           </div>
         </div>

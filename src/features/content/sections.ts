@@ -1,5 +1,4 @@
 import {
-  FactoryIcon,
   HeartHandshakeIcon,
   HomeIcon,
   type LucideIcon,
@@ -32,41 +31,36 @@ export const CONTENT_SECTIONS: ContentSection[] = [
   {
     id: "home",
     title: "Home page",
-    description: "Hero, key benefits and the photo band.",
+    description: "Hero, producer intro, benefits, business offer and newsletter.",
     icon: HomeIcon,
     blocks: [
       { key: "hero", title: "Hero" },
-      { key: "features", title: "Why JASMÍN" },
-      { key: "refresh", title: "Photo band" },
+      { key: "producer", title: "Producer intro" },
+      { key: "features", title: "Benefits" },
+      { key: "offer", title: "Business offer" },
+      { key: "newsletter", title: "Newsletter" },
     ],
   },
   {
     id: "flavours",
-    title: "Flavours & gallery",
-    description: "Catalog headings and the freshness gallery.",
+    title: "Flavours",
+    description: "Flavour showcase and catalog headings.",
     icon: PackageIcon,
     blocks: [
       { key: "showcase", title: "Flavour line-up (home)" },
       { key: "catalog", title: "Catalog page" },
-      { key: "fresh", title: "Freshness gallery" },
-    ],
-  },
-  {
-    id: "about",
-    title: "About the producer",
-    description: "Story, figures and the production process.",
-    icon: FactoryIcon,
-    blocks: [
-      { key: "about", title: "Producer page" },
-      { key: "gallery", title: "Factory gallery" },
     ],
   },
   {
     id: "about-us",
     title: "About us",
-    description: "Mission and company values.",
+    description: "Mission, production story, process, factory gallery and values.",
     icon: HeartHandshakeIcon,
-    blocks: [{ key: "aboutUs", title: "About us page" }],
+    blocks: [
+      { key: "aboutUs", title: "Mission & values" },
+      { key: "about", title: "Production story & process" },
+      { key: "gallery", title: "Factory gallery" },
+    ],
   },
   {
     id: "news",
