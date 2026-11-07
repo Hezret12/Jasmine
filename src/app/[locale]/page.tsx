@@ -22,11 +22,11 @@ import { toTelHref } from "@/lib/format";
 import { buildPageMetadata } from "@/lib/seo";
 import { getFlavors } from "@/features/catalog/api";
 import { getNewsArticles } from "@/features/news/api";
-import { formatNewsDate } from "@/features/news/utils";
 import { ArrowLink } from "@/components/site/ArrowLink";
-import { HeroWave, WaveLines } from "@/components/site/decor";
-import { FlavorShowcase } from "@/components/site/FlavorShowcase";
-import { NewsShowcase } from "@/components/site/NewsShowcase";
+import { CountUpValue, WaveLines } from "@/components/site/decor";
+import { FlavorTiles } from "@/components/site/FlavorTiles";
+import { PhotoHero } from "@/components/site/PhotoHero";
+import { NewsHeadline, NewsLeadCard } from "@/components/site/NewsCard";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
 const FEATURE_ICONS = [LeafIcon, SnowflakeIcon, ShieldCheckIcon, SparklesIcon];
@@ -44,109 +44,126 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 export default async function HomePage({ params }: { params: LocaleParams }) {
   const { locale, t } = await getLocaleContext(params);
   const [flavors, articles] = await Promise.all([getFlavors(), getNewsArticles()]);
-  // The catalog lists flavours in launch order, so the last one is the newest.
-  const newest = flavors.at(-1);
   const catalogHref = localizePath(locale, sitePaths.catalog);
   const aboutHref = localizePath(locale, sitePaths.aboutUs);
   const contactsHref = localizePath(locale, sitePaths.contacts);
 
-  const newsItems = articles.map((article) => ({
-    slug: article.slug,
-    href: localizePath(locale, `${sitePaths.news}/${article.slug}`),
-    image: article.image,
-    title: article.title[locale],
-    body: article.body[locale][0],
-    publishedAt: article.publishedAt,
-    dateLabel: formatNewsDate(article.publishedAt, locale),
-  }));
+  const [leadArticle, ...moreArticles] = articles;
 
   return (
     <>
-      {/* Hero — a photo panel that stays dark in both themes, so its colours are fixed. */}
-      <section className="px-2.5 pt-[4.25rem] sm:px-4">
-        <div className="relative isolate flex min-h-[calc(100dvh-5.5rem)] items-center overflow-hidden rounded-[1.75rem] bg-[#0b2230] text-white sm:rounded-[2.25rem] lg:min-h-[680px]">
-          <Image
-            src="/images/factory/complex.jpg"
-            alt={t.hero.imageAlt}
-            fill
-            priority
-            sizes="100vw"
-            className="-z-10 object-cover object-[70%_center]"
-          />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b2230] via-[#0b2230]/85 to-[#0b2230]/10" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b2230]/80 via-transparent to-[#0b2230]/30" />
+      {/* Hero — split photo hero (see PhotoHero for how it adapts to the theme). */}
+      <PhotoHero
+        image="/images/factory/complex.jpg"
+        imageAlt={t.hero.imageAlt}
+        imageClassName="object-[70%_center]"
+        className="lg:min-h-[640px]"
+      >
+        <p
+          style={{ "--d": 150 } as React.CSSProperties}
+          className="inline-flex animate-rise items-center gap-2 rounded-full border border-[var(--hero-line)] bg-[var(--hero-chip)] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[var(--hero-accent)] uppercase backdrop-blur-md"
+        >
+          <FactoryIcon aria-hidden className="size-3.5" />
+          {t.hero.eyebrow}
+        </p>
+        <h1
+          style={{ "--d": 260 } as React.CSSProperties}
+          className="mt-5 animate-rise text-[2rem] leading-[1.08] font-bold tracking-tight text-balance sm:mt-6 sm:text-5xl xl:text-[3.5rem]"
+        >
+          <span className="sm:whitespace-nowrap">{t.hero.titleLead}</span> <br className="hidden sm:block" />
+          <span className="text-[var(--hero-accent)]">{t.hero.titleAccent}</span>
+        </h1>
+        <p
+          style={{ "--d": 400 } as React.CSSProperties}
+          className="mt-5 max-w-xl animate-rise text-base leading-relaxed text-[var(--hero-soft)] sm:mt-6 sm:text-lg"
+        >
+          {t.hero.subtitle}
+        </p>
+        <div style={{ "--d": 540 } as React.CSSProperties} className="mt-7 flex animate-rise flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap sm:mt-8">
+          <Link
+            href={aboutHref}
+            className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--hero-cta)] px-6 text-sm font-bold text-[var(--hero-cta-ink)] shadow-lg shadow-[#46c8c8]/25 transition-[gap,background-color] outline-none hover:gap-3 hover:bg-[var(--hero-cta-hover)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-ring)]"
+          >
+            {t.hero.ctaAbout}
+            <ArrowRightIcon aria-hidden className="size-4" />
+          </Link>
+          <Link
+            href={catalogHref}
+            className="inline-flex h-12 items-center justify-center rounded-full border border-[var(--hero-line)] bg-[var(--hero-chip)] px-6 text-sm font-bold backdrop-blur-md transition-colors outline-none hover:border-[var(--hero-accent)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-ring)]"
+          >
+            {t.hero.ctaCatalog}
+          </Link>
+        </div>
+        <dl className="mt-8 grid max-w-lg grid-cols-3 gap-2 sm:mt-10 sm:gap-3">
+          {t.hero.stats.map((stat, index) => (
+            <div
+              key={stat.label}
+              style={{ "--d": 680 + index * 110 } as React.CSSProperties}
+              className="flex animate-rise flex-col rounded-2xl border border-[var(--hero-line)] bg-[var(--hero-chip)] px-3.5 py-3 backdrop-blur-md sm:px-4"
+            >
+              <dt className="order-2 mt-1 text-[11px] leading-snug text-[var(--hero-soft)] sm:text-xs">{stat.label}</dt>
+              <dd className="text-xl font-bold text-[var(--hero-accent)] tabular-nums sm:text-2xl">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </PhotoHero>
 
-          <div className="container-page relative py-14 pb-28 lg:py-20 lg:pb-32">
-            <div className="max-w-2xl">
-              <p className="inline-flex animate-in items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#5fd4d4] uppercase backdrop-blur-md duration-700 fill-mode-both fade-in slide-in-from-bottom-4">
-                <FactoryIcon aria-hidden className="size-3.5" />
-                {t.hero.eyebrow}
-              </p>
-              <h1 className="mt-6 animate-in text-4xl leading-[1.06] font-bold tracking-tight text-balance delay-100 duration-700 fill-mode-both fade-in slide-in-from-bottom-6 sm:text-5xl lg:text-[4rem]">
-                <span className="whitespace-nowrap">{t.hero.titleLead}</span> <br className="hidden sm:block" />
-                <span className="text-[#5fd4d4]">{t.hero.titleAccent}</span>
-              </h1>
-              <p className="mt-6 max-w-xl animate-in text-base leading-relaxed text-white/80 delay-200 duration-700 fill-mode-both fade-in slide-in-from-bottom-6 sm:text-lg">
-                {t.hero.subtitle}
-              </p>
-              <div className="mt-8 flex animate-in flex-wrap gap-3 delay-300 duration-700 fill-mode-both fade-in slide-in-from-bottom-6">
-                <Link
-                  href={aboutHref}
-                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#46c8c8] px-6 text-sm font-bold text-[#0b2230] shadow-lg shadow-[#46c8c8]/25 transition-[gap,background-color] outline-none hover:gap-3 hover:bg-[#5fd4d4] focus-visible:ring-[3px] focus-visible:ring-white/60"
-                >
-                  {t.hero.ctaAbout}
-                  <ArrowRightIcon aria-hidden className="size-4" />
-                </Link>
-                <Link
-                  href={catalogHref}
-                  className="inline-flex h-12 items-center rounded-full border border-white/30 px-6 text-sm font-bold text-white transition-colors outline-none hover:bg-white/10 focus-visible:ring-[3px] focus-visible:ring-white/60"
-                >
-                  {t.hero.ctaCatalog}
-                </Link>
+      {/* 01 — Producer: editorial layout — framed photo with a curtain reveal, numbered steps with hairlines. */}
+      <section className="container-page py-20 lg:py-28">
+        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+          <div className="reveal relative mx-auto w-full max-w-xl lg:max-w-none">
+            {/* Offset hairline frame behind the photo. */}
+            <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border border-primary/30 sm:translate-x-6 sm:translate-y-6" />
+            <div className="lux-curtain relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-muted shadow-2xl sm:aspect-[5/5.4]">
+              <Image
+                src="/images/factory/bottling-line.jpg"
+                alt={t.producer.imageAlt}
+                fill
+                sizes="(min-width: 1280px) 560px, (min-width: 1024px) 46vw, 100vw"
+                className="lux-settle object-cover"
+              />
+              <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
+              <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-3.5 text-white backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:p-4">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/15">
+                  <FactoryIcon aria-hidden className="size-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[10px] font-bold tracking-[0.2em] text-white/70 uppercase">{t.producer.badgeLabel}</span>
+                  <span className="block truncate font-heading text-base font-bold">{t.producer.badgeTitle}</span>
+                </span>
               </div>
-              <dl className="mt-10 grid max-w-lg animate-in grid-cols-3 gap-2.5 delay-500 duration-700 fill-mode-both fade-in slide-in-from-bottom-4 sm:gap-3">
-                {t.hero.stats.map((stat) => (
-                  <div key={stat.label} className="flex flex-col rounded-2xl border border-white/12 bg-white/[0.07] px-3.5 py-3 backdrop-blur-md sm:px-4">
-                    <dt className="order-2 mt-1 text-[11px] leading-snug text-white/70 sm:text-xs">{stat.label}</dt>
-                    <dd className="text-xl font-bold text-[#5fd4d4] tabular-nums sm:text-2xl">{stat.value}</dd>
-                  </div>
-                ))}
-              </dl>
+            </div>
+            {/* Floating founding-year card. */}
+            <div className="absolute top-8 -right-3 hidden animate-float rounded-2xl border border-border bg-card px-5 py-4 shadow-xl sm:block lg:-right-8">
+              <p className="font-heading text-3xl leading-none font-bold text-primary tabular-nums">{t.hero.stats[0]?.value}</p>
+              <p className="mt-1.5 text-xs text-muted-foreground">{t.hero.stats[0]?.label}</p>
             </div>
           </div>
 
-          {newest && (
-            <Link
-              href={`${catalogHref}#${newest.slug}`}
-              className="absolute right-6 bottom-24 hidden w-44 animate-float rounded-2xl border border-white/15 bg-white/10 p-2 shadow-2xl backdrop-blur-md transition-colors outline-none hover:bg-white/15 focus-visible:ring-[3px] focus-visible:ring-white/60 lg:block xl:right-12"
-            >
-              <span className="relative block aspect-[4/5] overflow-hidden rounded-xl bg-[#070d12]">
-                <Image src={newest.image} alt="" fill sizes="176px" className="object-cover" />
-              </span>
-              <span className="block px-1.5 pt-2.5 pb-1">
-                <span className="block text-[10px] font-bold tracking-[0.16em] text-[#5fd4d4] uppercase">
-                  {siteConfig.brand} · {t.hero.newFlavor}
-                </span>
-                <span className="mt-0.5 block font-heading text-base font-bold">{newest.name}</span>
-              </span>
-            </Link>
-          )}
-
-          <HeroWave />
-        </div>
-      </section>
-
-      {/* 01 — Producer */}
-      <section className="container-page py-16 lg:py-24">
-        <div className="reveal grid gap-10 overflow-hidden rounded-[2rem] border border-border bg-card p-6 shadow-card sm:p-10 lg:grid-cols-2 lg:gap-14 lg:p-14">
-          <div className="flex flex-col">
+          <div>
             <SectionHeading number={1} eyebrow={t.producer.eyebrow} title={t.producer.title} description={t.producer.lead} />
-            <ol className="mt-8 grid gap-3 sm:grid-cols-2">
+            <ol className="mt-10 rounded-[1.5rem] border border-border bg-card px-5 shadow-card sm:px-7">
               {t.about.process.slice(0, 4).map((step, index) => (
-                <li key={step.title} className="rounded-2xl border border-border bg-background/60 p-5 transition-colors hover:border-primary/40">
-                  <span className="text-xs font-bold text-primary tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-2 text-base font-bold">{step.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+                <li
+                  key={step.title}
+                  style={{ "--i": index } as React.CSSProperties}
+                  className="group reveal relative grid grid-cols-[3.25rem_1fr] gap-x-4 border-b border-border py-5 last:border-b-0 sm:grid-cols-[4rem_1fr] sm:py-6"
+                >
+                  <span
+                    aria-hidden
+                    className="font-heading text-3xl leading-none font-light text-primary/60 tabular-nums transition-colors duration-500 group-hover:text-primary sm:text-4xl"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="text-lg leading-snug font-bold transition-colors duration-300 group-hover:text-primary">{step.title}</h3>
+                    <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+                  </div>
+                  {/* Accent hairline that draws over the divider on hover. */}
+                  <span
+                    aria-hidden
+                    className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-700 ease-out group-hover:scale-x-100"
+                  />
                 </li>
               ))}
             </ol>
@@ -154,59 +171,69 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
               {t.producer.more}
             </ArrowLink>
           </div>
-          <div className="relative min-h-[320px] overflow-hidden rounded-[1.5rem] bg-muted">
-            <Image
-              src="/images/factory/bottling-line.jpg"
-              alt={t.producer.imageAlt}
-              fill
-              sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </div>
         </div>
       </section>
 
       {/* 02 — Products */}
       <section className="container-page py-16 lg:py-20">
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading number={2} eyebrow={t.showcase.eyebrow} title={t.showcase.title} description={t.showcase.subtitle} />
-          <ArrowLink href={catalogHref} variant="outline" className="shrink-0">
-            {t.showcase.viewAll}
-          </ArrowLink>
-        </div>
-        <FlavorShowcase flavors={flavors} locale={locale} labels={t.catalog} listLabel={t.showcase.listLabel} />
+        <SectionHeading number={2} eyebrow={t.showcase.eyebrow} title={t.showcase.title} description={t.showcase.subtitle} />
+        <FlavorTiles
+          flavors={flavors}
+          locale={locale}
+          catalogHref={catalogHref}
+          labels={t.catalog}
+          showcase={t.showcase}
+        />
       </section>
 
       {/* 03 — Advantages */}
-      <section className="container-page py-16 lg:py-20">
+      <section className="container-page py-16 lg:py-24">
         <SectionHeading number={3} eyebrow={t.features.eyebrow} title={t.features.title} description={t.features.subtitle} />
-        <div className="mt-12 grid gap-4 lg:grid-cols-[1fr_1.2fr] lg:gap-5">
-          <div className="reveal relative isolate flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#0f3346] to-[#0b2230] p-8 pb-16 text-white shadow-lg sm:p-10 sm:pb-16">
+        <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.2fr] lg:gap-5">
+          {/* Signature card: counting figure, slow light sweep, drifting water. */}
+          <div className="reveal relative isolate flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#103a4f] via-[#0c2b3b] to-[#081c27] p-8 pb-20 text-white shadow-2xl ring-1 ring-white/10 sm:p-10 sm:pb-20">
+            <div aria-hidden className="absolute -inset-1/2 -z-10 animate-lux-sheen bg-[conic-gradient(from_0deg,transparent_0deg,transparent_250deg,rgba(95,212,212,0.18)_300deg,transparent_340deg)]" />
             <div aria-hidden className="absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-[#46c8c8]/20 blur-3xl" />
-            <p className="text-xs font-bold tracking-[0.2em] text-[#5fd4d4] uppercase">{t.features.standardLabel}</p>
-            <div>
-              <p className="font-heading text-7xl leading-none font-bold text-[#5fd4d4] sm:text-8xl">{t.features.standardValue}</p>
-              <p className="mt-4 max-w-sm text-lg leading-relaxed text-white/80">{t.features.standardText}</p>
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-xs font-bold tracking-[0.22em] text-[#5fd4d4] uppercase">{t.features.standardLabel}</p>
+              <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-[#5fd4d4]/50 to-transparent" />
             </div>
-            <WaveLines className="text-[#46c8c8]" />
+            <div>
+              <p className="font-heading text-7xl leading-none font-bold tracking-tight text-[#5fd4d4] tabular-nums sm:text-8xl lg:text-[7rem]">
+                <CountUpValue value={t.features.standardValue} />
+              </p>
+              <p className="mt-5 max-w-sm text-lg leading-relaxed text-white/80">{t.features.standardText}</p>
+            </div>
+            <WaveLines animated className="text-[#46c8c8]" />
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
+
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {t.features.items.map((feature, index) => {
               const Icon = FEATURE_ICONS[index];
               return (
                 <li
                   key={feature.title}
                   style={{ "--i": index } as React.CSSProperties}
-                  className="group reveal relative overflow-hidden rounded-[1.5rem] border border-border bg-card p-6 pb-14 shadow-card transition-[translate,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
+                  className="group reveal relative isolate flex flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card p-7 shadow-card transition-[translate,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-primary/35 hover:shadow-xl"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                      <Icon aria-hidden className="size-5" />
+                  <span
+                    aria-hidden
+                    className="absolute -top-20 -right-20 -z-10 size-48 rounded-full bg-primary/15 opacity-0 blur-2xl transition-opacity duration-700 group-hover:opacity-100"
+                  />
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15 transition-[background-color,color,rotate] duration-500 group-hover:-rotate-6 group-hover:bg-primary group-hover:text-primary-foreground">
+                      <Icon aria-hidden className="size-[22px]" />
                     </span>
-                    <h3 className="text-base leading-snug font-bold">{feature.title}</h3>
+                    <span aria-hidden className="text-xs font-semibold text-muted-foreground/70 tabular-nums">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
-                  <WaveLines />
+                  <h3 className="mt-6 text-lg leading-snug font-bold">{feature.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-primary to-[#46c8c8] transition-transform duration-500 ease-out group-hover:scale-x-100"
+                  />
                 </li>
               );
             })}
@@ -273,7 +300,16 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             {t.news.all}
           </ArrowLink>
         </div>
-        <NewsShowcase items={newsItems} readMoreLabel={t.news.readMore} listLabel={t.news.latest} />
+        {leadArticle && (
+          <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-[1.35fr_1fr] lg:gap-5">
+            <NewsLeadCard article={leadArticle} locale={locale} labels={t.news} className="reveal" />
+            <ul aria-label={t.news.latest} className="grid grid-cols-1 content-start gap-3 lg:gap-4">
+              {moreArticles.slice(0, 3).map((article, index) => (
+                <NewsHeadline key={article.slug} article={article} locale={locale} labels={t.news} index={index} />
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
     </>
   );

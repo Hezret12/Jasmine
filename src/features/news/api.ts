@@ -43,9 +43,9 @@ function toArticle(values: NewsFormValues): NewsArticle {
     status: values.status,
     publishedAt: values.publishedAt,
     image: values.image,
-    title: { ru: values.titleRu, tk: values.titleTk },
-    excerpt: { ru: values.excerptRu, tk: values.excerptTk },
-    body: { ru: toParagraphs(values.bodyRu), tk: toParagraphs(values.bodyTk) },
+    title: { ru: values.titleRu, tk: values.titleTk, en: values.titleEn },
+    excerpt: { ru: values.excerptRu, tk: values.excerptTk, en: values.excerptEn },
+    body: { ru: toParagraphs(values.bodyRu), tk: toParagraphs(values.bodyTk), en: toParagraphs(values.bodyEn) },
   };
 }
 
@@ -69,7 +69,7 @@ export const newsApi = {
     let result = articles.filter((article) => status === "all" || article.status === status);
     if (search) {
       result = result.filter((article) =>
-        [article.title.ru, article.title.tk, article.slug].some((value) => value.toLowerCase().includes(search)),
+        [article.title.ru, article.title.tk, article.title.en, article.slug].some((value) => value.toLowerCase().includes(search)),
       );
     }
 

@@ -20,6 +20,11 @@ export const baseMetadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.name,
   formatDetection: { telephone: false },
+  // Search-console ownership tags; set the codes in the environment (see .env.example).
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }),
+    ...(process.env.NEXT_PUBLIC_YANDEX_VERIFICATION && { yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION }),
+  },
 };
 
 export const baseViewport: Viewport = {
@@ -78,6 +83,21 @@ export function serializeJsonLd(data: object) {
 
 const ORGANIZATION_ID = absoluteUrl("/#organization");
 
+/** 512×512 PNG of the brand mark — the format search engines accept most reliably. */
+const LOGO = { "@type": "ImageObject", url: absoluteUrl("/logo.png"), width: 512, height: 512 };
+
+/** Compact organization reference with the fields Google expects on articles (name, url, logo). */
+const organizationRef = () => ({
+  "@type": "Organization",
+  "@id": ORGANIZATION_ID,
+  name: siteConfig.name,
+  url: siteConfig.url,
+  logo: LOGO,
+});
+
+/** Languages the company communicates in — every site locale. */
+const availableLanguages = locales.map((item) => localeConfig[item].intl);
+
 export function organizationJsonLd(locale: Locale, t: Dictionary) {
   return {
     "@context": "https://schema.org",
@@ -87,13 +107,24 @@ export function organizationJsonLd(locale: Locale, t: Dictionary) {
         "@id": ORGANIZATION_ID,
         name: siteConfig.name,
         url: absoluteUrl(localizePath(locale)),
-        logo: absoluteUrl("/icon.svg"),
+        logo: LOGO,
         image: absoluteUrl(siteConfig.ogImage.url),
         description: t.meta.description,
         foundingDate: String(siteConfig.foundingYear),
         email: siteConfig.contact.email,
         telephone: siteConfig.contact.phone,
         brand: { "@type": "Brand", name: siteConfig.brand },
+        areaServed: { "@type": "Country", name: "Turkmenistan" },
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            telephone: siteConfig.contact.phone,
+            email: siteConfig.contact.email,
+            areaServed: "TM",
+            availableLanguage: availableLanguages,
+          },
+        ],
         address: {
           "@type": "PostalAddress",
           streetAddress: t.factory.address,
@@ -106,7 +137,7 @@ export function organizationJsonLd(locale: Locale, t: Dictionary) {
         "@id": absoluteUrl("/#website"),
         name: siteConfig.name,
         url: absoluteUrl(localizePath(locale)),
-        inLanguage: locale,
+        inLanguage: localeConfig[locale].intl,
         publisher: { "@id": ORGANIZATION_ID },
       },
     ],
@@ -126,27 +157,28 @@ export function breadcrumbJsonLd(locale: Locale, items: { name: string; path: st
   };
 }
 
-export function productListJsonLd(
+/**
+ * The catalog as a schema.org ItemList of flavours (name, anchor URL, photo).
+ * Deliberately not `Product`: Google requires a price, review or rating on every
+ * Product and flags the page otherwise — add `Product` + `offers` once prices are public.
+ */
+export function flavorListJsonLd(
+  locale: Locale,
   name: string,
-  products: { name: string; description: string; image: string; category: string }[],
+  flavors: { slug: string; name: string; image: string }[],
+  path: string,
 ) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name,
-    numberOfItems: products.length,
-    itemListElement: products.map((product, index) => ({
+    numberOfItems: flavors.length,
+    itemListElement: flavors.map((flavor, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      item: {
-        "@type": "Product",
-        name: `${siteConfig.brand} ${product.name}`,
-        description: product.description,
-        image: absoluteUrl(product.image),
-        category: product.category,
-        brand: { "@type": "Brand", name: siteConfig.brand },
-        manufacturer: { "@id": ORGANIZATION_ID },
-      },
+      name: `${siteConfig.brand} ${flavor.name}`,
+      url: absoluteUrl(`${localizePath(locale, path)}#${flavor.slug}`),
+      image: absoluteUrl(flavor.image),
     })),
   };
 }
@@ -164,10 +196,10 @@ export function newsArticleJsonLd(
     image: [absoluteUrl(article.image)],
     datePublished: article.publishedAt,
     dateModified: article.publishedAt,
-    inLanguage: locale,
+    inLanguage: localeConfig[locale].intl,
     mainEntityOfPage: url,
     url,
-    author: { "@id": ORGANIZATION_ID },
-    publisher: { "@id": ORGANIZATION_ID },
+    author: organizationRef(),
+    publisher: organizationRef(),
   };
 }

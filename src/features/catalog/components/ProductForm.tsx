@@ -48,6 +48,16 @@ const LANGUAGES = [
       ingredients: "Gara çaý, limon şiresi, şeker, suw",
     },
   },
+  {
+    key: "En",
+    title: "English",
+    description: "Shown on the English version of the catalog (/en/catalog).",
+    placeholders: {
+      subtitle: "Iced black tea with lemon",
+      description: "Describe the taste, aroma and character of the drink…",
+      ingredients: "Black tea, lemon juice, sugar, water",
+    },
+  },
 ] as const;
 
 /** Live preview of the catalog card header: photo, glow and category chip in the chosen accent colour. */
@@ -98,6 +108,9 @@ export function ProductForm({ mode, defaultValues, onSubmit, onCancel }: Product
       descriptionTk: "",
       ingredientsRu: "",
       ingredientsTk: "",
+      subtitleEn: "",
+      descriptionEn: "",
+      ingredientsEn: "",
       ...defaultValues,
     },
     mode: "onTouched",

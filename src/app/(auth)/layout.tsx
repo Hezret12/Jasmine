@@ -14,7 +14,7 @@ export const viewport: Viewport = baseViewport;
 
 const HIGHLIGHTS = [
   "Manage the JASMÍN catalog shown on the website",
-  "Publish news in Russian and Turkmen",
+  "Publish news in Russian, Turkmen and English",
   "Edit every text on the site without a developer",
 ];
 

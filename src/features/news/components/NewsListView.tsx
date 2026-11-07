@@ -45,7 +45,7 @@ export function NewsListView() {
     <div className="grid gap-6">
       <PageHeader
         title="News"
-        description="Write and publish the articles shown in the News section of the site, in Russian and Turkmen."
+        description="Write and publish the articles shown in the News section of the site, in Russian, Turkmen and English."
         actions={<CreateButton />}
       />
 

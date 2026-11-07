@@ -21,8 +21,8 @@ export function DeleteProductDialog({ flavor, onOpenChange, onDeleted }: DeleteP
       title="Delete this product?"
       description={
         <>
-          <span className="font-medium text-foreground">{flavor?.name}</span> will be removed from the catalog in both
-          languages. This can&apos;t be undone — switch it to draft instead if you only want to hide it.
+          <span className="font-medium text-foreground">{flavor?.name}</span> will be removed from the catalog in every
+          language. This can&apos;t be undone — switch it to draft instead if you only want to hide it.
         </>
       }
       confirmLabel="Delete product"

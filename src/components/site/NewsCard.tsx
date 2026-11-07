@@ -73,40 +73,107 @@ export function NewsCard({ article, locale, labels, index = 0, headingLevel: Hea
   );
 }
 
-/** Large horizontal card for the newest article at the top of the news page. */
-export function FeaturedNewsCard({ article, locale, labels }: Omit<NewsCardProps, "index" | "headingLevel">) {
+interface NewsLeadCardProps extends Omit<NewsCardProps, "index"> {
+  /** `hero` — full-width cover at the top of the news page; `default` — lead tile in a layout. */
+  size?: "hero" | "default";
+  /** Load the photo eagerly (it is above the fold). */
+  priority?: boolean;
+  className?: string;
+}
+
+/**
+ * Magazine-style cover: the photo fills the card and the headline sits on a
+ * dark gradient at the bottom. Used for the lead story on the home and news pages.
+ */
+export function NewsLeadCard({
+  article,
+  locale,
+  labels,
+  headingLevel: Heading = "h3",
+  size = "default",
+  priority = false,
+  className,
+}: NewsLeadCardProps) {
+  const hero = size === "hero";
+
   return (
-    <article className="group relative grid animate-in overflow-hidden rounded-[2rem] border border-border bg-card shadow-card transition-[box-shadow,border-color] delay-150 duration-700 fill-mode-both fade-in slide-in-from-bottom-6 hover:border-primary/30 hover:shadow-xl lg:grid-cols-[1.2fr_1fr]">
-      <div className="relative aspect-[16/10] overflow-hidden bg-muted lg:aspect-auto lg:min-h-[440px]">
-        <Image
-          src={article.image}
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 1280px) 670px, (min-width: 1024px) 54vw, 100vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-        />
-      </div>
-      <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-        <span className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold tracking-[0.16em] text-primary uppercase">
-          <span aria-hidden className="size-1.5 rounded-full bg-primary" />
-          {labels.featured}
-        </span>
-        <NewsMeta article={article} locale={locale} labels={labels} />
-        <h2 className="mt-3 font-heading text-3xl leading-tight font-bold text-balance sm:text-4xl">
-          <Link href={localizePath(locale, `/news/${article.slug}`)} className={cn(stretchedLink, "rounded-[2rem]")}>
+    <article
+      className={cn(
+        "group relative isolate flex flex-col justify-end overflow-hidden bg-[#0b2230] text-white shadow-lg",
+        hero ? "min-h-[420px] rounded-[2rem] sm:min-h-[480px] lg:min-h-[540px]" : "min-h-[380px] rounded-[1.75rem] lg:min-h-[460px]",
+        className,
+      )}
+    >
+      <Image
+        src={article.image}
+        alt=""
+        fill
+        priority={priority}
+        sizes={hero ? "(min-width: 1280px) 1216px, 100vw" : "(min-width: 1280px) 680px, (min-width: 1024px) 56vw, 100vw"}
+        className="-z-10 object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+      />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#06131b] via-[#06131b]/55 to-[#06131b]/5" />
+      {hero && <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06131b]/90 via-[#06131b]/45 to-transparent" />}
+
+      <div className={cn("relative", hero ? "max-w-2xl p-7 sm:p-10 lg:p-14" : "p-6 sm:p-8")}>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium text-white/80">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#46c8c8] px-2.5 py-1 text-[10px] font-bold tracking-[0.16em] text-[#0b2230] uppercase">
+            {labels.featured}
+          </span>
+          <time dateTime={article.publishedAt} className="font-semibold tracking-wide uppercase">
+            {formatNewsDate(article.publishedAt, locale)}
+          </time>
+          <span aria-hidden className="size-1 rounded-full bg-white/50" />
+          <span>
+            {readingMinutes(article.body[locale])} {labels.readingTime}
+          </span>
+        </div>
+        <Heading
+          className={cn(
+            "mt-4 leading-tight font-bold text-balance text-white",
+            hero ? "text-3xl sm:text-4xl lg:text-5xl" : "text-2xl sm:text-3xl",
+          )}
+        >
+          <Link href={localizePath(locale, `/news/${article.slug}`)} className={cn(stretchedLink, "rounded-[inherit]")}>
             {article.title[locale]}
           </Link>
-        </h2>
-        <p className="mt-4 text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">{article.excerpt[locale]}</p>
-        <span
-          aria-hidden
-          className="mt-8 inline-flex h-11 w-fit items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-md transition-[gap,box-shadow] duration-300 group-hover:gap-3 group-hover:shadow-lg"
-        >
+        </Heading>
+        <p className={cn("mt-3 line-clamp-2 leading-relaxed text-pretty text-white/80", hero ? "max-w-xl text-base sm:text-lg" : "max-w-lg text-sm sm:text-base")}>
+          {article.excerpt[locale]}
+        </p>
+        <span aria-hidden className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#5fd4d4]">
           {labels.readMore}
-          <ArrowRightIcon className="size-4" />
+          <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
         </span>
       </div>
     </article>
+  );
+}
+
+/** Compact headline row — thumbnail, meta and title — for the list beside a lead story. Render inside a list. */
+export function NewsHeadline({ article, locale, labels, index = 0 }: Omit<NewsCardProps, "headingLevel">) {
+  return (
+    <li style={{ "--i": index } as React.CSSProperties} className="reveal">
+      <article className="group relative flex h-full items-center gap-4 rounded-[1.25rem] border border-border bg-card p-3 shadow-card transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md sm:gap-5 sm:p-3.5">
+        <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-xl bg-muted min-[400px]:w-28 sm:w-36">
+          <Image
+            src={article.image}
+            alt=""
+            fill
+            sizes="144px"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+          />
+        </div>
+        <div className="min-w-0 flex-1 py-1 pr-1">
+          <NewsMeta article={article} locale={locale} labels={labels} />
+          <h3 className="mt-1.5 line-clamp-2 text-[15px] leading-snug font-bold break-words hyphens-auto transition-colors group-hover:text-primary sm:text-base">
+            <Link href={localizePath(locale, `/news/${article.slug}`)} className={cn(stretchedLink, "rounded-[1.25rem]")}>
+              {article.title[locale]}
+            </Link>
+          </h3>
+          <p className="mt-1 line-clamp-1 text-sm text-muted-foreground max-sm:hidden">{article.excerpt[locale]}</p>
+        </div>
+      </article>
+    </li>
   );
 }

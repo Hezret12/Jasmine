@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 /** Brand mark: a tea leaf riding two waves of cold water. Inherits size from `className`. */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 44 36" fill="none" className={cn("h-9 w-11 shrink-0", className)}>
+    <svg aria-hidden viewBox="0 0 44 36" fill="none" className={cn("h-8 w-10 shrink-0 sm:h-9 sm:w-11", className)}>
       {/* Leaf */}
       <path d="M29.5 3c-7.4.4-12.6 4.6-13.3 11.6 6.9.1 12-4.1 13.3-11.6Z" className="fill-leaf" />
       <path d="M17.6 13.4c3.2-2.6 6.4-5 10-7.8" className="stroke-leaf-foreground/70" strokeWidth="1.1" strokeLinecap="round" />
@@ -41,7 +41,7 @@ export function Logo({ href = "/", className, iconOnly = false, withBrand = true
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",
+        "inline-flex min-w-0 items-center gap-2 rounded-md outline-none sm:gap-2.5 focus-visible:ring-[3px] focus-visible:ring-ring/40",
         className,
       )}
     >
@@ -50,7 +50,7 @@ export function Logo({ href = "/", className, iconOnly = false, withBrand = true
         <span className="sr-only">{siteConfig.name}</span>
       ) : (
         <span className="flex flex-col leading-none">
-          <span className="font-heading text-[15px] font-bold tracking-[0.08em] uppercase">{siteConfig.name}</span>
+          <span className="font-heading text-[13px] font-bold tracking-[0.06em] uppercase sm:text-[15px] sm:tracking-[0.08em]">{siteConfig.name}</span>
           {withBrand && (
             <span className="mt-1 text-[10px] font-semibold tracking-[0.28em] text-primary uppercase">{siteConfig.brand}</span>
           )}

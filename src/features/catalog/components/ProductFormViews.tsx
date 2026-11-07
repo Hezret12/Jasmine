@@ -60,7 +60,7 @@ export function ProductCreateView() {
         backHref={LIST_HREF}
         backLabel="Products"
         title="Add product"
-        description="Add a flavour to the public catalog, with its description in both languages."
+        description="Add a flavour to the public catalog, with its description in every language."
       />
       <ProductForm mode="create" onSubmit={handleSubmit} onCancel={() => router.push(LIST_HREF)} />
     </div>
@@ -112,6 +112,9 @@ export function ProductEditView({ slug }: { slug: string }) {
             descriptionTk: flavor.description.tk,
             ingredientsRu: flavor.ingredients.ru,
             ingredientsTk: flavor.ingredients.tk,
+            subtitleEn: flavor.subtitle.en,
+            descriptionEn: flavor.description.en,
+            ingredientsEn: flavor.ingredients.en,
           }}
           onSubmit={handleSubmit}
           onCancel={() => router.push(LIST_HREF)}

@@ -11,7 +11,7 @@ const tk: Dictionary = {
       home: {
         title: "JASMÍN tebigy sowuk çaýy",
         description:
-          "Mizemez Lezzet kärhanasynyň JASMÍN sowuk çaýy: saýlama çaý ýapraklaryndan we bişen miwelerden ýedi tebigy tagam. Katalog, täzelikler we distribýutorlaryň salgylary.",
+          "Mizemez Lezzet-iň JASMÍN sowuk çaýy: saýlama çaý ýapraklaryndan we bişen miwelerden ýedi tebigy tagam. Katalog, täzelikler we distribýutorlaryň salgylary.",
       },
       catalog: {
         title: "JASMÍN tagamlarynyň katalogy",
@@ -19,7 +19,7 @@ const tk: Dictionary = {
           "JASMÍN sowuk çaýynyň ähli tagamlary: limonly gara çaý, tokaý miweleri, gök çaý, nar, narpyz we şetdaly. Her içginiň düzümi, göwrümi we beýany.",
       },
       aboutUs: {
-        title: "Biz barada",
+        title: "Biz barada: JASMÍN sowuk çaýynyň öndürijisi",
         description:
           "Mizemez Lezzet kompaniýasy barada: wezipämiz, Aşgabatdaky doly aýlawly JASMÍN önümçiligi, içginiň döredilişiniň tapgyrlary we gymmatlyklarymyz.",
       },
@@ -66,7 +66,6 @@ const tk: Dictionary = {
     ctaAbout: "Öndüriji barada",
     ctaCatalog: "Önümleriň katalogy",
     imageAlt: "Aşgabatdaky Mizemez Lezzet önümçilik toplumy",
-    newFlavor: "Täze tagam",
     stats: [
       { value: "2018", label: "esaslandyrylan ýyly" },
       { value: "50K+", label: "aýda çüýşe" },
@@ -80,6 +79,8 @@ const tk: Dictionary = {
     lead: "Mizemez Lezzet — tebigy serginlediji içgileri öndüriji. Biz JASMÍN sowuk çaýyny hile we tagama alada edip taýýarlaýarys.",
     imageAlt: "JASMÍN sowuk çaýynyň guýujy liniýasy",
     more: "Biz barada giňişleýin",
+    badgeLabel: "Aşgabat",
+    badgeTitle: "Doly aýlawly zawod",
   },
 
   features: {
@@ -129,7 +130,9 @@ const tk: Dictionary = {
     title: "Öz JASMÍN-iňizi tapyň",
     subtitle: "Ýedi sany aýdyň tagam — limonly nusgawy gara çaýdan şireli şetdala çenli.",
     viewAll: "Ähli tagamlar",
-    listLabel: "Tagamy saýlaň",
+    listLabel: "JASMÍN tagamlary",
+    details: "Giňişleýin",
+    allSubtitle: "JASMÍN tagamlarynyň doly katalogy",
   },
 
   newsletter: {

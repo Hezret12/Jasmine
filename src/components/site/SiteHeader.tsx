@@ -10,7 +10,7 @@ import { mainNavigation, sitePaths } from "@/config/site";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import { Logo } from "@/components/shared/Logo";
-import { BackgroundToggle, LocaleSwitcher, SiteThemeToggle } from "@/components/site/SiteControls";
+import { BackgroundToggle, controlGroupClass, LocaleSwitcher, SiteThemeToggle } from "@/components/site/SiteControls";
 
 function subscribeToScroll(onChange: () => void) {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -42,7 +42,7 @@ export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
         (scrolled || menuOpen) && "glass border-border/50 shadow-sm",
       )}
     >
-      <div className="container-page flex items-center justify-between gap-4 py-3">
+      <div className="container-page flex items-center justify-between gap-3 py-3">
         <Logo href={localizePath(locale)} className="shrink-0 whitespace-nowrap" />
 
         <nav aria-label={nav.main} className="hidden items-center gap-0.5 lg:flex">
@@ -61,18 +61,22 @@ export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <LocaleSwitcher locale={locale} label={controls.switchLanguage} />
-          {/* On phones these two move into the menu so the bar never overflows. */}
-          <BackgroundToggle labels={controls} className="max-sm:hidden" labelClassName="lg:max-xl:hidden" />
-          <SiteThemeToggle labels={controls} className="max-sm:hidden" labelClassName="lg:max-xl:hidden" />
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {/* Three languages do not fit beside the logo on phones; there the switcher lives in the menu. */}
+          <LocaleSwitcher locale={locale} label={controls.switchLanguage} className="max-sm:hidden" />
+          {/* Display toggles; on phones they move into the menu so the bar never overflows. */}
+          <div className={cn(controlGroupClass, "max-sm:hidden")}>
+            <BackgroundToggle labels={controls} />
+            <span aria-hidden className="h-4 w-px bg-border" />
+            <SiteThemeToggle labels={controls} />
+          </div>
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? nav.closeMenu : nav.openMenu}
-            className="grid size-9 place-items-center rounded-full border border-border bg-card/60 backdrop-blur-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 lg:hidden"
+            className="grid size-10 place-items-center rounded-full border border-border bg-card/80 shadow-xs backdrop-blur-md transition-colors outline-none hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/40 lg:hidden"
           >
             {menuOpen ? <XIcon className="size-5" /> : <MenuIcon className="size-5" />}
           </button>
@@ -99,9 +103,14 @@ export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
               {link.label}
             </Link>
           ))}
+          <LocaleSwitcher
+            locale={locale}
+            label={controls.switchLanguage}
+            className="mt-3 h-11 w-full sm:hidden [&>*]:h-9 [&>*]:flex-1"
+          />
           <div className="mt-3 flex gap-2 border-t border-border/50 pt-4 sm:hidden">
-            <BackgroundToggle labels={controls} />
-            <SiteThemeToggle labels={controls} />
+            <BackgroundToggle labels={controls} variant="full" />
+            <SiteThemeToggle labels={controls} variant="full" />
           </div>
         </nav>
       )}

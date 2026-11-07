@@ -35,7 +35,7 @@ export function FactoryGallery({ t }: { t: Dictionary["gallery"] }) {
             style={{ "--i": index } as React.CSSProperties}
             className={cn("group reveal relative overflow-hidden rounded-[1.5rem] border border-border bg-muted shadow-card", tile.className)}
           >
-            <figure className="size-full">
+            <figure className="lux-curtain size-full">
               <Image
                 src={tile.src}
                 alt={t.captions[index]}

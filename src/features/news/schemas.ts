@@ -6,7 +6,7 @@ const title = z.string().trim().min(3, "Enter a title (at least 3 characters)").
 const excerpt = z.string().trim().min(10, "Write a short summary (at least 10 characters)").max(200, "Keep it under 200 characters");
 const body = z.string().trim().min(20, "Write the article text (at least 20 characters)").max(5000, "Keep it under 5,000 characters");
 
-/** Admin news form. Both languages are required because every article is published on `/ru` and `/tk`. */
+/** Admin news form. Every language is required because each article is published on `/ru`, `/tk` and `/en`. */
 export const newsFormSchema = z.object({
   titleRu: title,
   titleTk: title,
@@ -14,6 +14,9 @@ export const newsFormSchema = z.object({
   excerptTk: excerpt,
   bodyRu: body,
   bodyTk: body,
+  titleEn: title,
+  excerptEn: excerpt,
+  bodyEn: body,
   slug: z
     .string()
     .trim()

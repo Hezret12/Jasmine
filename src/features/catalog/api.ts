@@ -42,9 +42,9 @@ function toFlavor(values: FlavorFormValues): Flavor {
     category: values.category,
     image: values.image,
     accent: values.accent.toUpperCase(),
-    subtitle: { ru: values.subtitleRu, tk: values.subtitleTk },
-    description: { ru: values.descriptionRu, tk: values.descriptionTk },
-    ingredients: { ru: values.ingredientsRu, tk: values.ingredientsTk },
+    subtitle: { ru: values.subtitleRu, tk: values.subtitleTk, en: values.subtitleEn },
+    description: { ru: values.descriptionRu, tk: values.descriptionTk, en: values.descriptionEn },
+    ingredients: { ru: values.ingredientsRu, tk: values.ingredientsTk, en: values.ingredientsEn },
   };
 }
 
@@ -70,7 +70,7 @@ export const catalogApi = {
     );
     if (search) {
       result = result.filter((flavor) =>
-        [flavor.name, flavor.subtitle.ru, flavor.subtitle.tk].some((value) => value.toLowerCase().includes(search)),
+        [flavor.name, flavor.subtitle.ru, flavor.subtitle.tk, flavor.subtitle.en].some((value) => value.toLowerCase().includes(search)),
       );
     }
 

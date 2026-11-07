@@ -5,9 +5,10 @@ import type { Locale } from "@/i18n/config";
 const MONTHS: Record<Locale, string[]> = {
   ru: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
   tk: ["ýanwar", "fewral", "mart", "aprel", "maý", "iýun", "iýul", "awgust", "sentýabr", "oktýabr", "noýabr", "dekabr"],
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
 };
 
-/** `2026-09-15` → `15 сентября 2026` / `15 sentýabr 2026`. */
+/** `2026-09-15` → `15 сентября 2026` / `15 sentýabr 2026` / `15 September 2026`. */
 export function formatNewsDate(isoDate: string, locale: Locale) {
   const [year, month, day] = isoDate.split("-").map(Number);
   return `${day} ${MONTHS[locale][month - 1]} ${year}`;

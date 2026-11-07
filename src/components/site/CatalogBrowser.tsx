@@ -75,7 +75,7 @@ export function CatalogBrowser({ flavors, locale, labels }: CatalogBrowserProps)
       </div>
 
       {visible.length > 0 ? (
-        <ul key={category} className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul key={category} className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4">
           {visible.map((flavor, index) => (
             <FlavorCard
               key={flavor.slug}
@@ -84,7 +84,7 @@ export function CatalogBrowser({ flavors, locale, labels }: CatalogBrowserProps)
               labels={labels}
               index={index}
               headingLevel="h2"
-              priority={!hasFiltered && index < 3}
+              priority={!hasFiltered && index < 4}
               entrance={hasFiltered ? "enter" : "reveal"}
             />
           ))}
