@@ -7,7 +7,7 @@ const subtitle = z.string().trim().min(3, "Enter a short tagline (at least 3 cha
 const description = z.string().trim().min(20, "Describe the taste (at least 20 characters)").max(400, "Keep it under 400 characters");
 const ingredients = z.string().trim().min(3, "List the ingredients").max(160, "Keep it under 160 characters");
 
-/** Admin product form. Texts are required in both languages; the name is the label name and is not translated. */
+/** Admin product form. Texts are required in every language (RU, TK, EN); the name is the label name and is not translated. */
 export const flavorFormSchema = z.object({
   name: z.string().trim().min(2, "Product name is required").max(60, "Keep it under 60 characters"),
   slug: z
@@ -26,6 +26,9 @@ export const flavorFormSchema = z.object({
   descriptionTk: description,
   ingredientsRu: ingredients,
   ingredientsTk: ingredients,
+  subtitleEn: subtitle,
+  descriptionEn: description,
+  ingredientsEn: ingredients,
 });
 
 export type FlavorFormValues = z.infer<typeof flavorFormSchema>;

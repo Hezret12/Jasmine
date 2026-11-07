@@ -3,10 +3,11 @@ import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import ru, { type Dictionary } from "@/i18n/dictionaries/ru";
 import tk from "@/i18n/dictionaries/tk";
+import en from "@/i18n/dictionaries/en";
 
 export type { Dictionary };
 
-const dictionaries: Record<Locale, Dictionary> = { ru, tk };
+const dictionaries: Record<Locale, Dictionary> = { ru, tk, en };
 
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];

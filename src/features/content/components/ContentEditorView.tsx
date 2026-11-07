@@ -33,10 +33,9 @@ function readSection(content: SiteContent, section: ContentSection): SectionValu
   for (const block of section.blocks) {
     // Russian is the source dictionary, so it defines which fields exist.
     for (const field of flattenText(content.ru[block.key])) {
-      values[`${block.key}.${field.path}`] = {
-        ru: field.value,
-        tk: getAtPath(content.tk[block.key], field.path),
-      };
+      values[`${block.key}.${field.path}`] = Object.fromEntries(
+        locales.map((locale) => [locale, locale === "ru" ? field.value : getAtPath(content[locale][block.key], field.path)]),
+      ) as Localized;
     }
   }
   return values;
@@ -81,13 +80,13 @@ interface TextFieldRowProps {
 }
 
 function TextFieldRow({ id, label, value, onChange }: TextFieldRowProps) {
-  const multiline = Math.max(value.ru.length, value.tk.length) > LONG_TEXT;
+  const multiline = Math.max(...locales.map((locale) => value[locale].length)) > LONG_TEXT;
   const Field = multiline ? Textarea : Input;
 
   return (
     <fieldset className="grid gap-2">
       <legend className="mb-2 text-sm font-medium">{label}</legend>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {locales.map((locale) => {
           const empty = value[locale].trim() === "";
           return (
@@ -217,7 +216,7 @@ export function ContentEditorView({ sectionId }: { sectionId?: string }) {
     <div className="grid gap-6">
       <PageHeader
         title="Site content"
-        description="Edit every text on the public website, side by side in Russian and Turkmen."
+        description="Edit every text on the public website, side by side in Russian, Turkmen and English."
       />
       {error ? (
         <Card>

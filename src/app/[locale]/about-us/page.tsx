@@ -18,7 +18,8 @@ import { localizePath } from "@/i18n/config";
 import { getLocaleContext, type LocaleParams } from "@/i18n";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { HeroWave, WaveLines } from "@/components/site/decor";
+import { CountUpValue, WaveLines } from "@/components/site/decor";
+import { PhotoHero } from "@/components/site/PhotoHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { FactoryGallery } from "@/components/site/sections";
 
@@ -33,6 +34,8 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 export default async function AboutUsPage({ params }: { params: LocaleParams }) {
   const { locale, t } = await getLocaleContext(params);
   const [intro, ...paragraphs] = t.about.paragraphs;
+  // Figures shown as badges on the hero photo: production monitoring and distribution regions.
+  const heroStats = { monitoring: t.about.stats[2], regions: t.about.stats[0] };
 
   return (
     <>
@@ -43,48 +46,62 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
         ])}
       />
 
-      {/* Hero panel — always dark, like the home hero. */}
-      <section className="px-2.5 pt-[4.25rem] sm:px-4">
-        <div className="relative isolate flex min-h-[460px] items-center overflow-hidden rounded-[1.75rem] bg-[#0b2230] text-white sm:rounded-[2.25rem] lg:min-h-[520px]">
-          <Image src="/images/factory/warehouse.jpg" alt={t.aboutUs.imageAlt} fill priority sizes="100vw" className="-z-10 object-cover" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b2230] via-[#0b2230]/85 to-[#0b2230]/35" />
-          <div className="container-page py-14 pb-28 lg:pb-32">
-            <SectionHeading
-              as="h1"
-              number={1}
-              eyebrow={t.aboutUs.eyebrow}
-              title={t.aboutUs.title}
-              description={t.aboutUs.lead}
-              inverted
-              className="animate-in duration-700 fill-mode-both fade-in slide-in-from-bottom-6"
-            />
-            <Link
-              href={localizePath(locale, sitePaths.catalog)}
-              className="mt-8 inline-flex h-12 animate-in items-center gap-2 rounded-full bg-[#46c8c8] px-6 text-sm font-bold text-[#0b2230] transition-[gap,background-color] delay-200 duration-700 fill-mode-both outline-none fade-in hover:gap-3 hover:bg-[#5fd4d4] focus-visible:ring-[3px] focus-visible:ring-white/60"
-            >
-              {t.aboutUs.cta}
-              <ArrowRightIcon aria-hidden className="size-4" />
-            </Link>
+      <PhotoHero
+        image="/images/factory/warehouse.jpg"
+        imageAlt={t.aboutUs.imageAlt}
+        className="lg:min-h-[520px]"
+        overlay={
+          <div className="absolute inset-x-3 bottom-3 flex flex-wrap gap-2 sm:inset-x-4 sm:bottom-4 sm:gap-3">
+            {[heroStats.monitoring, heroStats.regions].filter(Boolean).map((stat, index) => (
+              <div
+                key={stat!.label}
+                style={{ "--d": 700 + index * 150 } as React.CSSProperties}
+                className="flex animate-rise items-center gap-3 rounded-2xl border border-white/25 bg-white/15 px-3.5 py-2.5 text-white shadow-lg backdrop-blur-md sm:px-4 sm:py-3"
+              >
+                <span className="font-heading text-xl leading-none font-bold sm:text-2xl">{stat!.value}</span>
+                <span className="max-w-28 text-[11px] leading-tight text-white/85 sm:text-xs">{stat!.label}</span>
+              </div>
+            ))}
           </div>
-          <HeroWave />
-        </div>
-      </section>
+        }
+      >
+        <SectionHeading
+          as="h1"
+          number={1}
+          eyebrow={t.aboutUs.eyebrow}
+          title={t.aboutUs.title}
+          description={t.aboutUs.lead}
+          inverted
+          className="animate-rise [--d:180]"
+        />
+        <Link
+          href={localizePath(locale, sitePaths.catalog)}
+          style={{ "--d": 420 } as React.CSSProperties}
+          className="mt-8 inline-flex h-12 animate-rise items-center gap-2 rounded-full bg-[var(--hero-cta)] px-6 text-sm font-bold text-[var(--hero-cta-ink)] shadow-lg shadow-[#46c8c8]/25 transition-[gap,background-color] outline-none hover:gap-3 hover:bg-[var(--hero-cta-hover)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-ring)]"
+        >
+          {t.aboutUs.cta}
+          <ArrowRightIcon aria-hidden className="size-4" />
+        </Link>
+      </PhotoHero>
 
       {/* Story */}
       <section className="container-page py-16 lg:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="reveal relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-border bg-muted shadow-lg">
-            <Image
-              src="/images/factory/bottling-line.jpg"
-              alt={t.about.imageAlt}
-              fill
-              sizes="(min-width: 1280px) 590px, (min-width: 1024px) 48vw, 100vw"
-              className="object-cover"
-            />
+          <div className="reveal relative">
+            <div aria-hidden className="absolute inset-0 -translate-x-4 translate-y-4 rounded-[2rem] border border-primary/30 sm:-translate-x-6 sm:translate-y-6" />
+            <div className="lux-curtain relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-muted shadow-2xl">
+              <Image
+                src="/images/factory/bottling-line.jpg"
+                alt={t.about.imageAlt}
+                fill
+                sizes="(min-width: 1280px) 590px, (min-width: 1024px) 48vw, 100vw"
+                className="lux-settle object-cover"
+              />
+            </div>
           </div>
           <div className="reveal">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.about.title}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-foreground/85">{intro}</p>
+            <p className="mt-6 border-l-2 border-primary pl-5 text-lg leading-relaxed text-foreground/90">{intro}</p>
             {paragraphs.map((paragraph) => (
               <p key={paragraph} className="mt-4 leading-relaxed text-muted-foreground">
                 {paragraph}
@@ -100,7 +117,9 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
           {t.about.stats.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center px-4 text-center">
               <dt className="order-2 mt-2 text-sm text-muted-foreground">{stat.label}</dt>
-              <dd className="font-heading text-4xl font-bold text-primary tabular-nums sm:text-5xl">{stat.value}</dd>
+              <dd className="font-heading text-4xl font-bold text-primary tabular-nums sm:text-5xl">
+                <CountUpValue value={stat.value} />
+              </dd>
             </div>
           ))}
         </dl>
@@ -109,8 +128,8 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
       {/* Process timeline */}
       <section className="container-page py-16 lg:py-24">
         <SectionHeading number={2} eyebrow={t.about.processEyebrow} title={t.about.processTitle} />
-        <ol className="relative mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-          <span aria-hidden className="absolute top-7 right-[10%] left-[10%] hidden h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent lg:block" />
+        <ol className="reveal relative mt-12 grid gap-10 rounded-[1.75rem] border border-border bg-card p-6 shadow-card sm:grid-cols-2 sm:p-8 lg:grid-cols-5 lg:gap-6 lg:px-6 lg:py-10">
+          <span aria-hidden className="lux-draw absolute top-[4.25rem] right-[10%] left-[10%] hidden h-px bg-gradient-to-r from-primary/20 via-primary to-primary/20 lg:block" />
           {t.about.process.map((step, index) => {
             const Icon = PROCESS_ICONS[index] ?? LeafIcon;
             return (

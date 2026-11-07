@@ -29,7 +29,7 @@ export function setAtPath(target: unknown, path: string, value: string) {
   if (last !== undefined && parent && typeof parent === "object") (parent as Record<string, unknown>)[last] = value;
 }
 
-const WORD_OVERRIDES: Record<string, string> = { cta: "Button", alt: "alt text", tk: "TK", ru: "RU" };
+const WORD_OVERRIDES: Record<string, string> = { cta: "Button", alt: "alt text", tk: "TK", ru: "RU", en: "EN" };
 
 /** `stats.0.label` → `Stats 1 · Label`, `ctaCatalog` → `Button catalog`. */
 export function fieldLabel(path: string) {

@@ -8,7 +8,7 @@ interface SectionHeadingProps {
   description?: React.ReactNode;
   /** `h1` for page heroes, `h2` (default) for sections. */
   as?: "h1" | "h2";
-  /** Light text for use on dark photo panels. */
+  /** Use the `.hero-panel` ink colours (for headings on photo hero panels). */
   inverted?: boolean;
   className?: string;
 }
@@ -31,7 +31,7 @@ export function SectionHeading({
         <p
           className={cn(
             "flex items-center gap-3 text-xs font-semibold tracking-[0.2em] uppercase",
-            inverted ? "text-[#5fd4d4]" : "text-primary",
+            inverted ? "text-[var(--hero-accent)]" : "text-primary",
           )}
         >
           {number !== undefined && (
@@ -47,7 +47,7 @@ export function SectionHeading({
         className={cn(
           "mt-4 font-bold tracking-tight text-balance",
           isPageTitle ? "text-4xl sm:text-5xl lg:text-6xl" : "text-3xl sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]",
-          inverted && "text-white",
+          inverted && "text-[var(--hero-ink)]",
         )}
       >
         {title}
@@ -56,7 +56,7 @@ export function SectionHeading({
         <p
           className={cn(
             "text-pretty",
-            inverted ? "text-white/75" : "text-muted-foreground",
+            inverted ? "text-[var(--hero-soft)]" : "text-muted-foreground",
             isPageTitle ? "mt-5 text-lg leading-relaxed sm:text-xl" : "mt-4 text-base leading-relaxed sm:text-lg",
           )}
         >

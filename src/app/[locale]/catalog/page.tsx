@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 
 import { sitePaths } from "@/config/site";
 import { getLocaleContext, type LocaleParams } from "@/i18n";
-import { breadcrumbJsonLd, buildPageMetadata, productListJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, buildPageMetadata, flavorListJsonLd } from "@/lib/seo";
 import { getFlavors } from "@/features/catalog/api";
-import { flavorCategoryLabels } from "@/features/catalog/mockData";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { CatalogBrowser } from "@/components/site/CatalogBrowser";
 import { PageHero } from "@/components/site/PageHero";
@@ -27,14 +26,11 @@ export default async function CatalogPage({ params }: { params: LocaleParams }) 
         ])}
       />
       <JsonLd
-        data={productListJsonLd(
+        data={flavorListJsonLd(
+          locale,
           t.catalog.title,
-          flavors.map((flavor) => ({
-            name: flavor.name,
-            description: flavor.description[locale],
-            image: flavor.image,
-            category: flavorCategoryLabels[flavor.category][locale],
-          })),
+          flavors.map(({ slug, name, image }) => ({ slug, name, image })),
+          sitePaths.catalog,
         )}
       />
 

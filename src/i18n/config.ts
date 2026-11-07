@@ -1,9 +1,9 @@
 /**
  * Locale configuration for the public site. Every public URL is prefixed with
- * its locale (`/ru/catalog`, `/tk/catalog`) so each language is a real,
+ * its locale (`/ru/catalog`, `/tk/catalog`, `/en/catalog`) so each language is a real,
  * indexable page with its own canonical and hreflang alternates.
  */
-export const locales = ["ru", "tk"] as const;
+export const locales = ["ru", "tk", "en"] as const;
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "ru";
@@ -14,6 +14,7 @@ export type Localized<T = string> = Record<Locale, T>;
 export const localeConfig: Record<Locale, { label: string; name: string; openGraph: string; intl: string }> = {
   ru: { label: "RU", name: "Русский", openGraph: "ru_RU", intl: "ru-RU" },
   tk: { label: "TK", name: "Türkmençe", openGraph: "tk_TM", intl: "tk-TM" },
+  en: { label: "EN", name: "English", openGraph: "en_US", intl: "en-US" },
 };
 
 export function isLocale(value: string): value is Locale {

@@ -255,6 +255,99 @@
   }
 }
 
+/* -----------------------------------------------------------------------------
+   Photo hero panels (home, about — see PhotoHero). Same layout in both themes;
+   these variables set the panel tone: crisp white with navy ink in the light
+   theme, deep navy with white ink in the dark theme.
+   ----------------------------------------------------------------------------- */
+.hero-panel {
+  --hero-top: #fff;
+  --hero-veil: 204 40% 97%;
+  --hero-glow: color-mix(in srgb, var(--primary) 10%, transparent);
+  --hero-glow-2: rgb(70 200 200 / 0.15);
+  --hero-ink: var(--foreground);
+  --hero-soft: color-mix(in srgb, var(--foreground) 74%, transparent);
+  --hero-accent: var(--primary);
+  --hero-chip: color-mix(in srgb, #fff 78%, transparent);
+  --hero-line: color-mix(in srgb, var(--foreground) 13%, transparent);
+  --hero-cta: var(--primary);
+  --hero-cta-hover: color-mix(in srgb, var(--primary) 88%, #000);
+  --hero-cta-ink: var(--primary-foreground);
+  --hero-ring: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.dark .hero-panel {
+  --hero-top: #0f2c3b;
+  --hero-veil: 202 62% 11%;
+  --hero-glow: rgb(70 200 200 / 0.14);
+  --hero-glow-2: rgb(26 163 166 / 0.16);
+  --hero-ink: #fff;
+  --hero-soft: rgb(255 255 255 / 0.8);
+  --hero-accent: #5fd4d4;
+  --hero-chip: rgb(255 255 255 / 0.08);
+  --hero-line: rgb(255 255 255 / 0.16);
+  --hero-cta: #46c8c8;
+  --hero-cta-hover: #5fd4d4;
+  --hero-cta-ink: #0b2230;
+  --hero-ring: rgb(255 255 255 / 0.6);
+}
+
+/* Smooth page-load entrance: the panel settles, the photo eases out of a slight
+   zoom, the wave rises and the copy fades up line by line (`--d` = delay in ms). */
+@utility animate-hero-panel {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-panel 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@utility animate-hero-image {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-image 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@utility animate-hero-wave {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-wave 1.2s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@utility animate-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--d, 0) * 1ms);
+  }
+}
+
+@keyframes hero-panel {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+
+@keyframes hero-image {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes hero-wave {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(6px);
+  }
+}
+
 @keyframes drift {
   from {
     transform: translate3d(0, 0, 0) scale(1);
@@ -293,6 +386,131 @@
   from {
     opacity: 0;
     transform: translateY(28px);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   Premium section effects. All of them animate only clip-path, transform,
+   opacity or a registered number, so they stay on the compositor and cost no JS.
+   ----------------------------------------------------------------------------- */
+
+/* Photo "curtain": inside a `.reveal` parent, the frame opens from the bottom
+   and the photo settles from a slight zoom once the section scrolls in. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal .lux-curtain {
+    clip-path: inset(100% 0 0 0 round 2rem);
+  }
+
+  html.js .reveal.is-visible .lux-curtain {
+    animation: lux-curtain 1.3s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  html.js .reveal.is-visible .lux-settle {
+    animation: lux-settle 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes lux-curtain {
+  from {
+    clip-path: inset(100% 0 0 0 round 2rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 2rem);
+  }
+}
+
+@keyframes lux-settle {
+  from {
+    transform: scale(1.18);
+  }
+}
+
+/* Line that draws in from the left once its `.reveal` parent scrolls in. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal .lux-draw {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  html.js .reveal.is-visible .lux-draw {
+    animation: lux-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+  }
+}
+
+@keyframes lux-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Count-up number: `<span class="lux-count" style="--to: 100">`. Without JS
+   or with reduced motion it simply shows the final value. */
+@property --lux-num {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.lux-count {
+  --lux-num: var(--to);
+  counter-reset: lux var(--lux-num);
+}
+
+.lux-count::before {
+  content: counter(lux);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal.is-visible .lux-count {
+    animation: lux-count 2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+}
+
+@keyframes lux-count {
+  from {
+    --lux-num: 0;
+  }
+}
+
+/* Slow light sweep across a dark card. */
+@utility animate-lux-sheen {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: lux-spin 16s linear infinite;
+  }
+}
+
+@keyframes lux-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Endless gentle drift for the water lines (the path is two periods wide). */
+@utility animate-wave-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wave-drift 14s linear infinite;
+  }
+}
+
+/* Hero swell: each band slides one full period (1440 viewBox units) and loops. */
+@utility animate-hero-swell {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-swell 30s linear infinite;
+  }
+}
+
+@keyframes hero-swell {
+  to {
+    transform: translateX(-1440px);
+  }
+}
+
+@keyframes wave-drift {
+  to {
+    transform: translateX(-480px);
   }
 }
 

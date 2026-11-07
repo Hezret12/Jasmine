@@ -11,7 +11,7 @@ import type { NewsArticle } from "@/features/news/types";
 
 export const newsEditHref = (article: Pick<NewsArticle, "slug">) => `/admin/news/${article.slug}/edit`;
 
-/** Cover thumbnail with the title in both languages. */
+/** Cover thumbnail with the Russian and Turkmen titles. */
 export function NewsIdentity({ article }: { article: Pick<NewsArticle, "image" | "title"> }) {
   return (
     <div className="flex min-w-0 items-center gap-3">

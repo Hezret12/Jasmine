@@ -102,12 +102,19 @@ Full dark palette under `.dark`. The toggle (admin header, site header, auth scr
 
 ## Languages & SEO
 
-- Every public URL is locale-prefixed and prerendered (`/ru/...`, `/tk/...`), with the matching `<html lang>`.
-- All copy lives in `src/i18n/dictionaries/{ru,tk}.ts`; `tk.ts` is typed against `ru.ts`, so a missing key is a compile error. Catalog, news and distributor content is localized in each feature's `mockData.ts`.
-- `buildPageMetadata()` in `lib/seo.ts` gives each page its title, description, canonical URL, `hreflang` alternates (`ru`, `tk`, `x-default`), Open Graph and Twitter tags.
-- JSON-LD: `Organization` + `WebSite` (site layout), `BreadcrumbList` (inner pages), `ItemList` of `Product` (catalog) and `NewsArticle` (news).
-- Set `NEXT_PUBLIC_SITE_URL` to the production domain — it drives canonicals, the sitemap and structured data.
+- Three languages, every public URL locale-prefixed and prerendered (`/ru/...`, `/tk/...`, `/en/...`), with the matching `<html lang>`. The bare domain (`/`) redirects to the visitor's language from `Accept-Language` (`src/proxy.ts`), falling back to Russian.
+- All copy lives in `src/i18n/dictionaries/{ru,tk,en}.ts`; `tk.ts` and `en.ts` are typed against `ru.ts`, so a missing key is a compile error. Catalog, news and distributor content is localized in each feature's `mockData.ts`, and the admin forms edit all three languages.
+- `buildPageMetadata()` in `lib/seo.ts` gives each page its title, description, canonical URL, `hreflang` alternates (`ru`, `tk`, `en`, `x-default`), Open Graph and Twitter tags.
+- JSON-LD: `Organization` (with contact point and PNG logo) + `WebSite` (site layout), `BreadcrumbList` (inner pages), `ItemList` of flavours (catalog) and `NewsArticle` (news). Flavours are not marked up as `Product` because Google requires a price on every Product — switch to `Product` + `offers` once prices are public.
+- Icons: `app/icon.svg` (favicon), `app/apple-icon.png` (iOS), `public/icons/icon-{192,512}.png` (manifest) and `public/logo.png` (structured data), all rendered from the same mark.
 - Admin and auth routes are `noindex` and disallowed in `robots.txt`.
+
+### Launch checklist
+
+1. **Domain** — set `NEXT_PUBLIC_SITE_URL` to the production origin (defaults to `https://mizemez.com`). It drives canonicals, hreflang, the sitemap and structured data.
+2. **Google Search Console** — Add property → *URL prefix* → *HTML tag*. Copy only the `content` value into `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, redeploy, click *Verify*, then *Sitemaps* → submit `sitemap.xml`.
+3. **Yandex Webmaster** — Add site → *Meta tag*. Put the code into `NEXT_PUBLIC_YANDEX_VERIFICATION`, redeploy, verify, then *Indexing → Sitemap files* → add `https://<domain>/sitemap.xml`.
+4. **Check** — run a page through Google's Rich Results Test and the URL Inspection tool once the site is live.
 
 ## Admin = content panel for the site
 

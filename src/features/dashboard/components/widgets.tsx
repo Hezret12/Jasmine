@@ -31,7 +31,7 @@ import { useNewsList } from "@/features/news/hooks";
 /* -------------------------------------------------------------------------- */
 
 const QUICK_ACTIONS: { title: string; description: string; href: string; icon: LucideIcon; external?: boolean }[] = [
-  { title: "Write an article", description: "Publish news in Russian and Turkmen", href: "/admin/news/create", icon: PenLineIcon },
+  { title: "Write an article", description: "Publish news in Russian, Turkmen and English", href: "/admin/news/create", icon: PenLineIcon },
   { title: "Add a product", description: "Add a flavour to the catalog", href: "/admin/products/create", icon: PackagePlusIcon },
   { title: "Edit site content", description: "Change any text on the website", href: "/admin/content", icon: FilePenLineIcon },
   { title: "Open the website", description: "See what visitors see", href: "/", icon: ExternalLinkIcon, external: true },

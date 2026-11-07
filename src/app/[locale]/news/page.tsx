@@ -5,7 +5,7 @@ import { getLocaleContext, type LocaleParams } from "@/i18n";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { getNewsArticles } from "@/features/news/api";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { FeaturedNewsCard, NewsCard } from "@/components/site/NewsCard";
+import { NewsCard, NewsLeadCard } from "@/components/site/NewsCard";
 import { PageHero } from "@/components/site/PageHero";
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
@@ -32,7 +32,15 @@ export default async function NewsPage({ params }: { params: LocaleParams }) {
       <div className="container-page space-y-16 pt-2 pb-24">
         {featured && (
           <section aria-label={t.news.featured}>
-            <FeaturedNewsCard article={featured} locale={locale} labels={t.news} />
+            <NewsLeadCard
+              article={featured}
+              locale={locale}
+              labels={t.news}
+              headingLevel="h2"
+              size="hero"
+              priority
+              className="animate-rise [--d:200]"
+            />
           </section>
         )}
 

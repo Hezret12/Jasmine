@@ -11,10 +11,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Public pages are locale-prefixed; the bare domain opens the default language.
-      { source: "/", destination: "/ru", permanent: false },
       // "About the producer" was merged into the "About us" page.
-      { source: "/:locale(ru|tk)/about", destination: "/:locale/about-us", permanent: true },
+      { source: "/:locale(ru|tk|en)/about", destination: "/:locale/about-us", permanent: true },
     ];
   },
 };

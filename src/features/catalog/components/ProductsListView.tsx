@@ -47,7 +47,7 @@ export function ProductsListView() {
     <div className="grid gap-6">
       <PageHeader
         title="Products"
-        description="The JASMÍN flavours shown in the public catalog, with their texts in Russian and Turkmen."
+        description="The JASMÍN flavours shown in the public catalog, with their texts in Russian, Turkmen and English."
         actions={<CreateButton />}
       />
 

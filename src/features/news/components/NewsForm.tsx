@@ -40,6 +40,12 @@ const LANGUAGES = [
     description: "Shown on the Turkmen version of the site (/tk).",
     placeholders: { title: "Täze tagam: Şetdaly", excerpt: "Täzelik kartoçkasy üçin bir-iki sözlem.", body: "Makalanyň teksti…" },
   },
+  {
+    key: "En",
+    title: "English",
+    description: "Shown on the English version of the site (/en).",
+    placeholders: { title: "New flavour: Şetdaly", excerpt: "One or two sentences for the news card.", body: "Article text…" },
+  },
 ] as const;
 
 function CharacterCount({ control, name, max }: { control: FormControlType; name: keyof NewsFormValues; max: number }) {
@@ -77,6 +83,9 @@ export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormPr
       excerptTk: "",
       bodyRu: "",
       bodyTk: "",
+      titleEn: "",
+      excerptEn: "",
+      bodyEn: "",
       slug: "",
       image: "",
       publishedAt: todayIsoDate(),
@@ -98,7 +107,7 @@ export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormPr
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="grid gap-6">
         <div className="grid items-start gap-6 lg:grid-cols-3">
-          {/* Main column: the article in both languages */}
+          {/* Main column: the article in every language */}
           <div className="grid gap-6 lg:col-span-2">
             {LANGUAGES.map((language) => (
               <FormSection key={language.key} title={`${language.title} content`} description={language.description}>

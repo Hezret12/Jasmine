@@ -61,7 +61,7 @@ export function NewsCreateView() {
         backHref={LIST_HREF}
         backLabel="News"
         title="New article"
-        description="Write the article in both languages, pick a cover and publish it."
+        description="Write the article in every language, pick a cover and publish it."
       />
       <NewsForm mode="create" onSubmit={handleSubmit} onCancel={() => router.push(LIST_HREF)} />
     </div>
@@ -107,6 +107,9 @@ export function NewsEditView({ slug }: { slug: string }) {
             excerptTk: article.excerpt.tk,
             bodyRu: fromParagraphs(article.body.ru),
             bodyTk: fromParagraphs(article.body.tk),
+            titleEn: article.title.en,
+            excerptEn: article.excerpt.en,
+            bodyEn: fromParagraphs(article.body.en),
             slug: article.slug,
             image: article.image,
             publishedAt: article.publishedAt,

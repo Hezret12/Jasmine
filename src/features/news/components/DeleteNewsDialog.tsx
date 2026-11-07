@@ -21,8 +21,8 @@ export function DeleteNewsDialog({ article, onOpenChange, onDeleted }: DeleteNew
       title="Delete this article?"
       description={
         <>
-          <span className="font-medium text-foreground">{article?.title.ru}</span> will be removed from the site in both
-          languages. This can&apos;t be undone — switch it to draft instead if you only want to hide it.
+          <span className="font-medium text-foreground">{article?.title.ru}</span> will be removed from the site in every
+          language. This can&apos;t be undone — switch it to draft instead if you only want to hide it.
         </>
       }
       confirmLabel="Delete article"
