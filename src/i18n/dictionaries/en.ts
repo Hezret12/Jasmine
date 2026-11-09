@@ -96,17 +96,6 @@ const en: Dictionary = {
     partnerCta: "Send a request",
   },
 
-  newsletter: {
-    title: "Stay up to date",
-    text: "Subscribe to be the first to hear about new JASMÍN flavours and events.",
-    label: "Email for the newsletter",
-    placeholder: "Your email address",
-    submit: "Subscribe",
-    sending: "Subscribing…",
-    success: "Done! You are subscribed to JASMÍN news.",
-    invalid: "Enter a valid email address",
-    error: "We couldn't subscribe you. Please try again.",
-  },
 
   news: {
     eyebrow: "Journal",
@@ -233,17 +222,17 @@ const en: Dictionary = {
   },
 
   auth: {
-    badge: "Admin",
-    headlineLead: "Everything on the JASMÍN website,",
-    headlineAccent: "in one calm workspace.",
+    badge: "Account",
+    headlineLead: "Your JASMÍN account —",
+    headlineAccent: "one sign-in for everyone.",
     highlights: [
-      "Manage the JASMÍN catalog shown on the website",
-      "Publish news in Russian, Turkmen and English",
-      "Edit every text on the site without a developer",
+      "Customers and partners: news and new flavours first",
+      "Distributors: product information and contacts in one place",
+      "Team: manage the catalog, news and site content",
     ],
     backToSite: "Back to website",
     backToSiteShort: "Website",
-    eyebrow: "Admin panel",
+    eyebrow: "Personal account",
     email: "Email",
     emailPlaceholder: "you@company.com",
     errors: {
@@ -254,7 +243,7 @@ const en: Dictionary = {
     login: {
       metaTitle: "Sign in",
       title: "Sign in",
-      subtitle: "Welcome back. Enter your details to manage the JASMÍN website.",
+      subtitle: "Welcome back. Sign in to your JASMÍN account.",
       password: "Password",
       forgot: "Forgot password?",
       remember: "Remember me for 30 days",
@@ -264,12 +253,14 @@ const en: Dictionary = {
       errorInvalid: "The email or password you entered is incorrect.",
       errorGeneric: "Something went wrong. Please try again.",
       welcome: "Welcome back!",
-      redirecting: "Redirecting to your dashboard…",
-      demoTitle: "Demo mode",
-      demoUse: "Use",
+      redirecting: "Taking you to your account…",
+      demoTitle: "Demo accounts",
       demoOther: "Any other combination shows the error state.",
-      demoFill: "Fill demo credentials",
-      needAccess: "Need access?",
+      demoAdmin: "Administrator",
+      demoUser: "User",
+      demoPassword: "Password",
+      demoFill: "Fill in",
+      needAccess: "Don't have an account?",
       contact: "Contact us",
     },
     reset: {

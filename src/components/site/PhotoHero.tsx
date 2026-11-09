@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
-import { HeroWave } from "@/components/site/decor";
+import { BannerEdge, HeroWave } from "@/components/site/decor";
 
 interface PhotoHeroProps {
   image: string;
@@ -22,8 +22,9 @@ interface PhotoHeroProps {
  * left, the photo as a sharp full-colour card on the right (stacked below `lg`).
  *
  * The banner runs edge to edge and up behind the transparent header.
- * - `brand` (home): deep brand-navy panel in both themes with a teal light
- *   behind the photo; it ends in a crisp wave edge cut in the page colour.
+ * - `brand` (home): bright white → aqua-mist panel in the light theme, deep
+ *   brand navy in the dark theme, with a teal light behind the photo; it ends
+ *   in a crisp wave edge cut in the page colour.
  * - `soft` (inner pages): a lighter aqua-tinted panel that fades into the page.
  * Colours come from `.hero-panel` in globals.css.
  */
@@ -40,13 +41,13 @@ export function PhotoHero({ image, imageAlt, children, imageClassName, className
       )}
     >
       {brand ? (
-        /* Navy panel: diagonal navy → deep teal, one broad teal light behind the photo, a faint aqua lift top-left. */
+        /* Diagonal panel gradient, one broad teal light behind the photo, a faint aqua lift top-left (tones per theme in globals.css). */
         <div aria-hidden className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[linear-gradient(135deg,#0d2533_0%,#0c2b3a_48%,#083845_100%)]" />
-          <div className="absolute top-1/2 right-[-12%] size-[46rem] -translate-y-1/2 rounded-full bg-teal/30 blur-[140px]" />
-          <div className="absolute -top-48 -left-48 size-[32rem] rounded-full bg-aqua/10 blur-[120px]" />
-          {/* Hairline grid, faded towards the edges — gives the flat navy a quiet, engineered texture. */}
-          <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_at_30%_40%,black,transparent_70%)] bg-[linear-gradient(to_right,rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.035)_1px,transparent_1px)] bg-[size:56px_56px]" />
+          <div className="absolute inset-0 [background:var(--hero-bg)]" />
+          <div className="absolute top-1/2 right-[-12%] size-[46rem] -translate-y-1/2 rounded-full bg-[var(--hero-light)] blur-[140px]" />
+          <div className="absolute -top-48 -left-48 size-[32rem] rounded-full bg-[var(--hero-lift)] blur-[120px]" />
+          {/* Hairline grid, faded towards the edges — a quiet, engineered texture. */}
+          <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_at_30%_40%,black,transparent_70%)] bg-[linear-gradient(to_right,var(--hero-grid)_1px,transparent_1px),linear-gradient(to_bottom,var(--hero-grid)_1px,transparent_1px)] bg-[size:56px_56px]" />
         </div>
       ) : (
         /* Soft panel: theme gradient + brand glows, faded out towards the bottom edge. */
@@ -78,7 +79,7 @@ export function PhotoHero({ image, imageAlt, children, imageClassName, className
         </div>
       </div>
 
-      <HeroWave edge={brand} />
+      {brand ? <BannerEdge /> : <HeroWave />}
     </section>
   );
 }

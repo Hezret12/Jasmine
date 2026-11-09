@@ -96,17 +96,6 @@ const tk: Dictionary = {
     partnerCta: "Arza galdyrmak",
   },
 
-  newsletter: {
-    title: "Täzeliklerden habarly boluň",
-    text: "JASMÍN-iň täze tagamlary we wakalary barada ilkinji bolup bilmek üçin ýazylyň.",
-    label: "Habarnama üçin elektron poçta",
-    placeholder: "Elektron poçtaňyz",
-    submit: "Ýazylmak",
-    sending: "Ýazylýar…",
-    success: "Taýýar! JASMÍN täzeliklerine ýazyldyňyz.",
-    invalid: "Dogry elektron poçta salgysyny giriziň",
-    error: "Ýazylmak başartmady. Täzeden synanyşyň.",
-  },
 
   news: {
     eyebrow: "Žurnal",
@@ -233,17 +222,17 @@ const tk: Dictionary = {
   },
 
   auth: {
-    badge: "Admin paneli",
-    headlineLead: "JASMÍN saýty barada hemme zat —",
-    headlineAccent: "bir amatly iş meýdançasynda.",
+    badge: "Şahsy otag",
+    headlineLead: "Siziň JASMÍN hasabyňyz —",
+    headlineAccent: "hemmeler üçin bir giriş.",
     highlights: [
-      "Saýtdaky JASMÍN katalogyny dolandyryň",
-      "Täzelikleri rus, türkmen we iňlis dillerinde çap ediň",
-      "Saýtyň islendik tekstini programmistsiz üýtgediň",
+      "Müşderiler we hyzmatdaşlar üçin — täzelikler we täze tagamlar ilkinji bolup",
+      "Distribýutorlar üçin — önümler we habarlaşmak barada maglumat bir ýerde",
+      "Topar üçin — katalogy, täzelikleri we saýtyň mazmunyny dolandyrmak",
     ],
     backToSite: "Saýta dolanmak",
     backToSiteShort: "Saýt",
-    eyebrow: "Admin paneli",
+    eyebrow: "Şahsy otag",
     email: "Elektron poçta",
     emailPlaceholder: "you@company.com",
     errors: {
@@ -254,7 +243,7 @@ const tk: Dictionary = {
     login: {
       metaTitle: "Giriş",
       title: "Giriş",
-      subtitle: "Hoş geldiňiz! JASMÍN saýtyny dolandyrmak üçin maglumatlaryňyzy giriziň.",
+      subtitle: "Hoş geldiňiz! JASMÍN hasabyňyza giriň.",
       password: "Açar sözi",
       forgot: "Açar sözüni unutdyňyzmy?",
       remember: "30 günläp meni ýatda sakla",
@@ -264,12 +253,14 @@ const tk: Dictionary = {
       errorInvalid: "Elektron poçta ýa-da açar sözi nädogry.",
       errorGeneric: "Näsazlyk ýüze çykdy. Täzeden synanyşyň.",
       welcome: "Hoş geldiňiz!",
-      redirecting: "Dolandyryş paneline geçilýär…",
-      demoTitle: "Demo tertibi",
-      demoUse: "Şulary ulanyň:",
+      redirecting: "Hasabyňyza geçilýär…",
+      demoTitle: "Demo hasaplar",
       demoOther: "Başga islendik utgaşma ýalňyşlygy görkezer.",
-      demoFill: "Demo maglumatlaryny doldurmak",
-      needAccess: "Giriş gerekmi?",
+      demoAdmin: "Administrator",
+      demoUser: "Ulanyjy",
+      demoPassword: "Açar sözi",
+      demoFill: "Doldurmak",
+      needAccess: "Hasabyňyz ýokmy?",
       contact: "Biziň bilen habarlaşyň",
     },
     reset: {

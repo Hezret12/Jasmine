@@ -18,7 +18,8 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, description, actions, backHref, backLabel = "Back", meta, className }: PageHeaderProps) {
   return (
-    <div className={cn("flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between", className)}>
+    // min-w-0: a long one-line (truncated) title must never widen the page grid on phones.
+    <div className={cn("flex min-w-0 flex-col gap-4 sm:flex-row sm:items-end sm:justify-between", className)}>
       <div className="grid min-w-0 gap-1.5">
         {backHref && (
           <Link
@@ -29,8 +30,8 @@ export function PageHeader({ title, description, actions, backHref, backLabel = 
             {backLabel}
           </Link>
         )}
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="truncate text-h2">{title}</h1>
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
+          <h1 className="max-w-full min-w-0 truncate text-h2">{title}</h1>
           {meta}
         </div>
         {description && <p className="max-w-2xl text-sm text-muted-foreground">{description}</p>}

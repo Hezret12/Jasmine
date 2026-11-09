@@ -6,7 +6,6 @@ import { toTelHref } from "@/lib/format";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import { Logo } from "@/components/shared/Logo";
-import { NewsletterForm } from "@/components/site/NewsletterForm";
 import type { Flavor } from "@/features/catalog/types";
 
 interface SiteFooterProps {
@@ -31,16 +30,6 @@ export function SiteFooter({ locale, t, flavors }: SiteFooterProps) {
 
   return (
     <footer className="relative z-10 border-t-2 border-primary/70 bg-card">
-      {/* Newsletter band */}
-      <div className="border-b border-border">
-        <div className="container-page flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-md">
-            <h2 className="text-2xl font-bold tracking-tight">{t.newsletter.title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.newsletter.text}</p>
-          </div>
-          <NewsletterForm labels={t.newsletter} />
-        </div>
-      </div>
 
       <div className="container-page py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">

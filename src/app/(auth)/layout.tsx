@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeftIcon, CheckIcon, ShieldCheckIcon } from "lucide-react";
+import { ArrowLeftIcon, CheckIcon, UserRoundIcon } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { localizePath } from "@/i18n/config";
@@ -77,7 +77,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
           <div aria-hidden className="absolute -top-32 -right-32 -z-10 size-96 rounded-full bg-aqua/20 blur-3xl" />
 
           <p className="inline-flex w-fit animate-rise items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-aqua uppercase backdrop-blur-md [--d:150]">
-            <ShieldCheckIcon aria-hidden className="size-3.5" />
+            <UserRoundIcon aria-hidden className="size-3.5" />
             {siteConfig.brand} · {auth.badge}
           </p>
 

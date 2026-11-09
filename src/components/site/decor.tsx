@@ -85,11 +85,8 @@ function ribbon(mid: number, amp: number, thickness: number) {
  * the seam where the banner fades into the page, so they read the same on any page
  * background. The ribbons drift at different speeds (one against the others) —
  * transform-only, so it runs on the compositor without repaints.
- *
- * `edge` adds a solid wave in the page colour under the last ribbon, so a dark
- * banner ends in a crisp wave line instead of a fade.
  */
-export function HeroWave({ className, edge = false }: { className?: string; edge?: boolean }) {
+export function HeroWave({ className }: { className?: string }) {
   return (
     <svg
       aria-hidden
@@ -103,15 +100,43 @@ export function HeroWave({ className, edge = false }: { className?: string; edge
       <g className="animate-hero-swell [animation-direction:reverse] [animation-duration:30s]">
         <path d={ribbon(52, 13, 12)} fill="#008d97" fillOpacity="0.8" />
       </g>
-      {edge && (
-        <g className="animate-hero-swell [animation-duration:36s]">
-          <path d={ribbon(64, 9, 40)} fill="var(--background)" />
-        </g>
-      )}
       <g className="animate-hero-swell [animation-duration:40s]">
         <path d={ribbon(68, 8, 6)} fill="#41c7c7" fillOpacity="0.45" />
       </g>
     </svg>
+  );
+}
+
+/** One long, asymmetric swell across the full width (top edge of the curve). */
+const EDGE_CURVE = "M0 64 C 300 108, 640 112, 960 76 S 1320 22, 1440 38";
+/** The same swell lifted 22 units — the translucent teal band behind the cut. */
+const EDGE_SWELL = "M0 42 C 300 86, 640 90, 960 54 S 1320 0, 1440 16";
+
+/**
+ * Bottom edge of the home banner: a single calm wave cut in the page colour, with
+ * a translucent teal swell just above it and a hairline aqua highlight on the crest.
+ *
+ * Gentle motion: the swell and the cut are two separate SVG layers, drawn wider
+ * than the banner and swaying slowly against each other (`animate-edge-swell`,
+ * `animate-edge-sway`). Only `transform` animates, on whole layers, so the browser
+ * moves them on the compositor without repainting the curves; reduced-motion users
+ * get the still edge.
+ */
+export function BannerEdge({ className }: { className?: string }) {
+  const layer = "absolute -left-[6%] bottom-0 h-full w-[112%]";
+
+  return (
+    <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 -bottom-px h-14 sm:h-20 lg:h-28", className)}>
+      {/* Teal swell, offset upward, gives the edge depth. */}
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className={cn(layer, "animate-edge-swell")}>
+        <path d={`${EDGE_SWELL} V120 H0 Z`} fill="#008d97" fillOpacity="0.42" />
+      </svg>
+      {/* Page-coloured cut + hairline highlight on the crest. */}
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className={cn(layer, "animate-edge-sway")}>
+        <path d={`${EDGE_CURVE} V120 H0 Z`} fill="var(--background)" />
+        <path d={EDGE_CURVE} fill="none" stroke="#41c7c7" strokeOpacity="0.95" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+      </svg>
+    </div>
   );
 }
 

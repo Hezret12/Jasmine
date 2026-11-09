@@ -12,5 +12,5 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LoginPage() {
   const { locale, t } = await getAuthContext();
-  return <LoginForm labels={t.auth} contactHref={localizePath(locale, sitePaths.contacts)} />;
+  return <LoginForm labels={t.auth} contactHref={localizePath(locale, sitePaths.contacts)} homeHref={localizePath(locale)} />;
 }

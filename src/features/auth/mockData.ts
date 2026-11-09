@@ -7,8 +7,13 @@ export const currentUser = {
   roleLabel: "Administrator",
 } as const;
 
-/** Credentials accepted by the mock login. Any other combination shows the error state. */
-export const DEMO_CREDENTIALS = {
-  email: "admin@mizemez.com",
-  password: "Password123",
-} as const;
+export type AccountRole = "admin" | "user";
+
+/**
+ * Accounts accepted by the mock login (any other combination shows the error state).
+ * Admins land in the admin panel; regular users go back to the website.
+ */
+export const DEMO_ACCOUNTS = [
+  { role: "admin", email: "admin@mizemez.com", password: "Password123" },
+  { role: "user", email: "user@mizemez.com", password: "Password123" },
+] as const satisfies readonly { role: AccountRole; email: string; password: string }[];

@@ -17,16 +17,18 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { AuthError, authApi } from "@/features/auth/api";
-import { DEMO_CREDENTIALS } from "@/features/auth/mockData";
+import { DEMO_ACCOUNTS, type AccountRole } from "@/features/auth/mockData";
 import { createLoginSchema, type LoginValues } from "@/features/auth/schemas";
 
 interface LoginFormProps {
   labels: Dictionary["auth"];
   /** Contacts page in the visitor's language. */
   contactHref: string;
+  /** Website home in the visitor's language — where regular users land after signing in. */
+  homeHref: string;
 }
 
-export function LoginForm({ labels, contactHref }: LoginFormProps) {
+export function LoginForm({ labels, contactHref, homeHref }: LoginFormProps) {
   const t = labels.login;
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
@@ -42,19 +44,20 @@ export function LoginForm({ labels, contactHref }: LoginFormProps) {
   const onSubmit = async (values: LoginValues) => {
     setFormError(null);
     try {
-      await authApi.login(values);
+      const { role } = await authApi.login(values);
       setRedirecting(true);
       toast.success(t.welcome, { description: t.redirecting });
-      router.push("/admin/dashboard");
+      router.push(role === "admin" ? "/admin/dashboard" : homeHref);
     } catch (error) {
       setFormError(error instanceof AuthError ? t.errorInvalid : t.errorGeneric);
       form.setFocus("password");
     }
   };
 
-  const fillDemo = () => {
-    form.setValue("email", DEMO_CREDENTIALS.email, { shouldValidate: true });
-    form.setValue("password", DEMO_CREDENTIALS.password, { shouldValidate: true });
+  const fillDemo = (role: AccountRole) => {
+    const account = DEMO_ACCOUNTS.find((demo) => demo.role === role)!;
+    form.setValue("email", account.email, { shouldValidate: true });
+    form.setValue("password", account.password, { shouldValidate: true });
     setFormError(null);
   };
 
@@ -143,14 +146,24 @@ export function LoginForm({ labels, contactHref }: LoginFormProps) {
       <Alert variant="info" className="rounded-xl">
         <InfoIcon />
         <AlertTitle>{t.demoTitle}</AlertTitle>
-        <AlertDescription>
+        <AlertDescription className="grid gap-2">
+          <ul className="grid w-full gap-1.5">
+            {DEMO_ACCOUNTS.map((account) => (
+              <li key={account.role} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                <span className="min-w-0">
+                  <span className="font-semibold text-foreground">{account.role === "admin" ? t.demoAdmin : t.demoUser}</span>
+                  {" · "}
+                  <span className="font-mono text-foreground">{account.email}</span>
+                </span>
+                <Button type="button" variant="link" size="sm" className="h-auto p-0" onClick={() => fillDemo(account.role)}>
+                  {t.demoFill}
+                </Button>
+              </li>
+            ))}
+          </ul>
           <p>
-            {t.demoUse} <span className="font-mono text-foreground">{DEMO_CREDENTIALS.email}</span> /{" "}
-            <span className="font-mono text-foreground">{DEMO_CREDENTIALS.password}</span>. {t.demoOther}
+            {t.demoPassword}: <span className="font-mono text-foreground">{DEMO_ACCOUNTS[0].password}</span>. {t.demoOther}
           </p>
-          <Button type="button" variant="link" size="sm" className="h-auto" onClick={fillDemo}>
-            {t.demoFill}
-          </Button>
         </AlertDescription>
       </Alert>
 

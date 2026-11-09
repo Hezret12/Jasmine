@@ -43,7 +43,7 @@ function readSection(content: SiteContent, section: ContentSection): SectionValu
 
 function SectionNav({ activeId, onSelect }: { activeId: string; onSelect: (id: string) => void }) {
   return (
-    <Card className="p-2 lg:sticky lg:top-24">
+    <Card className="min-w-0 p-2 lg:sticky lg:top-24">
       <nav aria-label="Content sections" className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
         {CONTENT_SECTIONS.map((section) => {
           const Icon = section.icon;
@@ -150,7 +150,7 @@ function ContentEditor({ content, section, onSaved }: { content: SiteContent; se
   };
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
       <SectionNav activeId={section.id} onSelect={selectSection} />
 
       <form

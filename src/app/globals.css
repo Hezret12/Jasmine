@@ -308,10 +308,30 @@
   --hero-ring: rgb(255 255 255 / 0.6);
 }
 
-/* Home banner: deep brand navy in both themes (like the corporate identity
-   sheets), white ink and aqua accents. Inner pages use `hero-soft` below. */
-.hero-panel.hero-brand,
+/* Home banner. Light theme: a bright white → aqua-mist panel with a soft teal
+   light behind the photo, navy ink and teal accents. Dark theme: deep brand
+   navy with white ink and aqua accents. Inner pages use `hero-soft` below. */
+.hero-panel.hero-brand {
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #f3f9fa 42%, #dcf1f2 100%);
+  --hero-light: rgb(0 141 151 / 0.16);
+  --hero-lift: rgb(65 199 199 / 0.12);
+  --hero-grid: rgb(13 37 51 / 0.045);
+  --hero-ink: var(--brand-navy);
+  --hero-soft: #3f5664;
+  --hero-accent: var(--brand-teal);
+  --hero-chip: rgb(255 255 255 / 0.85);
+  --hero-line: rgb(13 37 51 / 0.1);
+  --hero-cta: var(--brand-teal);
+  --hero-cta-hover: #007a83;
+  --hero-cta-ink: #ffffff;
+  --hero-ring: rgb(0 141 151 / 0.45);
+}
+
 .dark .hero-panel.hero-brand {
+  --hero-bg: linear-gradient(135deg, #0d2533 0%, #0c2b3a 48%, #083845 100%);
+  --hero-light: rgb(0 141 151 / 0.3);
+  --hero-lift: rgb(65 199 199 / 0.1);
+  --hero-grid: rgb(255 255 255 / 0.035);
   --hero-ink: #ffffff;
   --hero-soft: rgb(255 255 255 / 0.76);
   --hero-accent: var(--brand-aqua);
@@ -556,6 +576,41 @@
   }
 }
 
+/* Home banner edge (see BannerEdge): two layers sway slowly against each other.
+   Transform-only on whole SVG layers → composited, no repaint per frame. The
+   layers are 112% wide, so ±3.5% of their width never uncovers an edge. */
+@utility animate-edge-swell {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: edge-swell 11s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+
+@utility animate-edge-sway {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: edge-sway 15s ease-in-out -5s infinite alternate;
+    will-change: transform;
+  }
+}
+
+@keyframes edge-swell {
+  from {
+    transform: translate3d(-3.5%, 0, 0);
+  }
+  to {
+    transform: translate3d(3.5%, -5%, 0);
+  }
+}
+
+@keyframes edge-sway {
+  from {
+    transform: translate3d(3%, 0, 0);
+  }
+  to {
+    transform: translate3d(-3%, 0, 0);
+  }
+}
+
 @keyframes wave-drift {
   to {
     transform: translateX(-480px);
@@ -607,6 +662,64 @@
 
   ::selection {
     background-color: color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+
+  /* ---------------------------------------------------------------------------
+     Scrollbars — a slim brand pill (teal in light, aqua in dark) on a clear
+     track, firming up on hover. Chromium/Safari use the ::-webkit-scrollbar
+     parts (rounded thumb inset by a transparent border); Firefox, which has no
+     such parts, gets the standard `scrollbar-color` / `scrollbar-width`. The
+     standard properties are only set where the webkit parts are unsupported,
+     because Chromium ignores the webkit parts once they are present. Elements
+     that hide their bar (`scrollbar-width: none`) keep it hidden.
+     --------------------------------------------------------------------------- */
+  :root {
+    --scrollbar-thumb: color-mix(in srgb, var(--primary) 42%, var(--border));
+    --scrollbar-thumb-hover: var(--primary);
+  }
+
+  .dark {
+    --scrollbar-thumb: color-mix(in srgb, var(--primary) 34%, var(--border));
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    min-height: 48px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-color: var(--scrollbar-thumb);
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background-color: color-mix(in srgb, var(--scrollbar-thumb-hover) 85%, var(--foreground));
+  }
+
+  /* Inner scroll areas (tables, menus, sidebars) get a slimmer bar. */
+  body *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+      scrollbar-width: thin;
+    }
   }
 
   button:not(:disabled),

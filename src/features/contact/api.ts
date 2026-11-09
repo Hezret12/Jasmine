@@ -9,9 +9,3 @@ export async function sendContactMessage(values: ContactValues): Promise<void> {
   void values;
   await simulateLatency(900);
 }
-
-/** Newsletter sign-up — MOCK. Replace with a POST to the future `/newsletter` endpoint. */
-export async function subscribeToNewsletter(email: string): Promise<void> {
-  void email;
-  await simulateLatency(700);
-}

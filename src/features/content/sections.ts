@@ -31,13 +31,12 @@ export const CONTENT_SECTIONS: ContentSection[] = [
   {
     id: "home",
     title: "Home page",
-    description: "Hero, producer intro, business offer and newsletter.",
+    description: "Hero, producer intro and business offer.",
     icon: HomeIcon,
     blocks: [
       { key: "hero", title: "Hero" },
       { key: "producer", title: "Producer intro" },
       { key: "offer", title: "Business offer" },
-      { key: "newsletter", title: "Newsletter" },
     ],
   },
   {
