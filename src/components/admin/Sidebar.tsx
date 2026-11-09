@@ -39,7 +39,7 @@ export function Sidebar() {
       )}
     >
       <div className={cn("flex h-16 items-center border-b px-4", collapsed && "justify-center px-0")}>
-        <Logo href="/admin/dashboard" iconOnly={collapsed} withBrand={false} />
+        <Logo href="/admin/dashboard" iconOnly={collapsed} />
       </div>
 
       <div className={cn("flex-1 overflow-y-auto px-3 py-5", collapsed && "px-2.5")}>
@@ -78,7 +78,7 @@ export function MobileSidebar() {
         <SheetTitle className="sr-only">Navigation</SheetTitle>
         <SheetDescription className="sr-only">Admin navigation menu</SheetDescription>
         <div className="flex h-16 items-center border-b px-4">
-          <Logo href="/admin/dashboard" withBrand={false} />
+          <Logo href="/admin/dashboard" />
         </div>
         <div className="flex-1 overflow-y-auto px-3 py-5">
           <SidebarNav onNavigate={() => setMobileOpen(false)} />

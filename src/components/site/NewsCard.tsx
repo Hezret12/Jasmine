@@ -99,7 +99,7 @@ export function NewsLeadCard({
   return (
     <article
       className={cn(
-        "group relative isolate flex flex-col justify-end overflow-hidden bg-[#0b2230] text-white shadow-lg",
+        "group relative isolate flex flex-col justify-end overflow-hidden bg-navy text-white shadow-lg",
         hero ? "min-h-[420px] rounded-[2rem] sm:min-h-[480px] lg:min-h-[540px]" : "min-h-[380px] rounded-[1.75rem] lg:min-h-[460px]",
         className,
       )}
@@ -117,7 +117,7 @@ export function NewsLeadCard({
 
       <div className={cn("relative", hero ? "max-w-2xl p-7 sm:p-10 lg:p-14" : "p-6 sm:p-8")}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium text-white/80">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#46c8c8] px-2.5 py-1 text-[10px] font-bold tracking-[0.16em] text-[#0b2230] uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-aqua px-2.5 py-1 text-[10px] font-bold tracking-[0.16em] text-navy uppercase">
             {labels.featured}
           </span>
           <time dateTime={article.publishedAt} className="font-semibold tracking-wide uppercase">
@@ -141,7 +141,7 @@ export function NewsLeadCard({
         <p className={cn("mt-3 line-clamp-2 leading-relaxed text-pretty text-white/80", hero ? "max-w-xl text-base sm:text-lg" : "max-w-lg text-sm sm:text-base")}>
           {article.excerpt[locale]}
         </p>
-        <span aria-hidden className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#5fd4d4]">
+        <span aria-hidden className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-aqua">
           {labels.readMore}
           <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
         </span>

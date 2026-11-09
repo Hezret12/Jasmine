@@ -77,7 +77,7 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
         <Link
           href={localizePath(locale, sitePaths.catalog)}
           style={{ "--d": 420 } as React.CSSProperties}
-          className="mt-8 inline-flex h-12 animate-rise items-center gap-2 rounded-full bg-[var(--hero-cta)] px-6 text-sm font-bold text-[var(--hero-cta-ink)] shadow-lg shadow-[#46c8c8]/25 transition-[gap,background-color] outline-none hover:gap-3 hover:bg-[var(--hero-cta-hover)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-ring)]"
+          className="mt-8 inline-flex h-12 animate-rise items-center gap-2 rounded-full bg-[var(--hero-cta)] px-6 text-sm font-bold text-[var(--hero-cta-ink)] shadow-lg shadow-aqua/25 transition-[gap,background-color] outline-none hover:gap-3 hover:bg-[var(--hero-cta-hover)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-ring)]"
         >
           {t.aboutUs.cta}
           <ArrowRightIcon aria-hidden className="size-4" />

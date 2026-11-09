@@ -9,37 +9,49 @@
    Single source of truth for the visual language. Components only reference
    semantic tokens (bg-primary, text-muted-foreground, border-border, ...), so
    re-theming means editing the values below — not the components.
-   Palette: Mizemez Lezzet / JASMÍN — deep navy ink, glacier teal, mint leaf.
-   Light-theme text/accent pairs are tuned for WCAG AA (>= 4.5:1 on card and
-   background), so the light theme reads as crisply as the dark one.
+   Palette: the Mizemez Lezzet corporate design system ("Firmenný dizaýn
+   sistemasy") — four brand colours, used exactly:
+     Navy   #0D2533  ink, dark surfaces
+     Teal   #008D97  primary brand colour
+     Aqua   #41C7C7  accent / primary on dark
+     Mist   #F2F6F8  light background
+   plus the logo leaf #43B7B1. Typeface: Montserrat (Bold + Regular).
    ============================================================================= */
 
 :root {
+  /* Brand constants — identical in both themes (also exposed as bg-navy, text-aqua, ...). */
+  --brand-navy: #0d2533;
+  --brand-teal: #008d97;
+  --brand-aqua: #41c7c7;
+  --brand-aqua-soft: #6fd6d6;
+  --brand-mist: #f2f6f8;
+  --brand-leaf: #43b7b1;
+
   /* Shape */
   --radius: 0.75rem;
 
-  /* Surfaces — cool, crisp paper with navy ink */
-  --background: hsl(204 33% 97%);
-  --foreground: hsl(204 62% 12%);
-  --canvas: hsl(204 28% 94%);
-  --card: hsl(0 0% 100%);
-  --card-foreground: hsl(204 62% 12%);
-  --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(204 62% 12%);
+  /* Surfaces — mist paper with navy ink */
+  --background: var(--brand-mist);
+  --foreground: var(--brand-navy);
+  --canvas: #e8eff2;
+  --card: #ffffff;
+  --card-foreground: var(--brand-navy);
+  --popover: #ffffff;
+  --popover-foreground: var(--brand-navy);
 
-  /* Brand — glacier teal + mint leaf */
-  --primary: hsl(186 100% 26%);
-  --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(186 40% 93%);
-  --secondary-foreground: hsl(186 90% 20%);
-  --leaf: hsl(166 62% 28%);
-  --leaf-foreground: hsl(0 0% 100%);
+  /* Brand — teal + aqua + leaf */
+  --primary: var(--brand-teal);
+  --primary-foreground: #ffffff;
+  --secondary: #e2f5f5;
+  --secondary-foreground: #006d75;
+  --leaf: #2a9a94;
+  --leaf-foreground: #ffffff;
 
   /* Neutral helpers */
-  --muted: hsl(204 26% 94%);
-  --muted-foreground: hsl(204 16% 36%);
-  --accent: hsl(196 32% 94%);
-  --accent-foreground: hsl(204 62% 12%);
+  --muted: #e8eff2;
+  --muted-foreground: #4a5f6b;
+  --accent: #e3f1f4;
+  --accent-foreground: var(--brand-navy);
 
   /* Feedback */
   --destructive: hsl(0 72% 48%);
@@ -52,52 +64,52 @@
   --info-foreground: hsl(0 0% 100%);
 
   /* Lines & focus */
-  --border: hsl(204 24% 88%);
-  --input: hsl(204 20% 82%);
-  --ring: hsl(186 100% 30%);
+  --border: #d6e2e8;
+  --input: #c4d4dc;
+  --ring: var(--brand-teal);
 
   /* Data visualisation */
-  --chart-1: hsl(186 100% 30%);
-  --chart-2: hsl(204 62% 28%);
+  --chart-1: var(--brand-teal);
+  --chart-2: var(--brand-navy);
   --chart-3: hsl(40 96% 52%);
   --chart-4: hsl(8 70% 52%);
   --chart-5: hsl(268 45% 52%);
 
   /* Admin sidebar */
-  --sidebar: hsl(0 0% 100%);
-  --sidebar-foreground: hsl(204 30% 26%);
-  --sidebar-primary: hsl(186 100% 26%);
-  --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(204 26% 94%);
-  --sidebar-accent-foreground: hsl(204 62% 12%);
-  --sidebar-border: hsl(204 24% 88%);
-  --sidebar-ring: hsl(186 100% 30%);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #2a4250;
+  --sidebar-primary: var(--brand-teal);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8eff2;
+  --sidebar-accent-foreground: var(--brand-navy);
+  --sidebar-border: #d6e2e8;
+  --sidebar-ring: var(--brand-teal);
 
-  /* Shadow tint (HSL triplet) — navy in light, near-black in dark. */
-  --shadow-color: 204 60% 14%;
+  /* Shadow tint (HSL triplet) — brand navy in light, near-black in dark. */
+  --shadow-color: 202 59% 13%;
 }
 
-/* Dark ("steeped") theme — deep navy with luminous teal. Applied with `class="dark"` on <html>. */
+/* Dark theme — brand navy surfaces with aqua accents. Applied with `class="dark"` on <html>. */
 .dark {
-  --background: hsl(204 60% 8%);
-  --foreground: hsl(200 29% 96%);
-  --canvas: hsl(204 64% 6%);
-  --card: hsl(204 54% 12%);
-  --card-foreground: hsl(200 29% 96%);
-  --popover: hsl(204 54% 12%);
-  --popover-foreground: hsl(200 29% 96%);
+  --background: #0a1d28;
+  --foreground: var(--brand-mist);
+  --canvas: #071721;
+  --card: var(--brand-navy);
+  --card-foreground: var(--brand-mist);
+  --popover: var(--brand-navy);
+  --popover-foreground: var(--brand-mist);
 
-  --primary: hsl(180 55% 52%);
-  --primary-foreground: hsl(204 62% 10%);
-  --secondary: hsl(204 45% 17%);
-  --secondary-foreground: hsl(180 55% 72%);
-  --leaf: hsl(162 48% 54%);
-  --leaf-foreground: hsl(204 62% 10%);
+  --primary: var(--brand-aqua);
+  --primary-foreground: var(--brand-navy);
+  --secondary: #123545;
+  --secondary-foreground: #8fdfdf;
+  --leaf: var(--brand-leaf);
+  --leaf-foreground: var(--brand-navy);
 
-  --muted: hsl(204 42% 15%);
-  --muted-foreground: hsl(200 18% 72%);
-  --accent: hsl(204 40% 18%);
-  --accent-foreground: hsl(200 29% 96%);
+  --muted: #11303f;
+  --muted-foreground: #a8bcc6;
+  --accent: #133849;
+  --accent-foreground: var(--brand-mist);
 
   --destructive: hsl(0 68% 58%);
   --destructive-foreground: hsl(0 0% 98%);
@@ -108,26 +120,26 @@
   --info: hsl(200 70% 64%);
   --info-foreground: hsl(204 62% 10%);
 
-  --border: hsl(204 36% 21%);
-  --input: hsl(204 34% 25%);
-  --ring: hsl(180 55% 52%);
+  --border: #1c3e4e;
+  --input: #244858;
+  --ring: var(--brand-aqua);
 
-  --chart-1: hsl(180 55% 52%);
+  --chart-1: var(--brand-aqua);
   --chart-2: hsl(206 70% 64%);
   --chart-3: hsl(42 92% 60%);
   --chart-4: hsl(8 72% 62%);
   --chart-5: hsl(268 55% 70%);
 
-  --sidebar: hsl(204 60% 9%);
-  --sidebar-foreground: hsl(200 18% 80%);
-  --sidebar-primary: hsl(180 55% 52%);
-  --sidebar-primary-foreground: hsl(204 62% 10%);
-  --sidebar-accent: hsl(204 42% 15%);
-  --sidebar-accent-foreground: hsl(200 29% 96%);
-  --sidebar-border: hsl(204 36% 21%);
-  --sidebar-ring: hsl(180 55% 52%);
+  --sidebar: #0a1d28;
+  --sidebar-foreground: #c3d3da;
+  --sidebar-primary: var(--brand-aqua);
+  --sidebar-primary-foreground: var(--brand-navy);
+  --sidebar-accent: #11303f;
+  --sidebar-accent-foreground: var(--brand-mist);
+  --sidebar-border: #1c3e4e;
+  --sidebar-ring: var(--brand-aqua);
 
-  --shadow-color: 204 80% 3%;
+  --shadow-color: 202 80% 3%;
 }
 
 /* Map CSS variables to Tailwind utilities (bg-primary, text-success, ...). */
@@ -174,13 +186,19 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  --color-navy: var(--brand-navy);
+  --color-teal: var(--brand-teal);
+  --color-aqua: var(--brand-aqua);
+  --color-aqua-soft: var(--brand-aqua-soft);
+  --color-mist: var(--brand-mist);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
@@ -198,27 +216,27 @@
   --text-display: 3.5rem;
   --text-display--line-height: 1.05;
   --text-display--letter-spacing: -0.035em;
-  --text-display--font-weight: 600;
+  --text-display--font-weight: 700;
 
   --text-h1: 2.25rem;
   --text-h1--line-height: 1.15;
   --text-h1--letter-spacing: -0.025em;
-  --text-h1--font-weight: 600;
+  --text-h1--font-weight: 700;
 
   --text-h2: 1.75rem;
   --text-h2--line-height: 1.2;
   --text-h2--letter-spacing: -0.02em;
-  --text-h2--font-weight: 600;
+  --text-h2--font-weight: 700;
 
   --text-h3: 1.25rem;
   --text-h3--line-height: 1.35;
   --text-h3--letter-spacing: -0.015em;
-  --text-h3--font-weight: 600;
+  --text-h3--font-weight: 700;
 
   --text-h4: 1rem;
   --text-h4--line-height: 1.5;
   --text-h4--letter-spacing: -0.01em;
-  --text-h4--font-weight: 600;
+  --text-h4--font-weight: 700;
 }
 
 /* Page-level horizontal rhythm shared by public site sections. */
@@ -260,9 +278,9 @@
    ----------------------------------------------------------------------------- */
 .hero-panel {
   --hero-top: #fff;
-  --hero-veil: 204 40% 97%;
+  --hero-veil: 200 29% 96%;
   --hero-glow: color-mix(in srgb, var(--primary) 10%, transparent);
-  --hero-glow-2: rgb(70 200 200 / 0.15);
+  --hero-glow-2: rgb(65 199 199 / 0.15);
   --hero-ink: var(--foreground);
   --hero-soft: color-mix(in srgb, var(--foreground) 74%, transparent);
   --hero-accent: var(--primary);
@@ -275,18 +293,18 @@
 }
 
 .dark .hero-panel {
-  --hero-top: #0f2c3b;
-  --hero-veil: 202 62% 11%;
-  --hero-glow: rgb(70 200 200 / 0.14);
-  --hero-glow-2: rgb(26 163 166 / 0.16);
+  --hero-top: #0d2533;
+  --hero-veil: 202 59% 11%;
+  --hero-glow: rgb(65 199 199 / 0.14);
+  --hero-glow-2: rgb(0 141 151 / 0.18);
   --hero-ink: #fff;
   --hero-soft: rgb(255 255 255 / 0.8);
-  --hero-accent: #5fd4d4;
+  --hero-accent: var(--brand-aqua);
   --hero-chip: rgb(255 255 255 / 0.08);
   --hero-line: rgb(255 255 255 / 0.16);
-  --hero-cta: #46c8c8;
-  --hero-cta-hover: #5fd4d4;
-  --hero-cta-ink: #0b2230;
+  --hero-cta: var(--brand-aqua);
+  --hero-cta-hover: var(--brand-aqua-soft);
+  --hero-cta-ink: var(--brand-navy);
   --hero-ring: rgb(255 255 255 / 0.6);
 }
 
@@ -546,7 +564,6 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "cv11", "ss01";
   }
 
   h1,

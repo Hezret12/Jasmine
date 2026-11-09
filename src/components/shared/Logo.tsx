@@ -1,28 +1,52 @@
+import { useId } from "react";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
+import { LOGO_LEAF, LOGO_WAVES, LOGO_WORDMARK } from "@/components/shared/logo-paths";
 
-/** Brand mark: a tea leaf riding two waves of cold water. Inherits size from `className`. */
+/**
+ * The original Mizemez Lezzet artwork (vector paths from the brand PDF), inlined
+ * so the logo costs no extra request and stays sharp at any size. Gradient ids
+ * come from `useId`, so several logos on one page (header + footer) never clash.
+ */
+function MarkShapes() {
+  const id = useId();
+
+  return (
+    <>
+      <defs>
+        {LOGO_WAVES.map((wave, i) => (
+          <linearGradient key={i} id={`${id}w${i}`} gradientUnits="userSpaceOnUse" x1={wave.x1} y1={wave.y} x2={wave.x2} y2={wave.y}>
+            {wave.stops.map(([offset, color]) => (
+              <stop key={offset} offset={offset} stopColor={color} />
+            ))}
+          </linearGradient>
+        ))}
+      </defs>
+      {LOGO_WAVES.map((wave, i) => (
+        <path key={i} d={wave.d} fill={`url(#${id}w${i})`} />
+      ))}
+      <path d={LOGO_LEAF} fill="#43b7b1" />
+    </>
+  );
+}
+
+/** Brand mark only (waves + leaf). Size it with a height class; the width follows. */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 44 36" fill="none" className={cn("h-8 w-10 shrink-0 sm:h-9 sm:w-11", className)}>
-      {/* Leaf */}
-      <path d="M29.5 3c-7.4.4-12.6 4.6-13.3 11.6 6.9.1 12-4.1 13.3-11.6Z" className="fill-leaf" />
-      <path d="M17.6 13.4c3.2-2.6 6.4-5 10-7.8" className="stroke-leaf-foreground/70" strokeWidth="1.1" strokeLinecap="round" />
-      {/* Waves */}
-      <path
-        d="M3 21.5c3.2-2.6 6.5-2.6 9.7 0s6.5 2.6 9.7 0 6.5-2.6 9.7 0 6.5 2.6 9.7 0"
-        className="stroke-primary"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M3 28.5c3.2-2.6 6.5-2.6 9.7 0s6.5 2.6 9.7 0 6.5-2.6 9.7 0 6.5 2.6 9.7 0"
-        className="stroke-primary/55"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
+    <svg aria-hidden viewBox="0 0 65.5 35" className={cn("h-8 w-auto shrink-0", className)}>
+      <MarkShapes />
+    </svg>
+  );
+}
+
+/** Full lockup: mark + "MIZEMEZ LEZZET". The lettering uses `currentColor` (navy ink / white in dark mode). */
+export function LogoLockup({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 204.3 35" className={cn("h-8 w-auto shrink-0 text-foreground", className)}>
+      <MarkShapes />
+      <path d={LOGO_WORDMARK} fill="currentColor" />
     </svg>
   );
 }
@@ -30,32 +54,21 @@ export function LogoMark({ className }: { className?: string }) {
 interface LogoProps {
   href?: string;
   className?: string;
-  /** Hide the wordmark (e.g. collapsed sidebar). */
+  /** Show only the mark (e.g. collapsed sidebar). */
   iconOnly?: boolean;
-  /** Show the product brand under the company name. */
-  withBrand?: boolean;
 }
 
-export function Logo({ href = "/", className, iconOnly = false, withBrand = true }: LogoProps) {
+export function Logo({ href = "/", className, iconOnly = false }: LogoProps) {
   return (
     <Link
       href={href}
       className={cn(
-        "inline-flex min-w-0 items-center gap-2 rounded-md outline-none sm:gap-2.5 focus-visible:ring-[3px] focus-visible:ring-ring/40",
+        "inline-flex min-w-0 shrink-0 items-center rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",
         className,
       )}
     >
-      <LogoMark />
-      {iconOnly ? (
-        <span className="sr-only">{siteConfig.name}</span>
-      ) : (
-        <span className="flex flex-col leading-none">
-          <span className="font-heading text-[13px] font-bold tracking-[0.06em] uppercase sm:text-[15px] sm:tracking-[0.08em]">{siteConfig.name}</span>
-          {withBrand && (
-            <span className="mt-1 text-[10px] font-semibold tracking-[0.28em] text-primary uppercase">{siteConfig.brand}</span>
-          )}
-        </span>
-      )}
+      <span className="sr-only">{siteConfig.name}</span>
+      {iconOnly ? <LogoMark className="h-7" /> : <LogoLockup className="h-7 sm:h-9" />}
     </Link>
   );
 }

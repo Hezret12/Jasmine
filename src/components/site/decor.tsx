@@ -95,13 +95,13 @@ export function HeroWave({ className }: { className?: string }) {
       className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full animate-hero-wave overflow-hidden sm:h-24", className)}
     >
       <g className="animate-hero-swell [animation-duration:22s]">
-        <path d={ribbon(34, 18, 16)} fill="#46c8c8" fillOpacity="0.3" />
+        <path d={ribbon(34, 18, 16)} fill="#41c7c7" fillOpacity="0.3" />
       </g>
       <g className="animate-hero-swell [animation-direction:reverse] [animation-duration:30s]">
-        <path d={ribbon(52, 13, 12)} fill="#1aa3a6" fillOpacity="0.8" />
+        <path d={ribbon(52, 13, 12)} fill="#008d97" fillOpacity="0.8" />
       </g>
       <g className="animate-hero-swell [animation-duration:40s]">
-        <path d={ribbon(68, 8, 6)} fill="#46c8c8" fillOpacity="0.45" />
+        <path d={ribbon(68, 8, 6)} fill="#41c7c7" fillOpacity="0.45" />
       </g>
     </svg>
   );

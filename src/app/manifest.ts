@@ -11,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: getDictionary(defaultLocale).meta.description,
     start_url: localizePath(defaultLocale),
     display: "standalone",
-    background_color: "#f5f8fa",
-    theme_color: "#00747f",
+    background_color: "#f2f6f8",
+    theme_color: "#0d2533",
     lang: defaultLocale,
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },

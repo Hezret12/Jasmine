@@ -34,14 +34,14 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         {/* Form side */}
         <div className="relative isolate flex flex-col overflow-hidden px-5 py-6 sm:px-10">
           <div aria-hidden className="absolute -top-40 -left-40 -z-10 size-[28rem] rounded-full bg-primary/10 blur-3xl" />
-          <div aria-hidden className="absolute -right-32 -bottom-40 -z-10 size-[24rem] rounded-full bg-[#46c8c8]/10 blur-3xl" />
+          <div aria-hidden className="absolute -right-32 -bottom-40 -z-10 size-[24rem] rounded-full bg-aqua/10 blur-3xl" />
 
           <header className="flex items-center justify-between gap-3">
             <Logo href={siteHref} />
             <div className="flex items-center gap-1">
               <Link
                 href={siteHref}
-                className="group inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40"
+                className="group inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40"
               >
                 <ArrowLeftIcon aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5" />
                 <span className="max-md:hidden">{auth.backToSite}</span>
@@ -64,7 +64,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         </div>
 
         {/* Brand side */}
-        <aside className="relative isolate hidden overflow-hidden bg-[#0b2230] text-white lg:flex lg:flex-col lg:justify-between lg:p-12 lg:pb-28 xl:p-16 xl:pb-32">
+        <aside className="relative isolate hidden overflow-hidden bg-navy text-white lg:flex lg:flex-col lg:justify-between lg:p-12 lg:pb-28 xl:p-16 xl:pb-32">
           <Image
             src="/images/factory/bottling-line.jpg"
             alt=""
@@ -73,17 +73,17 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
             sizes="55vw"
             className="-z-10 animate-hero-image object-cover"
           />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b2230] via-[#0b2230]/80 to-[#0b2230]/35" />
-          <div aria-hidden className="absolute -top-32 -right-32 -z-10 size-96 rounded-full bg-[#46c8c8]/20 blur-3xl" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/80 to-navy/35" />
+          <div aria-hidden className="absolute -top-32 -right-32 -z-10 size-96 rounded-full bg-aqua/20 blur-3xl" />
 
-          <p className="inline-flex w-fit animate-rise items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#5fd4d4] uppercase backdrop-blur-md [--d:150]">
+          <p className="inline-flex w-fit animate-rise items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-aqua uppercase backdrop-blur-md [--d:150]">
             <ShieldCheckIcon aria-hidden className="size-3.5" />
             {siteConfig.brand} · {auth.badge}
           </p>
 
           <div className="grid max-w-lg gap-7">
             <h2 className="animate-rise text-4xl leading-[1.1] font-bold tracking-tight text-balance [--d:250] xl:text-5xl">
-              {auth.headlineLead} <span className="text-[#5fd4d4]">{auth.headlineAccent}</span>
+              {auth.headlineLead} <span className="text-aqua">{auth.headlineAccent}</span>
             </h2>
             <ul className="grid gap-3.5">
               {auth.highlights.map((item, index) => (
@@ -92,7 +92,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
                   style={{ "--d": 380 + index * 110 } as React.CSSProperties}
                   className="flex animate-rise items-center gap-3 text-[15px] text-white/85"
                 >
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#46c8c8]/20 text-[#5fd4d4] ring-1 ring-[#46c8c8]/30">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-aqua/20 text-aqua ring-1 ring-aqua/30">
                     <CheckIcon aria-hidden className="size-3.5" />
                   </span>
                   {item}

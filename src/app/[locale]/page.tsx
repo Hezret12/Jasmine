@@ -75,7 +75,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         <div style={{ "--d": 540 } as React.CSSProperties} className="mt-7 flex animate-rise flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap sm:mt-8">
           <Link
             href={aboutHref}
-            className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--hero-cta)] px-6 text-sm font-bold text-[var(--hero-cta-ink)] shadow-lg shadow-[#46c8c8]/25 transition-[gap,background-color] outline-none hover:gap-3 hover:bg-[var(--hero-cta-hover)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-ring)]"
+            className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--hero-cta)] px-6 text-sm font-bold text-[var(--hero-cta-ink)] shadow-lg shadow-aqua/25 transition-[gap,background-color] outline-none hover:gap-3 hover:bg-[var(--hero-cta-hover)] focus-visible:ring-[3px] focus-visible:ring-[var(--hero-ring)]"
           >
             {t.hero.ctaAbout}
             <ArrowRightIcon aria-hidden className="size-4" />
@@ -193,7 +193,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
           })}
         </ul>
 
-        <div className="reveal relative isolate mt-5 flex flex-col justify-between gap-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-[#0b2230] via-[#0f3a48] to-[#17999c] p-8 pb-16 text-white shadow-lg sm:p-12 sm:pb-16 lg:flex-row lg:items-center">
+        <div className="reveal relative isolate mt-5 flex flex-col justify-between gap-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-navy via-[#0f3a48] to-teal p-8 pb-16 text-white shadow-lg sm:p-12 sm:pb-16 lg:flex-row lg:items-center">
           <div className="max-w-xl">
             <h2 className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">{t.offer.partnerTitle}</h2>
             <p className="mt-3 text-base leading-relaxed text-white/80 sm:text-lg">{t.offer.partnerText}</p>
@@ -201,7 +201,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
           <div className="flex flex-wrap gap-3">
             <Link
               href={`${contactsHref}#contact-form`}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-[#46c8c8] px-6 text-sm font-bold text-[#0b2230] transition-[gap,background-color] outline-none hover:gap-3 hover:bg-[#5fd4d4] focus-visible:ring-[3px] focus-visible:ring-white/60"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-aqua px-6 text-sm font-bold text-navy transition-[gap,background-color] outline-none hover:gap-3 hover:bg-aqua-soft focus-visible:ring-[3px] focus-visible:ring-white/60"
             >
               {t.offer.partnerCta}
               <ArrowRightIcon aria-hidden className="size-4" />

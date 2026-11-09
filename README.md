@@ -85,7 +85,9 @@ All visual decisions live in `src/app/globals.css`:
 - **Radius:** `--radius`, which derives `rounded-sm … rounded-2xl`
 - **Typography:** `text-display`, `text-h1 … text-h4` (size, line height, tracking and weight together)
 - **Elevation:** `shadow-xs/sm/md/lg/card`
-- **Fonts:** `--font-sans` (Inter), `--font-heading` (Cormorant Garamond, used by `h1–h3` and `font-heading`), `--font-mono` — loaded in `lib/fonts.ts`
+- **Fonts:** Montserrat is the single brand typeface (`--font-sans` and `--font-heading`, Bold headings / Regular text) plus `--font-mono` — loaded in `lib/fonts.ts`
+- **Brand colours:** Navy `#0D2533`, Teal `#008D97`, Aqua `#41C7C7`, Mist `#F2F6F8` (`--brand-*` in `globals.css`, also `bg-navy`, `text-aqua`, ...)
+- **Logo:** `components/shared/logo-paths.ts` holds the original vector paths from the brand PDF; `Logo` / `LogoMark` render them inline (no image request)
 - **Brand extras:** `--leaf` (tea-leaf green), `glass`, `animate-drift`, `animate-float` and the `.reveal` scroll animation
 
 Components use semantic utilities only (`bg-primary`, `text-muted-foreground`, `border-border`). Changing the brand color is a one-line edit.

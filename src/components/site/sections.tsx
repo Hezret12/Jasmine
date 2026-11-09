@@ -71,13 +71,13 @@ export function LocationsSection({ locale, t, distributors }: LocationsSectionPr
     <section className="container-page py-16 lg:py-20">
       <SectionHeading eyebrow={t.factory.eyebrow} title={t.factory.title} description={t.factory.subtitle} />
 
-      <div className="reveal relative isolate mt-10 flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-[#0b2230] to-[#0f3a48] p-7 pb-14 text-white shadow-lg sm:flex-row sm:items-center sm:justify-between sm:p-9 sm:pb-14">
+      <div className="reveal relative isolate mt-10 flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-navy to-[#0f3a48] p-7 pb-14 text-white shadow-lg sm:flex-row sm:items-center sm:justify-between sm:p-9 sm:pb-14">
         <div className="flex items-start gap-4">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#46c8c8] text-[#0b2230]">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-aqua text-navy">
             <BuildingIcon aria-hidden className="size-6" />
           </span>
           <div>
-            <p className="text-xs font-bold tracking-[0.16em] text-[#5fd4d4] uppercase">{t.factory.addressLabel}</p>
+            <p className="text-xs font-bold tracking-[0.16em] text-aqua uppercase">{t.factory.addressLabel}</p>
             <p className="mt-1 font-heading text-2xl font-bold">{t.factory.city}</p>
             <address className="text-sm text-white/75 not-italic">{t.factory.address}</address>
           </div>
@@ -86,10 +86,10 @@ export function LocationsSection({ locale, t, distributors }: LocationsSectionPr
           href={toTelHref(factoryPhone)}
           className="inline-flex h-11 items-center gap-2 self-start rounded-full border border-white/30 px-5 text-sm font-bold whitespace-nowrap transition-colors outline-none hover:bg-white/10 focus-visible:ring-[3px] focus-visible:ring-white/60 sm:self-auto"
         >
-          <PhoneIcon aria-hidden className="size-4 text-[#5fd4d4]" />
+          <PhoneIcon aria-hidden className="size-4 text-aqua" />
           {factoryPhone}
         </a>
-        <WaveLines className="text-[#46c8c8]" />
+        <WaveLines className="text-aqua" />
       </div>
 
       <SectionHeading
