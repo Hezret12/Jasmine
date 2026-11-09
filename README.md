@@ -54,7 +54,7 @@ src/
 │   ├── admin/                # Admin shell + Sidebar, Header, PageHeader, DataTable,
 │   │                         #   StatCard, EmptyState, RowActions, TableToolbar
 │   └── site/                 # Public site: SiteHeader, SiteFooter, cards, sections,
-│                             #   IceBackground / BubbleField canvases, RevealObserver
+│                             #   PhotoHero, wave decor, RevealObserver
 ├── features/                 # One folder per domain
 │   └── users/
 │       ├── components/       # Feature UI (list view, form, details, columns)
@@ -93,7 +93,7 @@ Components use semantic utilities only (`bg-primary`, `text-muted-foreground`, `
 ### Motion
 
 - **Scroll reveal:** add `reveal` to an element (and `style={{ "--i": n }}` to stagger siblings). `RevealObserver` marks it visible on scroll. The hidden state only applies once JS has run, so crawlers and no-JS visitors always see the content.
-- **Ambient:** drifting colour blobs, a floating hero image, rising bubbles and the optional animated ice background ("glass" mode, toggled in the header).
+- **Ambient:** a full-width hero with drifting water ribbons, soft colour glows and scroll reveals — all CSS-only and disabled for reduced motion.
 - Everything respects `prefers-reduced-motion`.
 
 ### Dark mode

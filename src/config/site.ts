@@ -9,7 +9,7 @@ export const siteConfig = {
   /** Product brand. */
   brand: "JASMÍN",
   /** Canonical origin used for metadata, sitemap and structured data. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mizemez.com").replace(/\/$/, ""),
+  url: process.env.SITE_URL ?? "https://mizemez.com",
   foundingYear: 2018,
   bottleVolume: "500 ml",
   contact: {
@@ -31,6 +31,9 @@ export const sitePaths = {
 } as const;
 
 export type SitePage = keyof typeof sitePaths;
+
+/** Sign-in screen of the admin panel (not locale-prefixed: the admin is English). */
+export const loginPath = "/login";
 
 /** Header navigation order. Labels come from `dictionary.nav[page]`. */
 export const mainNavigation: SitePage[] = ["home", "catalog", "aboutUs", "news", "contacts"];

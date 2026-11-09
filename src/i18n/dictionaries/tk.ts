@@ -41,6 +41,7 @@ const tk: Dictionary = {
     aboutUs: "Biz barada",
     news: "Täzelikler",
     contacts: "Habarlaşmak",
+    login: "Giriş",
     main: "Esasy nawigasiýa",
     openMenu: "Menýuny açmak",
     closeMenu: "Menýuny ýapmak",
@@ -52,9 +53,6 @@ const tk: Dictionary = {
     toggleTheme: "Görnüşi üýtgetmek",
     themeLight: "Sergin",
     themeDark: "Demlenen",
-    toggleBackground: "Arka fony üýtgetmek",
-    backgroundColor: "Reňk",
-    backgroundGlass: "Aýna",
   },
 
   hero: {
@@ -79,35 +77,8 @@ const tk: Dictionary = {
     lead: "Mizemez Lezzet — tebigy serginlediji içgileri öndüriji. Biz JASMÍN sowuk çaýyny hile we tagama alada edip taýýarlaýarys.",
     imageAlt: "JASMÍN sowuk çaýynyň guýujy liniýasy",
     more: "Biz barada giňişleýin",
-    badgeLabel: "Aşgabat",
+    badgeLabel: "Lebap, Türkmenabat",
     badgeTitle: "Doly aýlawly zawod",
-  },
-
-  features: {
-    eyebrow: "Artykmaçlyklar",
-    title: "Serginletmek üçin döredildi",
-    subtitle: "Her owurdyň kämil bolmagy üçin çaý içmek däplerini we häzirki zaman gaplaýyş tehnologiýalaryny birleşdirdik.",
-    standardLabel: "Biziň ölçegimiz",
-    standardValue: "100%",
-    standardText: "emeli reňkleýjisiz tebigy çaý demlemesi — öz barlaghanamyzda barlanyldy.",
-    items: [
-      {
-        title: "Tebigy düzüm",
-        description: "Saýlama çaý ýapraklary we hakyky miweler — emeli reňkleýjisiz we ys berijisiz.",
-      },
-      {
-        title: "Aýawly tehnologiýa",
-        description: "Sowuk ekstraksiýa çaý ýapragynyň ysyny we peýdaly häsiýetlerini saklaýar.",
-      },
-      {
-        title: "Hil gözegçiligi",
-        description: "Çig maldan taýýar çüýşä çenli her tapgyrda köp basgançakly barlag geçirilýär.",
-      },
-      {
-        title: "Serginlediji tagam",
-        description: "Teşneligi gandyrýan we güýç-kuwwat berýän sazlaşykly reseptler.",
-      },
-    ],
   },
 
   offer: {
@@ -123,16 +94,6 @@ const tk: Dictionary = {
     partnerTitle: "Mizemez Lezzet-iň hyzmatdaşy boluň",
     partnerText: "Arza galdyryň — işiňiz üçin aýratyn teklip taýýarlarys.",
     partnerCta: "Arza galdyrmak",
-  },
-
-  showcase: {
-    eyebrow: "Önümler",
-    title: "Öz JASMÍN-iňizi tapyň",
-    subtitle: "Ýedi sany aýdyň tagam — limonly nusgawy gara çaýdan şireli şetdala çenli.",
-    viewAll: "Ähli tagamlar",
-    listLabel: "JASMÍN tagamlary",
-    details: "Giňişleýin",
-    allSubtitle: "JASMÍN tagamlarynyň doly katalogy",
   },
 
   newsletter: {
@@ -270,6 +231,59 @@ const tk: Dictionary = {
     company: "Kompaniýa",
     contacts: "Habarlaşmak",
     rights: "Ähli hukuklar goralandyr.",
+  },
+
+  auth: {
+    badge: "Admin paneli",
+    headlineLead: "JASMÍN saýty barada hemme zat —",
+    headlineAccent: "bir amatly iş meýdançasynda.",
+    highlights: [
+      "Saýtdaky JASMÍN katalogyny dolandyryň",
+      "Täzelikleri rus, türkmen we iňlis dillerinde çap ediň",
+      "Saýtyň islendik tekstini programmistsiz üýtgediň",
+    ],
+    backToSite: "Saýta dolanmak",
+    backToSiteShort: "Saýt",
+    eyebrow: "Admin paneli",
+    email: "Elektron poçta",
+    emailPlaceholder: "you@company.com",
+    errors: {
+      emailRequired: "Elektron poçtaňyzy giriziň",
+      emailInvalid: "Dogry elektron poçta salgysyny giriziň",
+      passwordRequired: "Açar sözüňizi giriziň",
+    },
+    login: {
+      metaTitle: "Giriş",
+      title: "Giriş",
+      subtitle: "Hoş geldiňiz! JASMÍN saýtyny dolandyrmak üçin maglumatlaryňyzy giriziň.",
+      password: "Açar sözi",
+      forgot: "Açar sözüni unutdyňyzmy?",
+      remember: "30 günläp meni ýatda sakla",
+      submit: "Girmek",
+      submitting: "Girilýär…",
+      errorTitle: "Girip bolmady",
+      errorInvalid: "Elektron poçta ýa-da açar sözi nädogry.",
+      errorGeneric: "Näsazlyk ýüze çykdy. Täzeden synanyşyň.",
+      welcome: "Hoş geldiňiz!",
+      redirecting: "Dolandyryş paneline geçilýär…",
+      demoTitle: "Demo tertibi",
+      demoUse: "Şulary ulanyň:",
+      demoOther: "Başga islendik utgaşma ýalňyşlygy görkezer.",
+      demoFill: "Demo maglumatlaryny doldurmak",
+      needAccess: "Giriş gerekmi?",
+      contact: "Biziň bilen habarlaşyň",
+    },
+    reset: {
+      metaTitle: "Açar sözüni dikeltmek",
+      title: "Açar sözüni unutdyňyzmy?",
+      subtitle: "Elektron poçtaňyzy giriziň, açar sözüni täzelemek üçin salgy ibereris.",
+      submit: "Salgyny ibermek",
+      back: "Girişe dolanmak",
+      sentTitle: "Poçtaňyzy barlaň",
+      sentLead: "Eger",
+      sentTail: "üçin hasap bar bolsa, birnäçe minudyň dowamynda açar sözüni täzelemek üçin salgy alarsyňyz.",
+      tryAgain: "Hat gelmedimi? Başga salgy bilen synanyşyň",
+    },
   },
 
   notFound: {

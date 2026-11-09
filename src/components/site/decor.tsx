@@ -62,20 +62,29 @@ export function WaveLines({ className, animated = false }: { className?: string;
 }
 
 /**
- * One wave band, two periods wide (0–2880 in a 1440-wide viewBox): each period is
- * a smooth crest + trough that ends exactly where it began, so sliding the band by
- * one period (see `animate-hero-swell`) loops without a seam.
+ * One water ribbon, two periods wide (0–2880 in a 1440-wide viewBox): a smooth
+ * crest + trough per period, `thickness` units deep. Each period ends exactly where
+ * it began, so sliding the ribbon by one period (see `animate-hero-swell`) loops
+ * without a seam. Segments alternate crest (`mid - amp`) and trough (`mid + amp`).
  */
-function swell(mid: number, amp: number) {
-  const up = mid - amp;
-  const down = mid + amp;
-  return `M0 ${mid} C 240 ${up}, 480 ${up}, 720 ${mid} S 1200 ${down}, 1440 ${mid} S 1920 ${up}, 2160 ${mid} S 2640 ${down}, 2880 ${mid} V90 H0Z`;
+function ribbon(mid: number, amp: number, thickness: number) {
+  const control = (k: number) => (k % 2 === 0 ? mid - amp : mid + amp);
+  let d = `M0 ${mid}`;
+  for (let k = 0; k < 4; k++) {
+    d += ` C ${720 * k + 240} ${control(k)}, ${720 * k + 480} ${control(k)}, ${720 * (k + 1)} ${mid}`;
+  }
+  d += ` L 2880 ${mid + thickness}`;
+  for (let k = 3; k >= 0; k--) {
+    d += ` C ${720 * k + 480} ${control(k) + thickness}, ${720 * k + 240} ${control(k) + thickness}, ${720 * k} ${mid + thickness}`;
+  }
+  return `${d} Z`;
 }
 
 /**
- * Teal swell that closes the bottom edge of a `.hero-panel`; its last band takes the
- * panel's veil colour. The three bands drift at different speeds (one against the
- * others) — transform-only, so it runs on the compositor without repaints.
+ * Teal water ribbons along the bottom edge of a full-width banner. They float over
+ * the seam where the banner fades into the page, so they read the same on any page
+ * background. The ribbons drift at different speeds (one against the others) —
+ * transform-only, so it runs on the compositor without repaints.
  */
 export function HeroWave({ className }: { className?: string }) {
   return (
@@ -83,16 +92,16 @@ export function HeroWave({ className }: { className?: string }) {
       aria-hidden
       viewBox="0 0 1440 90"
       preserveAspectRatio="none"
-      className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-14 w-full animate-hero-wave overflow-hidden sm:h-20", className)}
+      className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full animate-hero-wave overflow-hidden sm:h-24", className)}
     >
       <g className="animate-hero-swell [animation-duration:22s]">
-        <path d={swell(36, 20)} fill="#46c8c8" fillOpacity="0.35" />
+        <path d={ribbon(34, 18, 16)} fill="#46c8c8" fillOpacity="0.3" />
       </g>
       <g className="animate-hero-swell [animation-direction:reverse] [animation-duration:30s]">
-        <path d={swell(56, 14)} fill="#1aa3a6" fillOpacity="0.85" />
+        <path d={ribbon(52, 13, 12)} fill="#1aa3a6" fillOpacity="0.8" />
       </g>
       <g className="animate-hero-swell [animation-duration:40s]">
-        <path d={swell(76, 7)} className="fill-[hsl(var(--hero-veil))]" />
+        <path d={ribbon(68, 8, 6)} fill="#46c8c8" fillOpacity="0.45" />
       </g>
     </svg>
   );

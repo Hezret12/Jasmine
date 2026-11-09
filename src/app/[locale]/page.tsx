@@ -5,12 +5,8 @@ import {
   ArrowRightIcon,
   FactoryIcon,
   GiftIcon,
-  LeafIcon,
   MapPinIcon,
   PhoneIcon,
-  ShieldCheckIcon,
-  SnowflakeIcon,
-  SparklesIcon,
   StoreIcon,
   TruckIcon,
 } from "lucide-react";
@@ -20,16 +16,13 @@ import { localizePath } from "@/i18n/config";
 import { getLocaleContext, type LocaleParams } from "@/i18n";
 import { toTelHref } from "@/lib/format";
 import { buildPageMetadata } from "@/lib/seo";
-import { getFlavors } from "@/features/catalog/api";
 import { getNewsArticles } from "@/features/news/api";
 import { ArrowLink } from "@/components/site/ArrowLink";
-import { CountUpValue, WaveLines } from "@/components/site/decor";
-import { FlavorTiles } from "@/components/site/FlavorTiles";
+import { WaveLines } from "@/components/site/decor";
 import { PhotoHero } from "@/components/site/PhotoHero";
 import { NewsHeadline, NewsLeadCard } from "@/components/site/NewsCard";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
-const FEATURE_ICONS = [LeafIcon, SnowflakeIcon, ShieldCheckIcon, SparklesIcon];
 const OFFER_ICONS = [TruckIcon, MapPinIcon, StoreIcon, GiftIcon];
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
@@ -43,7 +36,7 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 
 export default async function HomePage({ params }: { params: LocaleParams }) {
   const { locale, t } = await getLocaleContext(params);
-  const [flavors, articles] = await Promise.all([getFlavors(), getNewsArticles()]);
+  const articles = await getNewsArticles();
   const catalogHref = localizePath(locale, sitePaths.catalog);
   const aboutHref = localizePath(locale, sitePaths.aboutUs);
   const contactsHref = localizePath(locale, sitePaths.contacts);
@@ -57,7 +50,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         image="/images/factory/complex.jpg"
         imageAlt={t.hero.imageAlt}
         imageClassName="object-[70%_center]"
-        className="lg:min-h-[640px]"
+        className="lg:min-h-[720px]"
       >
         <p
           style={{ "--d": 150 } as React.CSSProperties}
@@ -174,76 +167,9 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         </div>
       </section>
 
-      {/* 02 — Products */}
+      {/* 02 — Offer */}
       <section className="container-page py-16 lg:py-20">
-        <SectionHeading number={2} eyebrow={t.showcase.eyebrow} title={t.showcase.title} description={t.showcase.subtitle} />
-        <FlavorTiles
-          flavors={flavors}
-          locale={locale}
-          catalogHref={catalogHref}
-          labels={t.catalog}
-          showcase={t.showcase}
-        />
-      </section>
-
-      {/* 03 — Advantages */}
-      <section className="container-page py-16 lg:py-24">
-        <SectionHeading number={3} eyebrow={t.features.eyebrow} title={t.features.title} description={t.features.subtitle} />
-        <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.2fr] lg:gap-5">
-          {/* Signature card: counting figure, slow light sweep, drifting water. */}
-          <div className="reveal relative isolate flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#103a4f] via-[#0c2b3b] to-[#081c27] p-8 pb-20 text-white shadow-2xl ring-1 ring-white/10 sm:p-10 sm:pb-20">
-            <div aria-hidden className="absolute -inset-1/2 -z-10 animate-lux-sheen bg-[conic-gradient(from_0deg,transparent_0deg,transparent_250deg,rgba(95,212,212,0.18)_300deg,transparent_340deg)]" />
-            <div aria-hidden className="absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-[#46c8c8]/20 blur-3xl" />
-            <div className="flex items-center justify-between gap-4">
-              <p className="text-xs font-bold tracking-[0.22em] text-[#5fd4d4] uppercase">{t.features.standardLabel}</p>
-              <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-[#5fd4d4]/50 to-transparent" />
-            </div>
-            <div>
-              <p className="font-heading text-7xl leading-none font-bold tracking-tight text-[#5fd4d4] tabular-nums sm:text-8xl lg:text-[7rem]">
-                <CountUpValue value={t.features.standardValue} />
-              </p>
-              <p className="mt-5 max-w-sm text-lg leading-relaxed text-white/80">{t.features.standardText}</p>
-            </div>
-            <WaveLines animated className="text-[#46c8c8]" />
-          </div>
-
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {t.features.items.map((feature, index) => {
-              const Icon = FEATURE_ICONS[index];
-              return (
-                <li
-                  key={feature.title}
-                  style={{ "--i": index } as React.CSSProperties}
-                  className="group reveal relative isolate flex flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card p-7 shadow-card transition-[translate,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-primary/35 hover:shadow-xl"
-                >
-                  <span
-                    aria-hidden
-                    className="absolute -top-20 -right-20 -z-10 size-48 rounded-full bg-primary/15 opacity-0 blur-2xl transition-opacity duration-700 group-hover:opacity-100"
-                  />
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15 transition-[background-color,color,rotate] duration-500 group-hover:-rotate-6 group-hover:bg-primary group-hover:text-primary-foreground">
-                      <Icon aria-hidden className="size-[22px]" />
-                    </span>
-                    <span aria-hidden className="text-xs font-semibold text-muted-foreground/70 tabular-nums">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <h3 className="mt-6 text-lg leading-snug font-bold">{feature.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
-                  <span
-                    aria-hidden
-                    className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-primary to-[#46c8c8] transition-transform duration-500 ease-out group-hover:scale-x-100"
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      {/* 04 — Offer */}
-      <section className="container-page py-16 lg:py-20">
-        <SectionHeading number={4} eyebrow={t.offer.eyebrow} title={t.offer.title} description={t.offer.subtitle} />
+        <SectionHeading number={2} eyebrow={t.offer.eyebrow} title={t.offer.title} description={t.offer.subtitle} />
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {t.offer.items.map((item, index) => {
             const Icon = OFFER_ICONS[index];

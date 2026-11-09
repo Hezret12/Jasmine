@@ -6,7 +6,6 @@ import { baseMetadata, baseViewport, organizationJsonLd } from "@/lib/seo";
 import { getFeaturedFlavors } from "@/features/catalog/api";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { RootDocument } from "@/components/shared/RootDocument";
-import { IceBackground } from "@/components/site/IceBackground";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -40,7 +39,6 @@ export default async function SiteLayout({ children, params }: { children: React
         >
           {t.nav.skipToContent}
         </a>
-        <IceBackground />
         <ScrollProgress />
         <SiteHeader locale={locale} nav={t.nav} controls={t.controls} />
         <main id="main" className="relative z-10 flex-1">
