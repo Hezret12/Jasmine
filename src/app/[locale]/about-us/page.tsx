@@ -49,6 +49,7 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
       <PhotoHero
         image="/images/factory/warehouse.jpg"
         imageAlt={t.aboutUs.imageAlt}
+        tone="soft"
         className="lg:min-h-[600px]"
         overlay={
           <div className="absolute inset-x-3 bottom-3 flex flex-wrap gap-2 sm:inset-x-4 sm:bottom-4 sm:gap-3">

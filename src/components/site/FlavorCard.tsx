@@ -35,10 +35,6 @@ export function FlavorCard({
   entrance = "reveal",
 }: FlavorCardProps) {
   const category = flavorCategoryLabels[flavor.category][locale];
-  const ingredients = flavor.ingredients[locale]
-    .split(",")
-    .map((item) => item.trim())
-    .filter(Boolean);
 
   return (
     <li
@@ -80,31 +76,7 @@ export function FlavorCard({
         </div>
 
         <div className="flex flex-1 flex-col p-3.5 sm:p-5">
-          <Heading className="font-heading text-[15px] leading-tight font-bold tracking-tight break-words hyphens-auto sm:text-lg">{flavor.name}</Heading>
-          <p className="mt-1 text-xs font-medium text-primary sm:text-[13px]">{flavor.subtitle[locale]}</p>
-          <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-muted-foreground sm:mt-3 sm:text-sm">{flavor.description[locale]}</p>
-
-          <dl className="mt-auto pt-3 sm:pt-4">
-            <div className="border-t border-border pt-3">
-              <dt className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{labels.ingredients}</dt>
-              {/* Phones: one compact line; larger screens: ingredient chips. */}
-              <dd className="mt-1.5 line-clamp-2 text-xs leading-snug text-foreground/75 first-letter:uppercase sm:hidden">
-                {flavor.ingredients[locale]}
-              </dd>
-              <dd className="mt-2 max-sm:hidden">
-                <ul className="flex flex-wrap gap-1">
-                  {ingredients.map((ingredient) => (
-                    <li
-                      key={ingredient}
-                      className="rounded-full border border-border bg-muted/60 px-2 py-0.5 text-[11px] font-medium text-foreground/80 first-letter:uppercase"
-                    >
-                      {ingredient}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          </dl>
+          <Heading className="font-heading text-[15px] leading-tight font-bold tracking-tight break-words hyphens-auto sm:text-lg">{flavor.name}</Heading>          <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-muted-foreground sm:mt-3 sm:text-sm">{flavor.description[locale]}</p>
         </div>
 
         {/* Flavour-coloured underline that draws in on hover. */}

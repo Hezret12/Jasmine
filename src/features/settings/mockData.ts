@@ -8,10 +8,10 @@ export const mockGeneralSettings: GeneralSettingsValues = {
 };
 
 export const mockProfileSettings: ProfileSettingsValues = {
-  firstName: "Aýna",
-  lastName: "Meredowa",
-  email: "ayna.meredowa@mizemez.com",
-  jobTitle: "Brand & Content Manager",
+  firstName: "Mizemez",
+  lastName: "Admin",
+  email: "admin@mizemez.com",
+  jobTitle: "Administrator",
   bio: "Looks after the JASMÍN website: catalog, news and brand content.",
 };
 

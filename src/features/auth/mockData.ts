@@ -1,8 +1,8 @@
 /** Signed-in user shown in the admin header until real authentication exists. */
 export const currentUser = {
   id: "usr_001",
-  name: "Aýna Meredowa",
-  email: "ayna.meredowa@mizemez.com",
+  name: "Mizemez Admin",
+  email: "admin@mizemez.com",
   role: "admin",
   roleLabel: "Administrator",
 } as const;

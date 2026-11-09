@@ -17,10 +17,10 @@ export const mockVisits: DashboardOverview["visits"] = [
 ];
 
 export const mockActivity: DashboardOverview["activity"] = [
-  { id: "a1", type: "news", actor: "Aýna Meredowa", message: "published “Новый вкус: Şetdaly”", date: "2026-09-28T09:42:00Z" },
+  { id: "a1", type: "news", actor: "Mizemez Admin", message: "published “Новый вкус: Şetdaly”", date: "2026-09-28T09:42:00Z" },
   { id: "a2", type: "product", actor: "Merdan Annaýew", message: "added Şetdaly to the catalog", date: "2026-09-28T09:10:00Z" },
   { id: "a3", type: "content", actor: "Jeren Garaýewa", message: "updated the Home page hero texts", date: "2026-09-27T16:31:00Z" },
   { id: "a4", type: "user", actor: "Döwlet Orazow", message: "joined as Editor", date: "2026-09-27T11:55:00Z" },
-  { id: "a5", type: "content", actor: "Aýna Meredowa", message: "edited the Contacts page", date: "2026-09-26T14:12:00Z" },
+  { id: "a5", type: "content", actor: "Mizemez Admin", message: "edited the Contacts page", date: "2026-09-26T14:12:00Z" },
   { id: "a6", type: "news", actor: "Jeren Garaýewa", message: "saved a draft: “JASMÍN зимой: идеи подачи”", date: "2026-09-25T10:03:00Z" },
 ];

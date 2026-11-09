@@ -127,7 +127,6 @@ const en: Dictionary = {
     eyebrow: "Product catalog",
     title: "JASMÍN flavours",
     subtitle: "Every drink is its own story of taste, made from natural ingredients.",
-    ingredients: "Ingredients",
     volume: "Volume",
     volumeValue: "500 ml",
     filterLabel: "Flavour categories",

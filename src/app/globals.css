@@ -308,6 +308,38 @@
   --hero-ring: rgb(255 255 255 / 0.6);
 }
 
+/* Home banner: deep brand navy in both themes (like the corporate identity
+   sheets), white ink and aqua accents. Inner pages use `hero-soft` below. */
+.hero-panel.hero-brand,
+.dark .hero-panel.hero-brand {
+  --hero-ink: #ffffff;
+  --hero-soft: rgb(255 255 255 / 0.76);
+  --hero-accent: var(--brand-aqua);
+  --hero-chip: rgb(255 255 255 / 0.06);
+  --hero-line: rgb(255 255 255 / 0.14);
+  --hero-cta: var(--brand-aqua);
+  --hero-cta-hover: var(--brand-aqua-soft);
+  --hero-cta-ink: var(--brand-navy);
+  --hero-ring: rgb(255 255 255 / 0.6);
+}
+
+/* Inner pages (about, catalog, news, contacts): the same full-width panel in a
+   slightly different tone — an aqua-tinted mist in light mode and a deeper
+   teal-navy in dark mode — so the home banner stays the signature one. */
+.hero-panel.hero-soft {
+  --hero-top: #dff3f4;
+  --hero-veil: 192 38% 95%;
+  --hero-glow: color-mix(in srgb, var(--brand-aqua) 26%, transparent);
+  --hero-glow-2: color-mix(in srgb, var(--brand-teal) 14%, transparent);
+}
+
+.dark .hero-panel.hero-soft {
+  --hero-top: #0b3240;
+  --hero-veil: 197 64% 11%;
+  --hero-glow: rgb(0 141 151 / 0.26);
+  --hero-glow-2: rgb(65 199 199 / 0.14);
+}
+
 /* Smooth page-load entrance: the panel settles, the photo eases out of a slight
    zoom, the wave rises and the copy fades up line by line (`--d` = delay in ms). */
 @utility animate-hero-panel {

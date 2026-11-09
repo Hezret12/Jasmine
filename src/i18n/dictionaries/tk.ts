@@ -127,7 +127,6 @@ const tk: Dictionary = {
     eyebrow: "Önümleriň katalogy",
     title: "JASMÍN tagamlary",
     subtitle: "Her içgi — tebigy önümlerden döredilen özboluşly tagam.",
-    ingredients: "Düzümi",
     volume: "Göwrümi",
     volumeValue: "500 ml",
     filterLabel: "Tagam kategoriýalary",

@@ -85,14 +85,17 @@ function ribbon(mid: number, amp: number, thickness: number) {
  * the seam where the banner fades into the page, so they read the same on any page
  * background. The ribbons drift at different speeds (one against the others) —
  * transform-only, so it runs on the compositor without repaints.
+ *
+ * `edge` adds a solid wave in the page colour under the last ribbon, so a dark
+ * banner ends in a crisp wave line instead of a fade.
  */
-export function HeroWave({ className }: { className?: string }) {
+export function HeroWave({ className, edge = false }: { className?: string; edge?: boolean }) {
   return (
     <svg
       aria-hidden
       viewBox="0 0 1440 90"
       preserveAspectRatio="none"
-      className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full animate-hero-wave overflow-hidden sm:h-24", className)}
+      className={cn("pointer-events-none absolute inset-x-0 -bottom-px h-16 w-full animate-hero-wave overflow-hidden sm:h-24", className)}
     >
       <g className="animate-hero-swell [animation-duration:22s]">
         <path d={ribbon(34, 18, 16)} fill="#41c7c7" fillOpacity="0.3" />
@@ -100,6 +103,11 @@ export function HeroWave({ className }: { className?: string }) {
       <g className="animate-hero-swell [animation-direction:reverse] [animation-duration:30s]">
         <path d={ribbon(52, 13, 12)} fill="#008d97" fillOpacity="0.8" />
       </g>
+      {edge && (
+        <g className="animate-hero-swell [animation-duration:36s]">
+          <path d={ribbon(64, 9, 40)} fill="var(--background)" />
+        </g>
+      )}
       <g className="animate-hero-swell [animation-duration:40s]">
         <path d={ribbon(68, 8, 6)} fill="#41c7c7" fillOpacity="0.45" />
       </g>

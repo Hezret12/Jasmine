@@ -56,7 +56,10 @@ function generateUsers(count: number): User[] {
   });
 }
 
-export const mockUsers: User[] = generateUsers(14);
+/** The first record is the signed-in account (see `features/auth/mockData`), so it carries the shared admin identity. */
+export const mockUsers: User[] = generateUsers(14).map((user, index) =>
+  index === 0 ? { ...user, firstName: "Mizemez", lastName: "Admin", email: "admin@mizemez.com" } : user,
+);
 
 export const mockUserActivity = [
   { id: "act_1", title: "Signed in from Chrome on Windows", date: "2026-09-28T08:12:00Z" },

@@ -28,6 +28,9 @@ export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > 20, () => false);
+  // The home banner is brand navy in both themes: while the transparent bar sits over it,
+  // scope the dark tokens to the header so the logo, links and controls read white.
+  const overDarkHero = pathname === localizePath(locale) && !scrolled && !menuOpen;
 
   const links = mainNavigation.map((page) => {
     const href = localizePath(locale, sitePaths[page]);
@@ -39,8 +42,9 @@ export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,box-shadow] duration-500",
+        "fixed inset-x-0 top-0 z-50 border-b border-transparent text-foreground transition-[background-color,border-color,box-shadow] duration-500",
         (scrolled || menuOpen) && "glass border-border/50 shadow-sm",
+        overDarkHero && "dark",
       )}
     >
       <div className="container-page flex items-center justify-between gap-3 py-3">
