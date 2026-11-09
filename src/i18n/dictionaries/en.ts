@@ -41,6 +41,7 @@ const en: Dictionary = {
     aboutUs: "About us",
     news: "News",
     contacts: "Contacts",
+    login: "Sign in",
     main: "Main navigation",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -52,9 +53,6 @@ const en: Dictionary = {
     toggleTheme: "Switch theme",
     themeLight: "Light",
     themeDark: "Dark",
-    toggleBackground: "Switch background",
-    backgroundColor: "Colour",
-    backgroundGlass: "Glass",
   },
 
   hero: {
@@ -79,35 +77,8 @@ const en: Dictionary = {
     lead: "Mizemez Lezzet is a producer of natural soft drinks, crafting JASMÍN iced tea with care for quality and taste.",
     imageAlt: "JASMÍN iced tea bottling line",
     more: "More about us",
-    badgeLabel: "Ashgabat",
+    badgeLabel: "Lebap, Turkmenabat",
     badgeTitle: "Full-cycle plant",
-  },
-
-  features: {
-    eyebrow: "Advantages",
-    title: "Made to refresh",
-    subtitle: "We bring together tea-drinking tradition and modern bottling technology so that every sip is flawless.",
-    standardLabel: "Our standard",
-    standardValue: "100%",
-    standardText: "natural tea infusion with no artificial colours — tested in our own laboratory.",
-    items: [
-      {
-        title: "Natural ingredients",
-        description: "Select tea leaves and real fruit — no artificial colours or flavourings.",
-      },
-      {
-        title: "Gentle technology",
-        description: "Cold extraction preserves the aroma and beneficial properties of the tea leaf.",
-      },
-      {
-        title: "Quality control",
-        description: "Multi-stage checks at every step — from raw materials to the finished bottle.",
-      },
-      {
-        title: "Refreshing taste",
-        description: "Balanced recipes that quench thirst and give you a lift.",
-      },
-    ],
   },
 
   offer: {
@@ -123,16 +94,6 @@ const en: Dictionary = {
     partnerTitle: "Become a Mizemez Lezzet partner",
     partnerText: "Send us a request — we will prepare a tailored offer for your business.",
     partnerCta: "Send a request",
-  },
-
-  showcase: {
-    eyebrow: "Products",
-    title: "Find your JASMÍN",
-    subtitle: "Seven vivid flavours — from classic black tea with lemon to juicy peach.",
-    viewAll: "All flavours",
-    listLabel: "JASMÍN flavours",
-    details: "Learn more",
-    allSubtitle: "The full JASMÍN flavour catalog",
   },
 
   newsletter: {
@@ -270,6 +231,59 @@ const en: Dictionary = {
     company: "Company",
     contacts: "Contacts",
     rights: "All rights reserved.",
+  },
+
+  auth: {
+    badge: "Admin",
+    headlineLead: "Everything on the JASMÍN website,",
+    headlineAccent: "in one calm workspace.",
+    highlights: [
+      "Manage the JASMÍN catalog shown on the website",
+      "Publish news in Russian, Turkmen and English",
+      "Edit every text on the site without a developer",
+    ],
+    backToSite: "Back to website",
+    backToSiteShort: "Website",
+    eyebrow: "Admin panel",
+    email: "Email",
+    emailPlaceholder: "you@company.com",
+    errors: {
+      emailRequired: "Email is required",
+      emailInvalid: "Enter a valid email address",
+      passwordRequired: "Password is required",
+    },
+    login: {
+      metaTitle: "Sign in",
+      title: "Sign in",
+      subtitle: "Welcome back. Enter your details to manage the JASMÍN website.",
+      password: "Password",
+      forgot: "Forgot password?",
+      remember: "Remember me for 30 days",
+      submit: "Sign in",
+      submitting: "Signing in…",
+      errorTitle: "Couldn't sign you in",
+      errorInvalid: "The email or password you entered is incorrect.",
+      errorGeneric: "Something went wrong. Please try again.",
+      welcome: "Welcome back!",
+      redirecting: "Redirecting to your dashboard…",
+      demoTitle: "Demo mode",
+      demoUse: "Use",
+      demoOther: "Any other combination shows the error state.",
+      demoFill: "Fill demo credentials",
+      needAccess: "Need access?",
+      contact: "Contact us",
+    },
+    reset: {
+      metaTitle: "Reset password",
+      title: "Forgot password?",
+      subtitle: "Enter your email and we'll send you a reset link.",
+      submit: "Send reset link",
+      back: "Back to sign in",
+      sentTitle: "Check your email",
+      sentLead: "If an account exists for",
+      sentTail: "you'll receive a link to reset your password in a few minutes.",
+      tryAgain: "Didn't get it? Try another email",
+    },
   },
 
   notFound: {

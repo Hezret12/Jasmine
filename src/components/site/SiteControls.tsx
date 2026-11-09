@@ -1,12 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { MoonIcon, PaletteIcon, SnowflakeIcon, SunIcon } from "lucide-react";
+import { MoonIcon, SunIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { localeConfig, locales, switchLocalePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
-import { useBackgroundMode } from "@/hooks/use-background-mode";
 import { useTheme } from "@/hooks/use-theme";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -24,9 +23,23 @@ const focusRing = "outline-none focus-visible:ring-[3px] focus-visible:ring-ring
  * (`<html lang>`), which is rendered on the server together with the inline
  * theme script. A full page load keeps that shell server-rendered; a client-side
  * transition would rebuild it in the browser and drop the visitor's theme.
+ *
+ * `mode="query"` is for pages outside the locale-prefixed site (the sign-in
+ * screens): it switches `?lang=` on the current path instead of the `/ru` prefix.
  */
-export function LocaleSwitcher({ locale, label, className }: { locale: Locale; label: string; className?: string }) {
+export function LocaleSwitcher({
+  locale,
+  label,
+  className,
+  mode = "site",
+}: {
+  locale: Locale;
+  label: string;
+  className?: string;
+  mode?: "site" | "query";
+}) {
   const pathname = usePathname();
+  const hrefFor = (item: Locale) => (mode === "query" ? `${pathname}?lang=${item}` : switchLocalePath(pathname, item));
 
   return (
     <nav aria-label={label} className={cn(controlGroupClass, className)}>
@@ -40,7 +53,7 @@ export function LocaleSwitcher({ locale, label, className }: { locale: Locale; l
         ) : (
           <a
             key={item}
-            href={switchLocalePath(pathname, item)}
+            href={hrefFor(item)}
             hrefLang={item}
             lang={item}
             aria-label={name}
@@ -110,33 +123,6 @@ function ToggleButton({ label, state, icon, variant, className, onClick }: Toggl
         {label} · {state}
       </TooltipContent>
     </Tooltip>
-  );
-}
-
-/** Switches the page backdrop between the animated ice canvas and the flat theme colour. */
-export function BackgroundToggle({ labels, variant = "icon", className }: ControlProps) {
-  const { toggleMode } = useBackgroundMode();
-
-  // Icon and label swap purely via the `bg-glass` class on <html>, so there is no hydration flicker.
-  return (
-    <ToggleButton
-      label={labels.toggleBackground}
-      variant={variant}
-      className={className}
-      onClick={toggleMode}
-      icon={
-        <span aria-hidden className="relative grid size-[18px] place-items-center text-primary">
-          <PaletteIcon className="absolute size-[18px] transition-transform duration-500 bg-glass:scale-0 bg-glass:rotate-90" />
-          <SnowflakeIcon className="absolute size-[18px] scale-0 -rotate-90 transition-transform duration-500 bg-glass:scale-100 bg-glass:rotate-0" />
-        </span>
-      }
-      state={
-        <>
-          <span className="bg-glass:hidden">{labels.backgroundColor}</span>
-          <span className="hidden bg-glass:inline">{labels.backgroundGlass}</span>
-        </>
-      }
-    />
   );
 }
 

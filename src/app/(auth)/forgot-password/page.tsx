@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 
+import { getAuthContext } from "@/features/auth/locale";
 import { ForgotPasswordForm } from "@/features/auth/components/ForgotPasswordForm";
 
-export const metadata: Metadata = { title: "Reset password" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getAuthContext();
+  return { title: t.auth.reset.metaTitle };
+}
 
-export default function ForgotPasswordPage() {
-  return <ForgotPasswordForm />;
+export default async function ForgotPasswordPage() {
+  const { t } = await getAuthContext();
+  return <ForgotPasswordForm labels={t.auth} />;
 }

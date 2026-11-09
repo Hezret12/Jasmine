@@ -2,8 +2,6 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-/* Active while the public site shows the animated ice background. */
-@custom-variant bg-glass (&:is(.bg-glass *));
 
 /* =============================================================================
    DESIGN TOKENS
@@ -512,35 +510,6 @@
   to {
     transform: translateX(-480px);
   }
-}
-
-/* "Glass" background mode (public site only): the animated ice canvas sits
-   behind the page, so surfaces turn translucent to let it show through.
-   The light theme keeps a stronger veil and near-opaque cards — navy ink must
-   never sit on a busy, pale canvas — while the dark theme can afford more
-   transparency. */
-html.bg-glass [data-site] main {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--background) 40%, transparent),
-    color-mix(in srgb, var(--background) 66%, transparent)
-  );
-}
-
-html.dark.bg-glass [data-site] main {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--background) 6%, transparent),
-    color-mix(in srgb, var(--background) 30%, transparent)
-  );
-}
-
-html.bg-glass [data-site] .bg-card {
-  background-color: color-mix(in srgb, var(--card) 92%, transparent);
-}
-
-html.dark.bg-glass [data-site] .bg-card {
-  background-color: color-mix(in srgb, var(--card) 84%, transparent);
 }
 
 /* Theme switch: the new theme is revealed as a growing circle (see hooks/use-theme.ts).

@@ -8,6 +8,14 @@ export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "ru";
 
+/**
+ * Pages outside the locale-prefixed site (the sign-in screens) learn their language
+ * from `?lang=`, then this cookie, then the browser — resolved in `src/proxy.ts`
+ * and handed to the page in the request header below.
+ */
+export const LOCALE_COOKIE = "jasmine-locale";
+export const LOCALE_HEADER = "x-site-locale";
+
 /** A value available in every supported language. */
 export type Localized<T = string> = Record<Locale, T>;
 

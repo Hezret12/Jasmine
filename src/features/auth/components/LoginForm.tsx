@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { AlertCircleIcon, InfoIcon } from "lucide-react";
 
+import type { Dictionary } from "@/i18n";
 import { PasswordInput } from "@/components/shared/PasswordInput";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -15,17 +16,25 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { authApi } from "@/features/auth/api";
+import { AuthError, authApi } from "@/features/auth/api";
 import { DEMO_CREDENTIALS } from "@/features/auth/mockData";
-import { loginSchema, type LoginValues } from "@/features/auth/schemas";
+import { createLoginSchema, type LoginValues } from "@/features/auth/schemas";
 
-export function LoginForm() {
+interface LoginFormProps {
+  labels: Dictionary["auth"];
+  /** Contacts page in the visitor's language. */
+  contactHref: string;
+}
+
+export function LoginForm({ labels, contactHref }: LoginFormProps) {
+  const t = labels.login;
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const [redirecting, setRedirecting] = useState(false);
+  const schema = useMemo(() => createLoginSchema(labels.errors), [labels.errors]);
 
   const form = useForm<LoginValues>({
-    resolver: zodResolver(loginSchema),
+    resolver: zodResolver(schema),
     defaultValues: { email: "", password: "", remember: true },
   });
   const { isSubmitting } = form.formState;
@@ -35,10 +44,10 @@ export function LoginForm() {
     try {
       await authApi.login(values);
       setRedirecting(true);
-      toast.success("Welcome back!", { description: "Redirecting to your dashboard…" });
+      toast.success(t.welcome, { description: t.redirecting });
       router.push("/admin/dashboard");
     } catch (error) {
-      setFormError(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+      setFormError(error instanceof AuthError ? t.errorInvalid : t.errorGeneric);
       form.setFocus("password");
     }
   };
@@ -54,14 +63,15 @@ export function LoginForm() {
   return (
     <div className="grid gap-6">
       <div className="grid gap-2">
-        <h1 className="text-h2">Sign in</h1>
-        <p className="text-sm text-muted-foreground">Welcome back. Enter your details to access your workspace.</p>
+        <p className="text-[11px] font-bold tracking-[0.2em] text-primary uppercase">{labels.eyebrow}</p>
+        <h1 className="text-3xl font-bold tracking-tight">{t.title}</h1>
+        <p className="text-sm leading-relaxed text-muted-foreground">{t.subtitle}</p>
       </div>
 
       {formError && (
-        <Alert variant="destructive">
+        <Alert variant="destructive" className="rounded-xl">
           <AlertCircleIcon />
-          <AlertTitle>Couldn&apos;t sign you in</AlertTitle>
+          <AlertTitle>{t.errorTitle}</AlertTitle>
           <AlertDescription>{formError}</AlertDescription>
         </Alert>
       )}
@@ -73,9 +83,16 @@ export function LoginForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel>{labels.email}</FormLabel>
                 <FormControl>
-                  <Input type="email" autoComplete="email" placeholder="you@company.com" disabled={busy} {...field} />
+                  <Input
+                    type="email"
+                    autoComplete="email"
+                    placeholder={labels.emailPlaceholder}
+                    disabled={busy}
+                    className="h-11 rounded-xl"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -86,14 +103,14 @@ export function LoginForm() {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <div className="flex items-center justify-between">
-                  <FormLabel>Password</FormLabel>
+                <div className="flex items-center justify-between gap-3">
+                  <FormLabel>{t.password}</FormLabel>
                   <Link href="/forgot-password" className="text-sm font-medium text-primary hover:underline">
-                    Forgot password?
+                    {t.forgot}
                   </Link>
                 </div>
                 <FormControl>
-                  <PasswordInput autoComplete="current-password" placeholder="••••••••" disabled={busy} {...field} />
+                  <PasswordInput autoComplete="current-password" placeholder="••••••••" disabled={busy} className="h-11 rounded-xl" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -107,35 +124,40 @@ export function LoginForm() {
                 <FormControl>
                   <Checkbox checked={field.value} onCheckedChange={(checked) => field.onChange(checked === true)} disabled={busy} />
                 </FormControl>
-                <FormLabel className="font-normal">Remember me for 30 days</FormLabel>
+                <FormLabel className="font-normal">{t.remember}</FormLabel>
               </FormItem>
             )}
           />
-          <Button type="submit" size="lg" className="w-full" disabled={busy}>
+          <Button
+            type="submit"
+            size="lg"
+            className="h-12 w-full rounded-full text-[15px] font-bold shadow-lg shadow-primary/20"
+            disabled={busy}
+          >
             {busy && <Spinner />}
-            {busy ? "Signing in…" : "Sign in"}
+            {busy ? t.submitting : t.submit}
           </Button>
         </form>
       </Form>
 
-      <Alert variant="info">
+      <Alert variant="info" className="rounded-xl">
         <InfoIcon />
-        <AlertTitle>Demo mode</AlertTitle>
+        <AlertTitle>{t.demoTitle}</AlertTitle>
         <AlertDescription>
           <p>
-            Use <span className="font-mono text-foreground">{DEMO_CREDENTIALS.email}</span> /{" "}
-            <span className="font-mono text-foreground">{DEMO_CREDENTIALS.password}</span>. Any other combination shows the error state.
+            {t.demoUse} <span className="font-mono text-foreground">{DEMO_CREDENTIALS.email}</span> /{" "}
+            <span className="font-mono text-foreground">{DEMO_CREDENTIALS.password}</span>. {t.demoOther}
           </p>
           <Button type="button" variant="link" size="sm" className="h-auto" onClick={fillDemo}>
-            Fill demo credentials
+            {t.demoFill}
           </Button>
         </AlertDescription>
       </Alert>
 
-      <p className="text-center text-sm text-muted-foreground">
-        Don&apos;t have an account?{" "}
-        <Link href="/ru/contacts" className="font-medium text-primary hover:underline">
-          Talk to sales
+      <p className="border-t border-border pt-5 text-center text-sm text-muted-foreground">
+        {t.needAccess}{" "}
+        <Link href={contactHref} className="font-semibold text-primary hover:underline">
+          {t.contact}
         </Link>
       </p>
     </div>

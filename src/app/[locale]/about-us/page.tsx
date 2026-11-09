@@ -49,7 +49,7 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
       <PhotoHero
         image="/images/factory/warehouse.jpg"
         imageAlt={t.aboutUs.imageAlt}
-        className="lg:min-h-[520px]"
+        className="lg:min-h-[600px]"
         overlay={
           <div className="absolute inset-x-3 bottom-3 flex flex-wrap gap-2 sm:inset-x-4 sm:bottom-4 sm:gap-3">
             {[heroStats.monitoring, heroStats.regions].filter(Boolean).map((stat, index) => (
@@ -111,18 +111,42 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
         </div>
       </section>
 
-      {/* Figures */}
-      <section className="container-page">
-        <dl className="reveal grid grid-cols-2 gap-y-8 rounded-[1.75rem] border border-border bg-card px-6 py-10 shadow-card lg:grid-cols-4 lg:divide-x lg:divide-border">
+      {/* Values: key figures and the three values the company stands for. */}
+      <section className="container-page py-16 lg:py-24">
+        <h2 className="reveal text-3xl font-bold tracking-tight sm:text-4xl">{t.aboutUs.valuesTitle}</h2>
+
+        <dl className="reveal mt-10 grid grid-cols-2 gap-y-8 rounded-[1.75rem] border border-border bg-card px-6 py-9 shadow-card lg:grid-cols-4 lg:divide-x lg:divide-border">
           {t.about.stats.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center px-4 text-center">
               <dt className="order-2 mt-2 text-sm text-muted-foreground">{stat.label}</dt>
-              <dd className="font-heading text-4xl font-bold text-primary tabular-nums sm:text-5xl">
+              <dd className="font-heading text-3xl font-bold whitespace-nowrap text-primary tabular-nums sm:text-5xl">
                 <CountUpValue value={stat.value} />
               </dd>
             </div>
           ))}
         </dl>
+
+        <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3 lg:mt-5 lg:gap-5">
+          {t.aboutUs.values.map((value, index) => {
+            const Icon = VALUE_ICONS[index] ?? HeartIcon;
+            return (
+              <li
+                key={value.title}
+                style={{ "--i": index } as React.CSSProperties}
+                className="group reveal relative overflow-hidden rounded-[1.5rem] border border-border bg-card p-7 pb-16 shadow-card transition-[translate,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15 transition-[background-color,color,rotate] duration-500 group-hover:-rotate-6 group-hover:bg-primary group-hover:text-primary-foreground">
+                    <Icon aria-hidden className="size-5" />
+                  </span>
+                  <h3 className="text-lg font-bold">{value.title}</h3>
+                </div>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{value.description}</p>
+                <WaveLines />
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       {/* Process timeline */}
@@ -150,31 +174,6 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
 
       <FactoryGallery t={t.gallery} />
 
-      {/* Values */}
-      <section className="container-page py-16 lg:py-20">
-        <h2 className="reveal text-3xl font-bold tracking-tight sm:text-4xl">{t.aboutUs.valuesTitle}</h2>
-        <ul className="mt-10 grid gap-4 md:grid-cols-3">
-          {t.aboutUs.values.map((value, index) => {
-            const Icon = VALUE_ICONS[index] ?? HeartIcon;
-            return (
-              <li
-                key={value.title}
-                style={{ "--i": index } as React.CSSProperties}
-                className="group reveal relative overflow-hidden rounded-[1.5rem] border border-border bg-card p-7 pb-16 shadow-card transition-[translate,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    <Icon aria-hidden className="size-5" />
-                  </span>
-                  <h3 className="text-lg font-bold">{value.title}</h3>
-                </div>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{value.description}</p>
-                <WaveLines />
-              </li>
-            );
-          })}
-        </ul>
-      </section>
     </>
   );
 }

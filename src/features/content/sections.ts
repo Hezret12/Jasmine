@@ -31,12 +31,11 @@ export const CONTENT_SECTIONS: ContentSection[] = [
   {
     id: "home",
     title: "Home page",
-    description: "Hero, producer intro, benefits, business offer and newsletter.",
+    description: "Hero, producer intro, business offer and newsletter.",
     icon: HomeIcon,
     blocks: [
       { key: "hero", title: "Hero" },
       { key: "producer", title: "Producer intro" },
-      { key: "features", title: "Benefits" },
       { key: "offer", title: "Business offer" },
       { key: "newsletter", title: "Newsletter" },
     ],
@@ -44,10 +43,9 @@ export const CONTENT_SECTIONS: ContentSection[] = [
   {
     id: "flavours",
     title: "Flavours",
-    description: "Flavour showcase and catalog headings.",
+    description: "Catalog page headings and labels.",
     icon: PackageIcon,
     blocks: [
-      { key: "showcase", title: "Flavour line-up (home)" },
       { key: "catalog", title: "Catalog page" },
     ],
   },
@@ -83,12 +81,13 @@ export const CONTENT_SECTIONS: ContentSection[] = [
   {
     id: "navigation",
     title: "Menu & footer",
-    description: "Menu items, header controls and the footer.",
+    description: "Menu items, header controls, the footer and the sign-in pages.",
     icon: PanelBottomIcon,
     blocks: [
       { key: "nav", title: "Menu" },
       { key: "controls", title: "Header controls" },
       { key: "footer", title: "Footer" },
+      { key: "auth", title: "Sign-in pages" },
       { key: "notFound", title: "404 page" },
     ],
   },
