@@ -57,7 +57,6 @@ const ru = {
   },
 
   hero: {
-    eyebrow: "Производитель напитков в Туркменистане",
     titleLead: "Mizemez Lezzet —",
     titleAccent: "современное производство напитков",
     subtitle:

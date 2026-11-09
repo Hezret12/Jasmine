@@ -56,7 +56,6 @@ const tk: Dictionary = {
   },
 
   hero: {
-    eyebrow: "Türkmenistanda içgi öndüriji",
     titleLead: "Mizemez Lezzet —",
     titleAccent: "häzirki zaman içgi önümçiligi",
     subtitle:

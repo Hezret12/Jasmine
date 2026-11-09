@@ -52,16 +52,9 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         imageClassName="object-[70%_center]"
         className="lg:min-h-[720px]"
       >
-        <p
-          style={{ "--d": 150 } as React.CSSProperties}
-          className="inline-flex animate-rise items-center gap-2 rounded-full border border-[var(--hero-line)] bg-[var(--hero-chip)] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[var(--hero-accent)] uppercase backdrop-blur-md"
-        >
-          <FactoryIcon aria-hidden className="size-3.5" />
-          {t.hero.eyebrow}
-        </p>
         <h1
-          style={{ "--d": 260 } as React.CSSProperties}
-          className="mt-5 animate-rise text-[2rem] leading-[1.08] font-bold tracking-tight text-balance sm:mt-6 sm:text-5xl xl:text-[3.5rem]"
+          style={{ "--d": 200 } as React.CSSProperties}
+          className="animate-rise text-[2rem] leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl xl:text-[3.5rem]"
         >
           <span className="sm:whitespace-nowrap">{t.hero.titleLead}</span> <br className="hidden sm:block" />
           <span className="text-[var(--hero-accent)]">{t.hero.titleAccent}</span>

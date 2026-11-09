@@ -56,7 +56,6 @@ const en: Dictionary = {
   },
 
   hero: {
-    eyebrow: "Beverage manufacturer in Turkmenistan",
     titleLead: "Mizemez Lezzet —",
     titleAccent: "modern beverage production",
     subtitle:
