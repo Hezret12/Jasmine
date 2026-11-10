@@ -107,42 +107,6 @@ export function HeroWave({ className }: { className?: string }) {
   );
 }
 
-/** One long, asymmetric swell across the full width (top edge of the curve). */
-const EDGE_CURVE = "M0 64 C 300 108, 640 112, 960 76 S 1320 22, 1440 38";
-/** The same swell lifted 22 units — the translucent teal band behind the cut. */
-const EDGE_SWELL = "M0 42 C 300 86, 640 90, 960 54 S 1320 0, 1440 16";
-/** Lifted 11 units — the teal wave between the aqua swell and the cut. */
-const EDGE_TEAL = "M0 53 C 300 97, 640 101, 960 65 S 1320 11, 1440 27";
-
-/**
- * Bottom edge of the home banner: a single calm wave cut in the page colour, with
- * a translucent teal swell just above it and a hairline aqua highlight on the crest.
- *
- * Gentle motion: the swell and the cut are two separate SVG layers, drawn wider
- * than the banner and swaying slowly against each other (`animate-edge-swell`,
- * `animate-edge-sway`). Only `transform` animates, on whole layers, so the browser
- * moves them on the compositor without repainting the curves; reduced-motion users
- * get the still edge.
- */
-export function BannerEdge({ className }: { className?: string }) {
-  const layer = "absolute -left-[6%] bottom-0 h-full w-[112%]";
-
-  return (
-    <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 -bottom-px h-14 sm:h-20 lg:h-28", className)}>
-      {/* Aqua swell — the back wave of the brand graphic. */}
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className={cn(layer, "animate-edge-swell")}>
-        <path d={`${EDGE_SWELL} V120 H0 Z`} fill="#41c7c7" />
-      </svg>
-      {/* Teal wave in front of it, then the page-coloured cut + hairline highlight on the crest. */}
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className={cn(layer, "animate-edge-sway")}>
-        <path d={`${EDGE_TEAL} V120 H0 Z`} fill="#008d97" />
-        <path d={`${EDGE_CURVE} V120 H0 Z`} fill="var(--background)" />
-        <path d={EDGE_CURVE} fill="none" stroke="#41c7c7" strokeOpacity="0.95" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-      </svg>
-    </div>
-  );
-}
-
 /**
  * A figure such as "100%", "500 ml" or "24/7" whose leading number counts up
  * when its `.reveal` parent scrolls in (pure CSS, see `.lux-count`). Screen

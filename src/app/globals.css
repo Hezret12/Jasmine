@@ -308,44 +308,9 @@
   --hero-ring: rgb(255 255 255 / 0.6);
 }
 
-/* Home banner. Light theme: a bright white → aqua-mist panel with a soft teal
-   light behind the photo, navy ink and teal accents. Dark theme: deep brand
-   navy with white ink and aqua accents. Inner pages use `hero-soft` below. */
-.hero-panel.hero-brand {
-  --hero-bg: var(--brand-navy);
-  --hero-light: rgb(0 141 151 / 0.2);
-  --hero-lift: rgb(65 199 199 / 0.07);
-  --hero-grid: rgb(255 255 255 / 0.03);
-  --hero-ink: var(--brand-mist);
-  --hero-soft: rgb(242 246 248 / 0.78);
-  --hero-accent: var(--brand-aqua);
-  --hero-chip: rgb(242 246 248 / 0.06);
-  --hero-line: rgb(242 246 248 / 0.14);
-  --hero-cta: var(--brand-aqua);
-  --hero-cta-hover: var(--brand-aqua-soft);
-  --hero-cta-ink: var(--brand-navy);
-  --hero-ring: rgb(242 246 248 / 0.6);
-}
-
-.dark .hero-panel.hero-brand {
-  --hero-bg: var(--brand-navy);
-  --hero-light: rgb(0 141 151 / 0.2);
-  --hero-lift: rgb(65 199 199 / 0.07);
-  --hero-grid: rgb(255 255 255 / 0.03);
-  --hero-ink: #ffffff;
-  --hero-soft: rgb(255 255 255 / 0.76);
-  --hero-accent: var(--brand-aqua);
-  --hero-chip: rgb(255 255 255 / 0.06);
-  --hero-line: rgb(255 255 255 / 0.14);
-  --hero-cta: var(--brand-aqua);
-  --hero-cta-hover: var(--brand-aqua-soft);
-  --hero-cta-ink: var(--brand-navy);
-  --hero-ring: rgb(255 255 255 / 0.6);
-}
-
-/* Inner pages (about, catalog, news, contacts): the same full-width panel in a
-   slightly different tone — an aqua-tinted mist in light mode and a deeper
-   teal-navy in dark mode — so the home banner stays the signature one. */
+/* Photo and page heroes (home, about, catalog, news, contacts): the full-width
+   panel in a soft tone — an aqua-tinted mist in light mode and a deeper teal-navy
+   in dark mode. */
 .hero-panel.hero-soft {
   --hero-top: #dff3f4;
   --hero-veil: 192 38% 95%;
@@ -573,41 +538,6 @@
 @keyframes hero-swell {
   to {
     transform: translateX(-1440px);
-  }
-}
-
-/* Home banner edge (see BannerEdge): two layers sway slowly against each other.
-   Transform-only on whole SVG layers → composited, no repaint per frame. The
-   layers are 112% wide, so ±3.5% of their width never uncovers an edge. */
-@utility animate-edge-swell {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: edge-swell 11s ease-in-out infinite alternate;
-    will-change: transform;
-  }
-}
-
-@utility animate-edge-sway {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: edge-sway 15s ease-in-out -5s infinite alternate;
-    will-change: transform;
-  }
-}
-
-@keyframes edge-swell {
-  from {
-    transform: translate3d(-3.5%, 0, 0);
-  }
-  to {
-    transform: translate3d(3.5%, -5%, 0);
-  }
-}
-
-@keyframes edge-sway {
-  from {
-    transform: translate3d(3%, 0, 0);
-  }
-  to {
-    transform: translate3d(-3%, 0, 0);
   }
 }
 

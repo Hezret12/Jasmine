@@ -41,8 +41,6 @@ export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b border-transparent text-foreground transition-[background-color,border-color,box-shadow] duration-500",
         (scrolled || menuOpen) && "glass border-border/50 shadow-sm",
-        // The home banner is brand navy: keep the bar a solid light strip above it, so the page still reads as light.
-        !scrolled && !menuOpen && pathname === localizePath(locale) && "bg-card",
       )}
     >
       <div className="container-page flex items-center justify-between gap-3 py-3">
