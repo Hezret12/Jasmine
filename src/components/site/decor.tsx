@@ -111,6 +111,8 @@ export function HeroWave({ className }: { className?: string }) {
 const EDGE_CURVE = "M0 64 C 300 108, 640 112, 960 76 S 1320 22, 1440 38";
 /** The same swell lifted 22 units — the translucent teal band behind the cut. */
 const EDGE_SWELL = "M0 42 C 300 86, 640 90, 960 54 S 1320 0, 1440 16";
+/** Lifted 11 units — the teal wave between the aqua swell and the cut. */
+const EDGE_TEAL = "M0 53 C 300 97, 640 101, 960 65 S 1320 11, 1440 27";
 
 /**
  * Bottom edge of the home banner: a single calm wave cut in the page colour, with
@@ -127,12 +129,13 @@ export function BannerEdge({ className }: { className?: string }) {
 
   return (
     <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 -bottom-px h-14 sm:h-20 lg:h-28", className)}>
-      {/* Teal swell, offset upward, gives the edge depth. */}
+      {/* Aqua swell — the back wave of the brand graphic. */}
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className={cn(layer, "animate-edge-swell")}>
-        <path d={`${EDGE_SWELL} V120 H0 Z`} fill="#008d97" fillOpacity="0.42" />
+        <path d={`${EDGE_SWELL} V120 H0 Z`} fill="#41c7c7" />
       </svg>
-      {/* Page-coloured cut + hairline highlight on the crest. */}
+      {/* Teal wave in front of it, then the page-coloured cut + hairline highlight on the crest. */}
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className={cn(layer, "animate-edge-sway")}>
+        <path d={`${EDGE_TEAL} V120 H0 Z`} fill="#008d97" />
         <path d={`${EDGE_CURVE} V120 H0 Z`} fill="var(--background)" />
         <path d={EDGE_CURVE} fill="none" stroke="#41c7c7" strokeOpacity="0.95" strokeWidth="2" vectorEffect="non-scaling-stroke" />
       </svg>

@@ -312,26 +312,26 @@
    light behind the photo, navy ink and teal accents. Dark theme: deep brand
    navy with white ink and aqua accents. Inner pages use `hero-soft` below. */
 .hero-panel.hero-brand {
-  --hero-bg: linear-gradient(135deg, #ffffff 0%, #f3f9fa 42%, #dcf1f2 100%);
-  --hero-light: rgb(0 141 151 / 0.16);
-  --hero-lift: rgb(65 199 199 / 0.12);
-  --hero-grid: rgb(13 37 51 / 0.045);
-  --hero-ink: var(--brand-navy);
-  --hero-soft: #3f5664;
-  --hero-accent: var(--brand-teal);
-  --hero-chip: rgb(255 255 255 / 0.85);
-  --hero-line: rgb(13 37 51 / 0.1);
-  --hero-cta: var(--brand-teal);
-  --hero-cta-hover: #007a83;
-  --hero-cta-ink: #ffffff;
-  --hero-ring: rgb(0 141 151 / 0.45);
+  --hero-bg: var(--brand-navy);
+  --hero-light: rgb(0 141 151 / 0.2);
+  --hero-lift: rgb(65 199 199 / 0.07);
+  --hero-grid: rgb(255 255 255 / 0.03);
+  --hero-ink: var(--brand-mist);
+  --hero-soft: rgb(242 246 248 / 0.78);
+  --hero-accent: var(--brand-aqua);
+  --hero-chip: rgb(242 246 248 / 0.06);
+  --hero-line: rgb(242 246 248 / 0.14);
+  --hero-cta: var(--brand-aqua);
+  --hero-cta-hover: var(--brand-aqua-soft);
+  --hero-cta-ink: var(--brand-navy);
+  --hero-ring: rgb(242 246 248 / 0.6);
 }
 
 .dark .hero-panel.hero-brand {
-  --hero-bg: linear-gradient(135deg, #0d2533 0%, #0c2b3a 48%, #083845 100%);
-  --hero-light: rgb(0 141 151 / 0.3);
-  --hero-lift: rgb(65 199 199 / 0.1);
-  --hero-grid: rgb(255 255 255 / 0.035);
+  --hero-bg: var(--brand-navy);
+  --hero-light: rgb(0 141 151 / 0.2);
+  --hero-lift: rgb(65 199 199 / 0.07);
+  --hero-grid: rgb(255 255 255 / 0.03);
   --hero-ink: #ffffff;
   --hero-soft: rgb(255 255 255 / 0.76);
   --hero-accent: var(--brand-aqua);
