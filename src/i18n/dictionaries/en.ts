@@ -120,6 +120,15 @@ const en: Dictionary = {
     filterLabel: "Flavour categories",
     all: "All",
     empty: "There are no flavours in this category yet.",
+    // Product details modal
+    details: "Details",
+    ingredients: "Ingredients",
+    category: "Category",
+    whereToBuy: "Where to buy",
+    previous: "Previous flavour",
+    next: "Next flavour",
+    close: "Close",
+    position: "{current} of {total}",
   },
 
   about: {

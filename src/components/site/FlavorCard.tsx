@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowRightIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
@@ -22,6 +23,8 @@ interface FlavorCardProps {
    * scroll observer never sees.
    */
   entrance?: "reveal" | "enter";
+  /** Opens the product details. The whole card is the click target (a stretched button on the name). */
+  onOpen: () => void;
 }
 
 /** Catalog card for one flavour. Render inside a list. */
@@ -33,6 +36,7 @@ export function FlavorCard({
   headingLevel: Heading = "h3",
   priority = false,
   entrance = "reveal",
+  onOpen,
 }: FlavorCardProps) {
   const category = flavorCategoryLabels[flavor.category][locale];
 
@@ -45,7 +49,7 @@ export function FlavorCard({
         entrance === "reveal" ? "reveal" : "animate-in duration-500 fill-mode-both fade-in slide-in-from-bottom-4 [animation-delay:calc(var(--i)*70ms)]",
       )}
     >
-      <article className="relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-border bg-card shadow-card transition-[translate,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--accent)_45%,var(--border))] hover:shadow-xl sm:rounded-[1.5rem]">
+      <article className="relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[1.25rem] border border-border bg-card shadow-card transition-[translate,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--accent)_45%,var(--border))] hover:shadow-xl has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-ring/40 sm:rounded-[1.5rem]">
         {/* Product stage — the photos are studio shots on black, so the frame stays dark in both themes. */}
         <div className="relative aspect-square overflow-hidden bg-[#070d12]">
           <Image
@@ -76,7 +80,25 @@ export function FlavorCard({
         </div>
 
         <div className="flex flex-1 flex-col p-3.5 sm:p-5">
-          <Heading className="font-heading text-[15px] leading-tight font-bold tracking-tight break-words hyphens-auto sm:text-lg">{flavor.name}</Heading>          <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-muted-foreground sm:mt-3 sm:text-sm">{flavor.description[locale]}</p>
+          <Heading className="font-heading text-[15px] leading-tight font-bold tracking-tight break-words hyphens-auto sm:text-lg">
+            {/* Stretched over the whole card (after:inset-0), so a click anywhere opens the details. */}
+            <button
+              type="button"
+              onClick={onOpen}
+              aria-haspopup="dialog"
+              className="text-left outline-none after:absolute after:inset-0 after:content-['']"
+            >
+              {flavor.name}
+            </button>
+          </Heading>
+          <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-muted-foreground sm:mt-3 sm:text-sm">{flavor.description[locale]}</p>
+          <span
+            aria-hidden
+            className="mt-auto inline-flex items-center gap-1.5 pt-3 text-xs font-bold text-primary transition-[gap] duration-300 group-hover:gap-2.5 sm:pt-4 sm:text-sm"
+          >
+            {labels.details}
+            <ArrowRightIcon className="size-3.5 sm:size-4" />
+          </span>
         </div>
 
         {/* Flavour-coloured underline that draws in on hover. */}

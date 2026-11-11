@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/i18n/config";
@@ -8,18 +8,54 @@ import type { Dictionary } from "@/i18n";
 import { flavorCategoryLabels } from "@/features/catalog/mockData";
 import { FLAVOR_CATEGORIES, type Flavor, type FlavorCategory } from "@/features/catalog/types";
 import { FlavorCard } from "@/components/site/FlavorCard";
+import { FlavorDialog } from "@/components/site/FlavorDialog";
 
 interface CatalogBrowserProps {
   flavors: Flavor[];
   locale: Locale;
   labels: Dictionary["catalog"];
+  /** Contacts page (distributors) in the visitor's language — the "Where to buy" link in the details. */
+  contactsHref: string;
 }
 
-/** Catalog grid with category filter chips. Filtering is instant and client-side — the full list is server-rendered. */
-export function CatalogBrowser({ flavors, locale, labels }: CatalogBrowserProps) {
+/** Puts `#slug` in the address bar (or clears it) without scrolling or adding a history entry. */
+function setHash(slug: string | null) {
+  const { pathname, search } = window.location;
+  window.history.replaceState(window.history.state, "", slug ? `${pathname}${search}#${slug}` : `${pathname}${search}`);
+}
+
+/**
+ * Catalog grid with category filter chips and the product details dialog.
+ * Filtering is instant and client-side — the full list is server-rendered. A card
+ * opens its details; the address becomes `/catalog#slug`, so a shared link (or the
+ * footer's flavour links) opens that flavour straight away.
+ */
+export function CatalogBrowser({ flavors, locale, labels, contactsHref }: CatalogBrowserProps) {
   const [category, setCategory] = useState<FlavorCategory | "all">("all");
   // Until the visitor filters, cards use the scroll reveal; afterwards they animate on mount.
   const [hasFiltered, setHasFiltered] = useState(false);
+  const [openSlug, setOpenSlug] = useState<string | null>(null);
+
+  // Open the flavour named in the address (on load, and when a same-page `#slug` link is followed).
+  useEffect(() => {
+    const openFromHash = () => {
+      const slug = decodeURIComponent(window.location.hash.slice(1));
+      if (flavors.some((flavor) => flavor.slug === slug)) setOpenSlug(slug);
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [flavors]);
+
+  const open = (slug: string) => {
+    setOpenSlug(slug);
+    setHash(slug);
+  };
+
+  const close = () => {
+    setOpenSlug(null);
+    setHash(null);
+  };
 
   const counts = new Map<FlavorCategory, number>();
   for (const flavor of flavors) counts.set(flavor.category, (counts.get(flavor.category) ?? 0) + 1);
@@ -34,6 +70,9 @@ export function CatalogBrowser({ flavors, locale, labels }: CatalogBrowserProps)
   ];
 
   const visible = category === "all" ? flavors : flavors.filter((flavor) => flavor.category === category);
+  // The dialog pages through the cards on screen; a flavour opened from a link may sit outside the filter.
+  const dialogList = openSlug && visible.some((flavor) => flavor.slug === openSlug) ? visible : flavors;
+  const openIndex = openSlug ? dialogList.findIndex((flavor) => flavor.slug === openSlug) : -1;
 
   return (
     <>
@@ -86,12 +125,23 @@ export function CatalogBrowser({ flavors, locale, labels }: CatalogBrowserProps)
               headingLevel="h2"
               priority={!hasFiltered && index < 4}
               entrance={hasFiltered ? "enter" : "reveal"}
+              onOpen={() => open(flavor.slug)}
             />
           ))}
         </ul>
       ) : (
         <p className="mt-8 rounded-2xl border border-dashed border-border p-10 text-center text-muted-foreground">{labels.empty}</p>
       )}
+
+      <FlavorDialog
+        flavors={dialogList}
+        index={openIndex >= 0 ? openIndex : null}
+        onIndexChange={(next) => open(dialogList[next].slug)}
+        onClose={close}
+        locale={locale}
+        labels={labels}
+        contactsHref={contactsHref}
+      />
     </>
   );
 }

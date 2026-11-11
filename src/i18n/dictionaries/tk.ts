@@ -120,6 +120,15 @@ const tk: Dictionary = {
     filterLabel: "Tagam kategoriýalary",
     all: "Ählisi",
     empty: "Bu kategoriýada entek tagam ýok.",
+    // Product details modal
+    details: "Giňişleýin",
+    ingredients: "Düzümi",
+    category: "Kategoriýa",
+    whereToBuy: "Nireden satyn almaly",
+    previous: "Öňki tagam",
+    next: "Indiki tagam",
+    close: "Ýapmak",
+    position: "{current} / {total}",
   },
 
   about: {

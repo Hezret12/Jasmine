@@ -121,6 +121,15 @@ const ru = {
     filterLabel: "Категории вкусов",
     all: "Все",
     empty: "В этой категории пока нет вкусов.",
+    // Product details modal
+    details: "Подробнее",
+    ingredients: "Состав",
+    category: "Категория",
+    whereToBuy: "Где купить",
+    previous: "Предыдущий вкус",
+    next: "Следующий вкус",
+    close: "Закрыть",
+    position: "{current} из {total}",
   },
 
   about: {
