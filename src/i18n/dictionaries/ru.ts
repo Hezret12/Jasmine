@@ -110,6 +110,12 @@ const ru = {
     more: "Ещё новости",
     moreTitle: "Читайте также",
     readingTime: "мин чтения",
+    // Article page
+    breadcrumb: "Навигационная цепочка",
+    readingTimeLabel: "Время чтения",
+    share: "Поделиться",
+    copyLink: "Скопировать ссылку",
+    copied: "Ссылка скопирована",
   },
 
   catalog: {

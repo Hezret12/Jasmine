@@ -109,6 +109,12 @@ const tk: Dictionary = {
     more: "Beýleki täzelikler",
     moreTitle: "Şeýle hem okaň",
     readingTime: "min okamak",
+    // Article page
+    breadcrumb: "Ýol görkeziji",
+    readingTimeLabel: "Okamak wagty",
+    share: "Paýlaşmak",
+    copyLink: "Salgyny göçürmek",
+    copied: "Salgy göçürildi",
   },
 
   catalog: {

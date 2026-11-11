@@ -109,6 +109,12 @@ const en: Dictionary = {
     more: "More news",
     moreTitle: "Read also",
     readingTime: "min read",
+    // Article page
+    breadcrumb: "Breadcrumb",
+    readingTimeLabel: "Reading time",
+    share: "Share",
+    copyLink: "Copy link",
+    copied: "Link copied",
   },
 
   catalog: {
