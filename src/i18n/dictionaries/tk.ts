@@ -278,6 +278,13 @@ const tk: Dictionary = {
       title: "Laýyk iş ornuny tapmadyňyzmy?",
       text: "Rezýumäňizi iberiň — laýyk iş orny açylanda siziň bilen habarlaşarys.",
     },
+    join: {
+      title: "Biziň toparymyza goşulyň",
+      text: "Mizemez Lezzet bilen ösüň — resmi işe kabul edilmek, okuw we häzirki zaman önümçiligi.",
+      openLabel: "Açyk iş orunlary",
+      cta: "Iş orunlaryna serediň",
+      ctaGeneral: "Rezýume ibermek",
+    },
     form: {
       title: "Iş ornuna arza bermek",
       generalTitle: "Rezýume ibermek",

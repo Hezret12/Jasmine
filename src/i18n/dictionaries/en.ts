@@ -278,6 +278,13 @@ const en: Dictionary = {
       title: "Didn't find the right position?",
       text: "Send us your CV — we'll contact you when a suitable role opens.",
     },
+    join: {
+      title: "Join our team",
+      text: "Grow with Mizemez Lezzet — official employment, training and modern production.",
+      openLabel: "Open positions",
+      cta: "View positions",
+      ctaGeneral: "Send your CV",
+    },
     form: {
       title: "Apply for this position",
       generalTitle: "Send your CV",

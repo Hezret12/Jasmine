@@ -37,6 +37,6 @@ export type SitePage = keyof typeof sitePaths;
 export const loginPath = "/login";
 
 /** Header navigation order. Labels come from `dictionary.nav[page]`. */
-export const mainNavigation: SitePage[] = ["home", "catalog", "aboutUs", "news", "contacts"];
+export const mainNavigation: SitePage[] = ["home", "catalog", "aboutUs", "news", "careers", "contacts"];
 
 export const footerCompanyNavigation: SitePage[] = ["aboutUs", "news", "careers", "contacts"];
