@@ -32,6 +32,10 @@ const tk: Dictionary = {
         description:
           "Mizemez Lezzet bilen habarlaşyň: Aşgabatdaky önümçiligiň salgysy, telefon, elektron poçta we Türkmenistanyň ähli welaýatlaryndaky resmi JASMÍN distribýutorlary.",
       },
+      careers: {
+        title: "Mizemez Lezzet-de iş orunlary",
+        description: "Aşgabatdaky JASMÍN sowuk çaýynyň öndürijisi Mizemez Lezzet-de iş: önümçilikde, barlaghanada we satuwda açyk iş orunlary. Rezýumäňizi onlaýn iberiň.",
+      },
     },
   },
 
@@ -41,6 +45,7 @@ const tk: Dictionary = {
     aboutUs: "Biz barada",
     news: "Täzelikler",
     contacts: "Habarlaşmak",
+    careers: "Iş orunlary",
     login: "Giriş",
     main: "Esasy nawigasiýa",
     openMenu: "Menýuny açmak",
@@ -225,6 +230,83 @@ const tk: Dictionary = {
     eyebrow: "Distribýutorlar",
     title: "Türkmenistan boýunça satuw nokatlary",
     subtitle: "Bäş sany resmi distribýutor — ýurduň her welaýatynda biri.",
+  },
+
+  careers: {
+    eyebrow: "Karýera",
+    title: "Mizemez Lezzet-de işlemek",
+    subtitle: "JASMÍN-i döredýän topara goşulyň — guýujy liniýadan barlaghana we satuwa çenli.",
+    openTitle: "Açyk iş orunlary",
+    department: "Bölüm",
+    location: "Şäher",
+    employment: "Iş tertibi",
+    posted: "Çap edilen senesi",
+    types: {
+      full_time: "Doly iş güni",
+      part_time: "Doly däl iş güni",
+      shift: "Smena tertibi",
+      internship: "Tejribe geçmek",
+    },
+    details: "Giňişleýin",
+    apply: "Arza bermek",
+    back: "Ähli iş orunlary",
+    breadcrumb: "Ýol görkeziji",
+    empty: "Häzirki wagtda açyk iş orny ýok — emma rezýumäňizi iberip bilersiňiz, biz siziň bilen habarlaşarys.",
+    sections: {
+      responsibilities: "Wezipe borçlary",
+      requirements: "Talaplar",
+      benefits: "Biz hödürleýäris",
+    },
+    why: {
+      title: "Näme üçin Mizemez Lezzet",
+      items: [
+        {
+          title: "Durnuklylyk",
+          text: "Resmi işe kabul edilmek, mynasyp aýlyk we durmuş kepillikleri.",
+        },
+        {
+          title: "Häzirki zaman önümçiligi",
+          text: "Täze enjamlar, öz barlaghanamyz we ýokary hil standartlary.",
+        },
+        {
+          title: "Ösüş we okuw",
+          text: "Iş ýerinde okadýarys we işgärlerimizi kompaniýanyň içinde ösdürýäris.",
+        },
+      ],
+    },
+    general: {
+      title: "Laýyk iş ornuny tapmadyňyzmy?",
+      text: "Rezýumäňizi iberiň — laýyk iş orny açylanda siziň bilen habarlaşarys.",
+    },
+    form: {
+      title: "Iş ornuna arza bermek",
+      generalTitle: "Rezýume ibermek",
+      subtitle: "Formany dolduryň — birnäçe iş gününiň dowamynda jogap bereris.",
+      name: "Adyňyz we familiýaňyz",
+      phone: "Telefon",
+      email: "Elektron poçta",
+      message: "Ýüzlenme haty",
+      messagePlaceholder: "Tejribäňiz we bu işiň size näme üçin gyzyklydygy barada gysgaça",
+      cv: "Rezýume",
+      cvHint: "PDF, DOC ýa-da DOCX, 5 MB çenli",
+      cvChoose: "Faýl goşmak",
+      cvRemove: "Faýly aýyrmak",
+      optional: "hökmany däl",
+      consent: "Işgär saýlamak maksady bilen şahsy maglumatlarymyň işlenmegine razylyk berýärin.",
+      send: "Arzany ibermek",
+      sending: "Iberilýär…",
+      successTitle: "Arzaňyz iberildi!",
+      successText: "Sag boluň! Kandidaturaňyza seredip, telefon ýa-da elektron poçta arkaly siziň bilen habarlaşarys.",
+      sendAnother: "Ýene birini ibermek",
+      error: "Arzany iberip bolmady. Täzeden synanyşyň.",
+      errors: {
+        name: "Adyňyzy giriziň (azyndan 2 harp)",
+        phone: "Dogry telefon belgisini giriziň",
+        email: "Dogry elektron poçta salgysyny giriziň",
+        cv: "5 MB çenli PDF, DOC ýa-da DOCX faýlyny goşuň",
+        consent: "Maglumatlaryň işlenmegine razylyk gerek",
+      },
+    },
   },
 
   footer: {

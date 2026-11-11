@@ -203,3 +203,34 @@ export function newsArticleJsonLd(
     publisher: organizationRef(),
   };
 }
+
+/** Google Jobs structured data for one vacancy page. */
+export function jobPostingJsonLd(
+  locale: Locale,
+  vacancy: {
+    slug: string;
+    title: string;
+    description: string;
+    datePosted: string;
+    employmentType: string;
+    location: string;
+  },
+) {
+  const url = absoluteUrl(localizePath(locale, `/careers/${vacancy.slug}`));
+  return {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: vacancy.title,
+    description: vacancy.description,
+    datePosted: vacancy.datePosted,
+    employmentType: vacancy.employmentType,
+    inLanguage: localeConfig[locale].intl,
+    url,
+    directApply: true,
+    hiringOrganization: organizationRef(),
+    jobLocation: {
+      "@type": "Place",
+      address: { "@type": "PostalAddress", addressLocality: vacancy.location, addressCountry: "TM" },
+    },
+  };
+}

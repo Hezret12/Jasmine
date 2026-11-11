@@ -8,6 +8,8 @@ interface PageHeroProps {
   description: string;
   /** Mirrors the ambient colour glows so neighbouring pages are not identical. */
   mirrored?: boolean;
+  /** Extra content under the heading (e.g. facts and a call to action on a vacancy page). */
+  children?: React.ReactNode;
 }
 
 /**
@@ -15,7 +17,7 @@ interface PageHeroProps {
  * transparent header, fades out at the bottom, water ribbons across the seam), in
  * the slightly different `hero-soft` tone so the home banner stays the signature.
  */
-export function PageHero({ eyebrow, title, description, mirrored = false }: PageHeroProps) {
+export function PageHero({ eyebrow, title, description, mirrored = false, children }: PageHeroProps) {
   return (
     <section className="hero-panel hero-soft relative isolate overflow-hidden pt-[4.25rem] text-[var(--hero-ink)]">
       <div
@@ -46,6 +48,9 @@ export function PageHero({ eyebrow, title, description, mirrored = false }: Page
           description={description}
           className="animate-in duration-700 fill-mode-both fade-in slide-in-from-bottom-6"
         />
+        {children && (
+          <div className="mt-7 animate-in delay-150 duration-700 fill-mode-both fade-in slide-in-from-bottom-4">{children}</div>
+        )}
       </div>
 
       <HeroWave />

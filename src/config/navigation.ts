@@ -3,7 +3,9 @@
  * this config, so adding a page or gating it behind a permission happens here.
  */
 import {
+  BriefcaseIcon,
   FilePenLineIcon,
+  InboxIcon,
   LayoutDashboardIcon,
   NewspaperIcon,
   PackageIcon,
@@ -40,6 +42,13 @@ export const adminNavigation: NavGroup[] = [
     ],
   },
   {
+    label: "Careers",
+    items: [
+      { title: "Vacancies", href: "/admin/vacancies", icon: BriefcaseIcon, permission: "vacancies.read" },
+      { title: "Applications", href: "/admin/applications", icon: InboxIcon, permission: "applications.read" },
+    ],
+  },
+  {
     label: "Workspace",
     items: [
       { title: "Users", href: "/admin/users", icon: UsersIcon, permission: "users.read" },
@@ -66,6 +75,8 @@ export const segmentLabels: Record<string, string> = {
   products: "Products",
   news: "News",
   content: "Site content",
+  vacancies: "Vacancies",
+  applications: "Applications",
   users: "Users",
   settings: "Settings",
   create: "Create",

@@ -32,6 +32,10 @@ const en: Dictionary = {
         description:
           "Contact Mizemez Lezzet: factory address in Ashgabat, phone, email and the official JASMÍN distributors in every velayat of Turkmenistan.",
       },
+      careers: {
+        title: "Careers at Mizemez Lezzet",
+        description: "Work at Mizemez Lezzet, the maker of JASMÍN iced tea in Ashgabat: open positions in production, the laboratory and sales. Apply online.",
+      },
     },
   },
 
@@ -41,6 +45,7 @@ const en: Dictionary = {
     aboutUs: "About us",
     news: "News",
     contacts: "Contacts",
+    careers: "Careers",
     login: "Sign in",
     main: "Main navigation",
     openMenu: "Open menu",
@@ -225,6 +230,83 @@ const en: Dictionary = {
     eyebrow: "Distributors",
     title: "Points of sale across Turkmenistan",
     subtitle: "Five official distributors — one in every velayat of the country.",
+  },
+
+  careers: {
+    eyebrow: "Careers",
+    title: "Work at Mizemez Lezzet",
+    subtitle: "Join the team that makes JASMÍN — from the bottling line to the lab and sales.",
+    openTitle: "Open positions",
+    department: "Department",
+    location: "Location",
+    employment: "Employment",
+    posted: "Posted",
+    types: {
+      full_time: "Full-time",
+      part_time: "Part-time",
+      shift: "Shift work",
+      internship: "Internship",
+    },
+    details: "View position",
+    apply: "Apply",
+    back: "All positions",
+    breadcrumb: "Breadcrumb",
+    empty: "There are no open positions right now — but you can still send your CV and we'll get in touch.",
+    sections: {
+      responsibilities: "Responsibilities",
+      requirements: "Requirements",
+      benefits: "What we offer",
+    },
+    why: {
+      title: "Why Mizemez Lezzet",
+      items: [
+        {
+          title: "Stability",
+          text: "Official employment, a fair salary and social guarantees.",
+        },
+        {
+          title: "Modern production",
+          text: "New equipment, our own laboratory and high quality standards.",
+        },
+        {
+          title: "Growth and training",
+          text: "We train on the job and grow our people within the company.",
+        },
+      ],
+    },
+    general: {
+      title: "Didn't find the right position?",
+      text: "Send us your CV — we'll contact you when a suitable role opens.",
+    },
+    form: {
+      title: "Apply for this position",
+      generalTitle: "Send your CV",
+      subtitle: "Fill in the form — we'll reply within a few working days.",
+      name: "Full name",
+      phone: "Phone",
+      email: "Email",
+      message: "Cover letter",
+      messagePlaceholder: "A few words about your experience and why this job interests you",
+      cv: "CV",
+      cvHint: "PDF, DOC or DOCX, up to 5 MB",
+      cvChoose: "Attach a file",
+      cvRemove: "Remove file",
+      optional: "optional",
+      consent: "I agree to the processing of my personal data for recruitment.",
+      send: "Send application",
+      sending: "Sending…",
+      successTitle: "Application sent!",
+      successText: "Thank you! We'll review your application and contact you by phone or email.",
+      sendAnother: "Send another",
+      error: "We couldn't send your application. Please try again.",
+      errors: {
+        name: "Enter your name (at least 2 characters)",
+        phone: "Enter a valid phone number",
+        email: "Enter a valid email address",
+        cv: "Attach a PDF, DOC or DOCX file up to 5 MB",
+        consent: "Please agree to the processing of your data",
+      },
+    },
   },
 
   footer: {

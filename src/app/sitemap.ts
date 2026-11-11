@@ -4,6 +4,7 @@ import { sitePaths } from "@/config/site";
 import { defaultLocale, locales, localizePath } from "@/i18n/config";
 import { absoluteUrl } from "@/lib/seo";
 import { getNewsArticles } from "@/features/news/api";
+import { getVacancies } from "@/features/careers/api";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -17,7 +18,7 @@ function localizedEntries(path: string, options: Pick<Entry, "changeFrequency" |
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const articles = await getNewsArticles();
+  const [articles, vacancies] = await Promise.all([getNewsArticles(), getVacancies()]);
 
   return [
     ...localizedEntries(sitePaths.home, { changeFrequency: "weekly", priority: 1 }),
@@ -25,6 +26,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localizedEntries(sitePaths.news, { changeFrequency: "weekly", priority: 0.8 }),
     ...localizedEntries(sitePaths.aboutUs, { changeFrequency: "yearly", priority: 0.6 }),
     ...localizedEntries(sitePaths.contacts, { changeFrequency: "yearly", priority: 0.6 }),
+    ...localizedEntries(sitePaths.careers, { changeFrequency: "weekly", priority: 0.6 }),
+    ...vacancies.flatMap((vacancy) =>
+      localizedEntries(`${sitePaths.careers}/${vacancy.slug}`, {
+        changeFrequency: "weekly",
+        priority: 0.5,
+        lastModified: vacancy.publishedAt,
+      }),
+    ),
     ...articles.flatMap((article) =>
       localizedEntries(`${sitePaths.news}/${article.slug}`, {
         changeFrequency: "yearly",

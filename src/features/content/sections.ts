@@ -1,4 +1,5 @@
 import {
+  BriefcaseIcon,
   HeartHandshakeIcon,
   HomeIcon,
   type LucideIcon,
@@ -65,6 +66,13 @@ export const CONTENT_SECTIONS: ContentSection[] = [
     description: "Headings and button labels around the articles.",
     icon: NewspaperIcon,
     blocks: [{ key: "news", title: "News headings" }],
+  },
+  {
+    id: "careers",
+    title: "Careers",
+    description: "Careers page headings, the vacancy page labels and the application form.",
+    icon: BriefcaseIcon,
+    blocks: [{ key: "careers", title: "Careers & application form" }],
   },
   {
     id: "contacts",
