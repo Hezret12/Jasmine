@@ -15,7 +15,7 @@ export const mockVacancies: Vacancy[] = [
     location: { ru: "Ашхабад", tk: "Aşgabat", en: "Ashgabat" },
     summary: {
       ru: "Ищем внимательного оператора на новую автоматизированную линию розлива JASMÍN. Обучение на месте.",
-      tk: "JASMÍN-iň täze awtomatlaşdyrylan guýujy liniýasyna üns berýän operator gözleýäris. Iş ýerinde okadylýar.",
+      tk: "JASMÍN-iň täze awtomatlaşdyrylan guýujy liniýasyna seredýän operator gözleýäris. Iş ýerinde öwredilýär.",
       en: "We are looking for a careful operator for the new automated JASMÍN bottling line. On-the-job training provided.",
     },
     responsibilities: {
