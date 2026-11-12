@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
+import { formatVolumeRange } from "@/features/catalog/constants";
 import { flavorCategoryLabels } from "@/features/catalog/mockData";
 import type { Flavor } from "@/features/catalog/types";
 
@@ -74,7 +75,7 @@ export function FlavorCard({
             </span>
             <span className="shrink-0 rounded-full border border-white/15 bg-black/45 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white tabular-nums backdrop-blur-md sm:px-2.5 sm:py-1 sm:text-[11px]">
               <span className="sr-only">{labels.volume}: </span>
-              {labels.volumeValue}
+              {formatVolumeRange(flavor.sizes, locale)}
             </span>
           </div>
         </div>

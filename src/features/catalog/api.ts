@@ -9,7 +9,7 @@
 import { mockResponse, paginate, simulateLatency } from "@/lib/mock";
 import type { ListParams, Paginated } from "@/lib/types";
 import { mockFlavors } from "@/features/catalog/mockData";
-import type { FlavorFormValues } from "@/features/catalog/schemas";
+import { toFlavorSize, toNumber, type FlavorFormValues } from "@/features/catalog/schemas";
 import type { Flavor, FlavorFilters } from "@/features/catalog/types";
 
 /* ----------------------------------------------------------------------------
@@ -45,6 +45,13 @@ function toFlavor(values: FlavorFormValues): Flavor {
     subtitle: { ru: values.subtitleRu, tk: values.subtitleTk, en: values.subtitleEn },
     description: { ru: values.descriptionRu, tk: values.descriptionTk, en: values.descriptionEn },
     ingredients: { ru: values.ingredientsRu, tk: values.ingredientsTk, en: values.ingredientsEn },
+    // Smallest bottle first, so the dialog and the card range read in order.
+    sizes: values.sizes.map(toFlavorSize).sort((a, b) => a.volumeMl - b.volumeMl),
+    nutrition: {
+      energyKcal: toNumber(values.energyKcal),
+      carbsG: toNumber(values.carbsG),
+      caffeineMgL: values.caffeineMgL.trim() === "" ? null : toNumber(values.caffeineMgL),
+    },
   };
 }
 

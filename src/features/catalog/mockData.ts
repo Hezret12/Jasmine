@@ -1,4 +1,5 @@
 import type { Localized } from "@/i18n/config";
+import { SAMPLE_NUTRITION, STANDARD_SIZE } from "@/features/catalog/constants";
 import type { Flavor, FlavorCategory } from "@/features/catalog/types";
 
 export const flavorCategoryLabels: Record<FlavorCategory, Localized> = {
@@ -27,6 +28,8 @@ export const mockFlavors: Flavor[] = [
     category: "black_tea",
     image: "/images/products/gara-lemon.jpg",
     accent: "#FDB813",
+    sizes: [STANDARD_SIZE],
+    nutrition: SAMPLE_NUTRITION,
   },
   {
     slug: "forest-berries",
@@ -46,6 +49,8 @@ export const mockFlavors: Flavor[] = [
     category: "berry",
     image: "/images/products/forest.jpg",
     accent: "#7B3FA0",
+    sizes: [STANDARD_SIZE],
+    nutrition: SAMPLE_NUTRITION,
   },
   {
     slug: "green-mint",
@@ -61,6 +66,8 @@ export const mockFlavors: Flavor[] = [
     category: "green_tea",
     image: "/images/products/green.jpg",
     accent: "#4CAF50",
+    sizes: [STANDARD_SIZE],
+    nutrition: SAMPLE_NUTRITION,
   },
   {
     slug: "green-lemon",
@@ -80,6 +87,8 @@ export const mockFlavors: Flavor[] = [
     category: "green_tea",
     image: "/images/products/green-lemon.jpg",
     accent: "#9CCC65",
+    sizes: [STANDARD_SIZE],
+    nutrition: SAMPLE_NUTRITION,
   },
   {
     slug: "pomegranate",
@@ -99,6 +108,8 @@ export const mockFlavors: Flavor[] = [
     category: "fruit",
     image: "/images/products/pomegranate.jpg",
     accent: "#C0392B",
+    sizes: [STANDARD_SIZE],
+    nutrition: SAMPLE_NUTRITION,
   },
   {
     slug: "gara-mint",
@@ -114,6 +125,8 @@ export const mockFlavors: Flavor[] = [
     category: "black_tea",
     image: "/images/products/gara-mint.jpg",
     accent: "#228B22",
+    sizes: [STANDARD_SIZE],
+    nutrition: SAMPLE_NUTRITION,
   },
   {
     slug: "peach",
@@ -133,5 +146,7 @@ export const mockFlavors: Flavor[] = [
     category: "fruit",
     image: "/images/products/peach.jpg",
     accent: "#FF8C42",
+    sizes: [STANDARD_SIZE],
+    nutrition: SAMPLE_NUTRITION,
   },
 ];

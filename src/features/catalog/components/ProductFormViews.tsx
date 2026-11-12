@@ -13,7 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { FlavorNotFoundError, FlavorSlugTakenError, catalogApi } from "@/features/catalog/api";
 import { ProductForm } from "@/features/catalog/components/ProductForm";
 import { useFlavor } from "@/features/catalog/hooks";
-import type { FlavorFormValues } from "@/features/catalog/schemas";
+import { nutritionFormValues, sizeFormValues, type FlavorFormValues } from "@/features/catalog/schemas";
 
 const LIST_HREF = "/admin/products";
 
@@ -115,6 +115,8 @@ export function ProductEditView({ slug }: { slug: string }) {
             subtitleEn: flavor.subtitle.en,
             descriptionEn: flavor.description.en,
             ingredientsEn: flavor.ingredients.en,
+            ...nutritionFormValues(flavor.nutrition),
+            sizes: flavor.sizes.map(sizeFormValues),
           }}
           onSubmit={handleSubmit}
           onCancel={() => router.push(LIST_HREF)}

@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useForm, useWatch, type Control } from "react-hook-form";
+import { PlusIcon, Trash2Icon } from "lucide-react";
+import { useFieldArray, useForm, useWatch, type Control } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { cn } from "@/lib/utils";
@@ -15,8 +16,22 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { FLAVOR_ACCENT_PRESETS, FLAVOR_CATEGORY_OPTIONS, FLAVOR_IMAGE_OPTIONS } from "@/features/catalog/constants";
-import { flavorFormSchema, type FlavorFormValues } from "@/features/catalog/schemas";
+import {
+  FLAVOR_ACCENT_PRESETS,
+  FLAVOR_CATEGORY_OPTIONS,
+  FLAVOR_IMAGE_OPTIONS,
+  SAMPLE_NUTRITION,
+  STANDARD_SIZE,
+  formatVolume,
+} from "@/features/catalog/constants";
+import {
+  flavorFormSchema,
+  nutritionFormValues,
+  sizeFormValues,
+  toNumber,
+  type FlavorFormValues,
+  type SizeFormValues,
+} from "@/features/catalog/schemas";
 
 type FormControlType = Control<FlavorFormValues>;
 
@@ -93,6 +108,122 @@ function CardPreview({ control }: { control: FormControlType }) {
   );
 }
 
+type NumericField = "energyKcal" | "carbsG" | "caffeineMgL" | `sizes.${number}.${keyof SizeFormValues}`;
+
+/** A numeric input with its unit shown inside the field. */
+function UnitField({
+  control,
+  name,
+  label,
+  unit,
+  decimal = false,
+  hint,
+}: {
+  control: FormControlType;
+  name: NumericField;
+  label: string;
+  unit: string;
+  decimal?: boolean;
+  hint?: string;
+}) {
+  return (
+    <FormField
+      control={control}
+      name={name}
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel>{label}</FormLabel>
+          <div className="relative">
+            <FormControl>
+              <Input inputMode={decimal ? "decimal" : "numeric"} className="pr-12 tabular-nums" {...field} />
+            </FormControl>
+            <span aria-hidden className="pointer-events-none absolute inset-y-0 right-3 grid place-items-center text-xs text-muted-foreground">
+              {unit}
+            </span>
+          </div>
+          {hint && <FormDescription>{hint}</FormDescription>}
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  );
+}
+
+/** Live check of one size's figures: bottles per pallet, and the cargo weight implied by the blocks. */
+function SizeSummary({ control, index }: { control: FormControlType; index: number }) {
+  const [units, packWeight, packs, palletWeight] = useWatch({
+    control,
+    name: [`sizes.${index}.unitsPerPack`, `sizes.${index}.packWeight`, `sizes.${index}.packsPerPallet`, `sizes.${index}.palletWeight`],
+  });
+  const bottles = toNumber(units ?? "") * toNumber(packs ?? "");
+  const cargo = toNumber(packWeight ?? "") * toNumber(packs ?? "");
+  const pallet = toNumber(palletWeight ?? "");
+  if (!Number.isFinite(bottles) || !bottles) return null;
+  const tooLight = Number.isFinite(cargo) && Number.isFinite(pallet) && pallet > 0 && pallet < cargo;
+
+  return (
+    <div className="grid gap-1 rounded-lg border bg-background px-3 py-2.5 text-sm">
+      <p>
+        <span className="text-muted-foreground">Bottles per pallet:</span> <span className="font-semibold tabular-nums">{bottles.toLocaleString("en-US")}</span>
+      </p>
+      {Number.isFinite(cargo) && cargo > 0 && (
+        <p className={cn(tooLight && "text-destructive")}>
+          <span className="text-muted-foreground">Blocks alone weigh:</span>{" "}
+          <span className="font-semibold tabular-nums">{Math.round(cargo).toLocaleString("en-US")} kg</span>
+          {tooLight && " — the pallet weight should be at least this (gross, pallet included)."}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** One bottle size: its volume, the shrink-wrapped block and the loaded pallet. */
+function SizeCard({ control, index, onRemove }: { control: FormControlType; index: number; onRemove?: () => void }) {
+  const volume = toNumber(useWatch({ control, name: `sizes.${index}.volumeMl` }) ?? "");
+  const title = Number.isFinite(volume) && volume > 0 ? `${formatVolume(volume, "en")} bottle` : `Bottle size ${index + 1}`;
+
+  return (
+    <fieldset className="grid min-w-0 gap-4 rounded-xl border bg-muted/30 p-4">
+      <legend className="sr-only">{title}</legend>
+      <div className="flex items-center justify-between gap-3">
+        <p aria-hidden className="text-sm font-semibold">
+          {title}
+        </p>
+        {onRemove && (
+          <Button type="button" variant="ghost" size="sm" onClick={onRemove} className="text-muted-foreground hover:text-destructive">
+            <Trash2Icon aria-hidden />
+            Remove
+          </Button>
+        )}
+      </div>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] items-start gap-4">
+        <UnitField control={control} name={`sizes.${index}.volumeMl`} label="Volume" unit="ml" hint="e.g. 500 for 0.5 l" />
+        <UnitField control={control} name={`sizes.${index}.unitsPerPack`} label="Bottles per block" unit="pcs" />
+        <UnitField control={control} name={`sizes.${index}.packsPerPallet`} label="Blocks per pallet" unit="pcs" />
+      </div>
+      <div className="grid gap-2">
+        <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">One block (shrink pack)</p>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] items-start gap-4">
+          <UnitField control={control} name={`sizes.${index}.packLength`} label="Length" unit="mm" />
+          <UnitField control={control} name={`sizes.${index}.packWidth`} label="Width" unit="mm" />
+          <UnitField control={control} name={`sizes.${index}.packHeight`} label="Height" unit="mm" />
+          <UnitField control={control} name={`sizes.${index}.packWeight`} label="Weight" unit="kg" decimal />
+        </div>
+      </div>
+      <div className="grid gap-2">
+        <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">One pallet (loaded)</p>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] items-start gap-4">
+          <UnitField control={control} name={`sizes.${index}.palletLength`} label="Length" unit="mm" />
+          <UnitField control={control} name={`sizes.${index}.palletWidth`} label="Width" unit="mm" />
+          <UnitField control={control} name={`sizes.${index}.palletHeight`} label="Height" unit="mm" />
+          <UnitField control={control} name={`sizes.${index}.palletWeight`} label="Weight" unit="kg" decimal />
+        </div>
+      </div>
+      <SizeSummary control={control} index={index} />
+    </fieldset>
+  );
+}
+
 export function ProductForm({ mode, defaultValues, onSubmit, onCancel }: ProductFormProps) {
   const form = useForm<FlavorFormValues>({
     resolver: zodResolver(flavorFormSchema),
@@ -111,11 +242,21 @@ export function ProductForm({ mode, defaultValues, onSubmit, onCancel }: Product
       subtitleEn: "",
       descriptionEn: "",
       ingredientsEn: "",
+      // New products start from the standard bottle and sample label figures.
+      ...nutritionFormValues(SAMPLE_NUTRITION),
+      sizes: [sizeFormValues(STANDARD_SIZE)],
       ...defaultValues,
     },
     mode: "onTouched",
   });
-  const { isSubmitting, isDirty } = form.formState;
+  const { isSubmitting, isDirty, errors } = form.formState;
+  const sizes = useFieldArray({ control: form.control, name: "sizes" });
+
+  // A new size copies the last one's block and pallet (usually only the volume and counts differ).
+  const addSize = () => {
+    const last = form.getValues(`sizes.${sizes.fields.length - 1}`);
+    sizes.append({ ...(last ?? sizeFormValues(STANDARD_SIZE)), volumeMl: "" }, { focusName: `sizes.${sizes.fields.length}.volumeMl` });
+  };
 
   // For new products the ID follows the name until the editor changes it by hand.
   const syncSlug = (name: string) => {
@@ -224,6 +365,44 @@ export function ProductForm({ mode, defaultValues, onSubmit, onCancel }: Product
                 />
               </FormSection>
             ))}
+
+            <FormSection title="Nutrition" description="As printed on the label. Shown as figures on the product details.">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] items-start gap-4">
+                <UnitField control={form.control} name="energyKcal" label="Energy per 100 ml" unit="kcal" decimal />
+                <UnitField control={form.control} name="carbsG" label="Carbs per 100 ml" unit="g" decimal />
+                <UnitField
+                  control={form.control}
+                  name="caffeineMgL"
+                  label="Caffeine per litre"
+                  unit="mg/L"
+                  decimal
+                  hint="Leave empty if the drink has no caffeine."
+                />
+              </div>
+            </FormSection>
+
+            <FormSection
+              title="Sizes & packaging"
+              description="Every bottle size the flavour is sold in, with its block and pallet — shown to wholesale and export buyers. Sizes are length × width × height in millimetres; weights are gross, in kilograms."
+            >
+              {sizes.fields.map((item, index) => (
+                <SizeCard
+                  key={item.id}
+                  control={form.control}
+                  index={index}
+                  onRemove={sizes.fields.length > 1 ? () => sizes.remove(index) : undefined}
+                />
+              ))}
+              {(errors.sizes?.root?.message ?? errors.sizes?.message) && (
+                <p className="text-sm text-destructive">{errors.sizes?.root?.message ?? errors.sizes?.message}</p>
+              )}
+              {sizes.fields.length < 8 && (
+                <Button type="button" variant="outline" onClick={addSize} className="justify-self-start">
+                  <PlusIcon aria-hidden />
+                  Add bottle size
+                </Button>
+              )}
+            </FormSection>
           </div>
 
           {/* Side column */}
