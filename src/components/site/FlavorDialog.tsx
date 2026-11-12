@@ -40,13 +40,13 @@ function formatQuantity(value: number, locale: Locale) {
 
 /**
  * Collapsible section in the details column: a full-width row with a + / − icon (native
- * `<details>`: keyboard and screen-reader friendly, no script). Collapsed by default — the
- * visitor opens what they need; paging to another flavour starts collapsed again.
+ * `<details>`: keyboard and screen-reader friendly, no script). Open by default so every figure
+ * is in view; paging to another flavour opens them again.
  */
 function Disclosure({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <details className="group border-b border-border">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md py-4 text-sm font-bold outline-none select-none hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/40 sm:text-[15px] [&::-webkit-details-marker]:hidden">
+    <details open className="group border-b border-border">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md py-3 text-sm font-bold outline-none select-none hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/40 sm:text-[15px] [&::-webkit-details-marker]:hidden">
         {title}
         <span
           aria-hidden
@@ -56,7 +56,7 @@ function Disclosure({ title, children }: { title: string; children: React.ReactN
           <MinusIcon className="hidden size-3.5 group-open:block" strokeWidth={2.5} />
         </span>
       </summary>
-      <div className="pb-5">{children}</div>
+      <div className="pb-4">{children}</div>
     </details>
   );
 }
@@ -80,87 +80,103 @@ interface WholesaleProps {
 }
 
 /**
- * Wholesale / export figures: one row per bottle size ("0,5 l — 12 × 112"), then the block and
- * the pallet of the selected size with sizes, weights and bottles per pallet.
+ * Wholesale / export figures: one row per bottle size ("0,5 l — 12 × 112"), then a compact spec
+ * table for the selected size — block and pallet side by side: quantity, outer size, gross weight.
  */
 function Wholesale({ sizes, selected, onSelect, locale, labels }: WholesaleProps) {
   const n = (value: number) => formatQuantity(value, locale);
-  // Spec-sheet style: sizes are written without thousands separators (1200 × 800 × 1650 mm).
-  const dimensions = ({ length, width, height }: Dimensions) => `${length} × ${width} × ${height} ${labels.mm}`;
+  // Spec-sheet style: sizes are written without thousands separators (1200 × 800 × 1650).
+  const dimensions = ({ length, width, height }: Dimensions) => `${length} × ${width} × ${height}`;
+  const volume = formatVolume(selected.volumeMl, locale);
 
-  const units = [
+  const rows = [
     {
-      title: labels.pack,
-      icon: PackageIcon,
-      rows: [
-        { label: labels.unitsPerPack, value: `${n(selected.unitsPerPack)} ${labels.pcs}` },
-        { label: labels.size, value: dimensions(selected.pack.size) },
-        { label: labels.weight, value: `${n(selected.pack.weightKg)} ${labels.kg}` },
-      ],
+      label: labels.contents,
+      pack: `${n(selected.unitsPerPack)} ${labels.bottles}`,
+      pallet: (
+        <>
+          {n(selected.packsPerPallet)} {labels.packs}
+          <span className="font-medium text-muted-foreground">
+            {" · "}
+            {n(selected.packsPerPallet * selected.unitsPerPack)} {labels.bottles}
+          </span>
+        </>
+      ),
     },
-    {
-      title: labels.pallet,
-      icon: LayersIcon,
-      rows: [
-        { label: labels.packsPerPallet, value: `${n(selected.packsPerPallet)} ${labels.pcs}` },
-        { label: labels.bottlesPerPallet, value: `${n(selected.packsPerPallet * selected.unitsPerPack)} ${labels.pcs}` },
-        { label: labels.size, value: dimensions(selected.pallet.size) },
-        { label: labels.weight, value: `${n(selected.pallet.weightKg)} ${labels.kg}` },
-      ],
-    },
+    { label: `${labels.size}, ${labels.mm}`, pack: dimensions(selected.pack.size), pallet: dimensions(selected.pallet.size) },
+    { label: `${labels.weight}, ${labels.kg}`, pack: n(selected.pack.weightKg), pallet: n(selected.pallet.weightKg) },
   ];
+  const cell = "px-2.5 py-2 align-top sm:px-4";
 
   return (
     <>
-      <p className="text-xs text-muted-foreground">{labels.caption}</p>
-      <ul className="mt-2.5 grid gap-1.5">
-        {sizes.map((size) => {
-          const active = size.volumeMl === selected.volumeMl;
-          return (
-            <li key={size.volumeMl}>
-              <button
-                type="button"
-                aria-pressed={active}
-                onClick={() => onSelect(size)}
-                className={cn(
-                  "flex w-full items-center justify-between gap-4 rounded-xl border px-4 py-2.5 text-sm transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",
-                  active ? "border-primary/50 bg-primary/10" : "border-border hover:border-primary/40",
-                )}
-              >
-                <span className="font-bold tabular-nums">{formatVolume(size.volumeMl, locale)}</span>
-                <span className={cn("font-semibold tabular-nums", active ? "text-primary" : "text-muted-foreground")}>
-                  {n(size.unitsPerPack)} × {n(size.packsPerPallet)}
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      {sizes.length > 1 && (
+        <>
+          <p className="text-xs text-muted-foreground">{labels.caption}</p>
+          <ul className="mt-2 mb-3 grid gap-1.5">
+            {sizes.map((size) => {
+              const active = size.volumeMl === selected.volumeMl;
+              return (
+                <li key={size.volumeMl}>
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onSelect(size)}
+                    className={cn(
+                      "flex w-full items-center justify-between gap-4 rounded-xl border px-4 py-2 text-sm transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",
+                      active ? "border-primary/50 bg-primary/10" : "border-border hover:border-primary/40",
+                    )}
+                  >
+                    <span className="font-bold tabular-nums">{formatVolume(size.volumeMl, locale)}</span>
+                    <span className={cn("font-semibold tabular-nums", active ? "text-primary" : "text-muted-foreground")}>
+                      {n(size.unitsPerPack)} × {n(size.packsPerPallet)}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
 
-      <p className="mt-5 text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-        {labels.title} · {labels.selectedSize.replace("{volume}", formatVolume(selected.volumeMl, locale))}
-      </p>
-      <div className="mt-2.5 grid gap-3" aria-live="polite">
-        {units.map((unit) => (
-          <div key={unit.title} className="rounded-2xl border border-border bg-muted/40 px-4 py-3">
-            <p className="flex items-center gap-2 text-sm font-bold">
-              <span className="grid size-7 place-items-center rounded-lg bg-primary/12 text-primary">
-                <unit.icon aria-hidden className="size-4" />
-              </span>
-              {unit.title}
-            </p>
-            <dl className="mt-2 grid gap-1.5">
-              {unit.rows.map((row) => (
-                <div key={row.label} className="flex items-baseline justify-between gap-4 text-sm">
-                  <dt className="text-muted-foreground">{row.label}</dt>
-                  <dd className="text-right font-semibold whitespace-nowrap tabular-nums">{row.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
+      <div className="overflow-hidden rounded-2xl border border-border" aria-live="polite">
+        <table className="w-full text-left text-xs tabular-nums sm:text-[13px]">
+          <caption className="sr-only">
+            {labels.title} — {volume}
+          </caption>
+          <thead className="bg-muted/60 text-xs">
+            <tr>
+              <th scope="col" className={cn(cell, "font-bold text-muted-foreground")}>
+                {volume}
+              </th>
+              <th scope="col" className={cn(cell, "font-bold")}>
+                <span className="inline-flex items-center gap-1.5">
+                  <PackageIcon aria-hidden className="size-3.5 text-primary" />
+                  {labels.pack}
+                </span>
+              </th>
+              <th scope="col" className={cn(cell, "font-bold")}>
+                <span className="inline-flex items-center gap-1.5">
+                  <LayersIcon aria-hidden className="size-3.5 text-primary" />
+                  {labels.pallet}
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {rows.map((row) => (
+              <tr key={row.label}>
+                <th scope="row" className={cn(cell, "font-medium text-muted-foreground")}>
+                  {row.label}
+                </th>
+                <td className={cn(cell, "font-semibold")}>{row.pack}</td>
+                <td className={cn(cell, "font-semibold")}>{row.pallet}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">{labels.note}</p>
+      <p className="mt-2 text-[11px] text-muted-foreground">{labels.note}</p>
     </>
   );
 }
@@ -231,7 +247,7 @@ export function FlavorDialog({ flavors, index, onIndexChange, onClose, locale, l
             if (event.key === "ArrowLeft") go(-1);
           }}
           style={{ "--accent": flavor.accent } as React.CSSProperties}
-          className="max-h-[calc(100dvh-1.5rem)] gap-0 overflow-y-auto overscroll-contain rounded-[1.5rem] border-border bg-card p-0 shadow-2xl sm:max-w-5xl sm:rounded-[1.75rem] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:overflow-hidden"
+          className="max-h-[calc(100dvh-1.5rem)] gap-0 overflow-y-auto overscroll-contain rounded-[1.5rem] border-border bg-card p-0 shadow-2xl sm:max-w-6xl sm:rounded-[1.75rem] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:overflow-hidden"
         >
           {/* Close button on a zero-height sticky row, so it stays in reach while the dialog scrolls on phones. */}
           <div className="sticky top-0 z-10 col-span-full flex h-0 justify-end">
@@ -244,13 +260,13 @@ export function FlavorDialog({ flavors, index, onIndexChange, onClose, locale, l
           </div>
 
           {/* Photo stage — the studio shots are on black, so it stays dark in both themes. */}
-          <div className="relative h-[38dvh] max-h-[24rem] overflow-hidden bg-[#070d12] md:h-auto md:max-h-none">
+          <div className="relative h-[38dvh] max-h-[24rem] overflow-hidden bg-[#070d12] md:h-auto md:max-h-none md:min-h-[34rem]">
             <Image
               key={flavor.slug}
               src={flavor.image}
               alt={`${siteConfig.brand} ${flavor.name} — ${flavor.subtitle[locale]}`}
               fill
-              sizes="(min-width: 768px) 430px, 100vw"
+              sizes="(min-width: 1152px) 480px, (min-width: 768px) 42vw, 100vw"
               className="animate-in object-contain duration-500 fade-in zoom-in-[1.03] md:object-cover"
             />
             <div
@@ -261,21 +277,21 @@ export function FlavorDialog({ flavors, index, onIndexChange, onClose, locale, l
           </div>
 
           {/* Details: the content scrolls, the footer (paging, where to buy) stays in place. */}
-          <div key={flavor.slug} className="flex min-w-0 animate-in flex-col duration-500 fade-in slide-in-from-bottom-2 md:h-[min(37rem,calc(100dvh-1.5rem))]">
-            <div className="min-h-0 flex-1 px-6 pt-6 pb-2 sm:px-9 sm:pt-8 md:overflow-y-auto">
+          <div key={flavor.slug} className="flex min-w-0 animate-in flex-col duration-500 fade-in slide-in-from-bottom-2 md:max-h-[calc(100dvh-1.5rem)]">
+            <div className="min-h-0 flex-1 px-6 pt-6 pb-1 sm:px-9 md:overflow-y-auto">
               <p className="flex items-center gap-2 pr-12 text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
                 <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ backgroundColor: flavor.accent }} />
                 {flavorCategoryLabels[flavor.category][locale]}
               </p>
 
-              <DialogTitle className="mt-2.5 font-heading text-3xl leading-[1.1] font-bold tracking-tight text-balance sm:text-[2.5rem]">
+              <DialogTitle className="mt-2 font-heading text-3xl leading-[1.1] font-bold tracking-tight text-balance sm:text-[2.25rem]">
                 {flavor.name}
               </DialogTitle>
               <DialogDescription className="mt-3 max-w-prose text-sm leading-relaxed sm:text-[15px]">{flavor.description[locale]}</DialogDescription>
 
               {/* Volumes — choosing one updates the wholesale figures below. */}
               {size && (
-                <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2.5">
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5">
                   <p id={`${ids}-volume`} className="text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
                     {labels.volume}
                   </p>
@@ -302,9 +318,9 @@ export function FlavorDialog({ flavors, index, onIndexChange, onClose, locale, l
               )}
 
               {/* Nutrition, as on the label — one panel split into three figures. */}
-              <dl aria-label={labels.nutrition.title} className="mt-6 grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-muted/40">
+              <dl aria-label={labels.nutrition.title} className="mt-4 grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-muted/40">
                 {stats.map((stat) => (
-                  <div key={stat.label} className="flex flex-col px-3 py-3.5 sm:px-5">
+                  <div key={stat.label} className="flex flex-col px-3 py-3 sm:px-5">
                     <dt className="order-2 mt-1 text-[11px] leading-snug text-muted-foreground sm:text-xs">
                       {/* Keep "100 ml" together when the label wraps. */}
                       {stat.label.replace(/ (?=ml|мл)/, " ")}
@@ -317,7 +333,7 @@ export function FlavorDialog({ flavors, index, onIndexChange, onClose, locale, l
                 ))}
               </dl>
 
-              <div className="mt-6 mb-4 border-t border-border">
+              <div className="mt-4 mb-2 border-t border-border">
                 <Disclosure title={labels.ingredients}>
                   <p className="text-sm leading-relaxed text-muted-foreground first-letter:uppercase sm:text-[15px]">
                     {formatIngredients(flavor.ingredients[locale])}
@@ -331,7 +347,7 @@ export function FlavorDialog({ flavors, index, onIndexChange, onClose, locale, l
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-6 py-4 sm:px-9">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-6 py-3 sm:px-9">
               {total > 1 ? (
                 <div className="flex items-center gap-2">
                   <button type="button" onClick={() => go(-1)} aria-label={labels.previous} className={iconButton}>
