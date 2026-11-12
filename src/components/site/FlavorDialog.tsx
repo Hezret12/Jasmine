@@ -201,6 +201,10 @@ export function FlavorDialog({ flavors, index, onIndexChange, onClose, locale, l
   const total = flavors.length;
   const ids = useId();
 
+  // Photo of the flavour shown — until it has loaded (or failed), the stage shows a loading indicator.
+  const [loadedImage, setLoadedImage] = useState<string | null>(null);
+  const imageReady = flavor !== undefined && loadedImage === flavor.image;
+
   // Chosen bottle size; another flavour (paging) starts again from its smallest size.
   const [picked, setPicked] = useState<{ slug: string; volumeMl: number } | null>(null);
   const size = flavor
@@ -261,13 +265,35 @@ export function FlavorDialog({ flavors, index, onIndexChange, onClose, locale, l
 
           {/* Photo stage — the studio shots are on black, so it stays dark in both themes. */}
           <div className="relative h-[38dvh] max-h-[24rem] overflow-hidden bg-[#070d12] md:h-auto md:max-h-none md:min-h-[34rem]">
+            {!imageReady && (
+              <div role="status" className="absolute inset-0 grid place-items-center">
+                {/* Soft glow in the flavour colour, so the stage is not a flat empty box. */}
+                <div
+                  aria-hidden
+                  className="absolute inset-0 motion-safe:animate-pulse"
+                  style={{ background: `radial-gradient(circle at 50% 45%, ${flavor.accent}33, transparent 60%)` }}
+                />
+                <div className="relative flex flex-col items-center gap-3">
+                  <span aria-hidden className="relative block size-11">
+                    <span className="absolute inset-0 rounded-full border-[3px] border-white/10" />
+                    <span className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[#41C7C7] motion-safe:animate-spin" />
+                  </span>
+                  <span className="text-xs font-semibold tracking-wide text-white/70">{labels.loadingPhoto}</span>
+                </div>
+              </div>
+            )}
             <Image
               key={flavor.slug}
               src={flavor.image}
               alt={`${siteConfig.brand} ${flavor.name} — ${flavor.subtitle[locale]}`}
               fill
               sizes="(min-width: 1152px) 480px, (min-width: 768px) 42vw, 100vw"
-              className="animate-in object-contain duration-500 fade-in zoom-in-[1.03] md:object-cover"
+              onLoad={() => setLoadedImage(flavor.image)}
+              onError={() => setLoadedImage(flavor.image)}
+              className={cn(
+                "object-contain transition-[opacity,scale] duration-500 ease-out md:object-cover",
+                imageReady ? "scale-100 opacity-100" : "scale-[1.03] opacity-0",
+              )}
             />
             <div
               aria-hidden

@@ -140,6 +140,7 @@ const ru = {
     previous: "Предыдущий вкус",
     next: "Следующий вкус",
     close: "Закрыть",
+    loadingPhoto: "Загрузка фото…",
     position: "{current} из {total}",
     nutrition: {
       title: "Пищевая ценность",

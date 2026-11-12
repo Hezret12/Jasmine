@@ -139,6 +139,7 @@ const tk: Dictionary = {
     previous: "Öňki tagam",
     next: "Indiki tagam",
     close: "Ýapmak",
+    loadingPhoto: "Surat ýüklenýär…",
     position: "{current} / {total}",
     nutrition: {
       title: "Iýmitlik gymmaty",

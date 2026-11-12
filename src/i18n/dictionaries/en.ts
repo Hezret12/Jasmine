@@ -139,6 +139,7 @@ const en: Dictionary = {
     previous: "Previous flavour",
     next: "Next flavour",
     close: "Close",
+    loadingPhoto: "Loading photo…",
     position: "{current} of {total}",
     nutrition: {
       title: "Nutrition",
