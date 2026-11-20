@@ -11,7 +11,10 @@ import { toTelHref } from "@/lib/format";
 import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
+import type { Certificate } from "@/features/certificates/types";
 import type { Distributor } from "@/features/distributors/types";
+import { ArrowLink } from "@/components/site/ArrowLink";
+import { CertificateShowcase } from "@/components/site/CertificateShowcase";
 import { WaveLines } from "@/components/site/decor";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
@@ -53,6 +56,40 @@ export function FactoryGallery({ t }: { t: Dictionary["gallery"] }) {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** Anchor of the certificates section, for links from other pages. */
+export const CERTIFICATES_ANCHOR = "certificates";
+
+interface CertificatesSectionProps {
+  certificates: Certificate[];
+  locale: Locale;
+  t: Dictionary["certificates"];
+  number?: number;
+  /** Preview mode (home page): show only this many, with a link to the full list at `moreHref`. */
+  limit?: number;
+  moreHref?: string;
+  className?: string;
+}
+
+/** Quality certificates managed in the admin; each card opens the document itself. Hidden when there are none. */
+export function CertificatesSection({ certificates, locale, t, number, limit, moreHref, className }: CertificatesSectionProps) {
+  if (certificates.length === 0) return null;
+  const shown = limit ? certificates.slice(0, limit) : certificates;
+
+  return (
+    <section id={CERTIFICATES_ANCHOR} className={cn("container-page scroll-mt-24 py-16 lg:py-20", className)}>
+      <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+        <SectionHeading number={number} eyebrow={t.eyebrow} title={t.title} description={t.subtitle} />
+        {moreHref && shown.length < certificates.length && (
+          <ArrowLink href={moreHref} variant="outline" className="shrink-0">
+            {t.showAll} ({certificates.length})
+          </ArrowLink>
+        )}
+      </div>
+      <CertificateShowcase certificates={shown} locale={locale} labels={t} />
     </section>
   );
 }

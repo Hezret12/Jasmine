@@ -5,7 +5,6 @@ import {
   ArrowRightIcon,
   BadgeCheckIcon,
   BoxIcon,
-  BriefcaseIcon,
   HeartIcon,
   LeafIcon,
   ShieldCheckIcon,
@@ -18,12 +17,12 @@ import { sitePaths } from "@/config/site";
 import { localizePath } from "@/i18n/config";
 import { getLocaleContext, type LocaleParams } from "@/i18n";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import { getVacancies } from "@/features/careers/api";
+import { getPublicCertificates } from "@/features/certificates/api";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { CountUpValue, WaveLines } from "@/components/site/decor";
 import { PhotoHero } from "@/components/site/PhotoHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { FactoryGallery } from "@/components/site/sections";
+import { CertificatesSection, FactoryGallery } from "@/components/site/sections";
 
 const PROCESS_ICONS = [LeafIcon, SnowflakeIcon, BoxIcon, ShieldCheckIcon, TruckIcon];
 const VALUE_ICONS = [HeartIcon, BadgeCheckIcon, UsersIcon];
@@ -38,8 +37,7 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
   const [intro, ...paragraphs] = t.about.paragraphs;
   // Figures shown as badges on the hero photo: production monitoring and distribution regions.
   const heroStats = { monitoring: t.about.stats[2], regions: t.about.stats[0] };
-  const openPositions = (await getVacancies()).length;
-  const careersHref = localizePath(locale, sitePaths.careers);
+  const certificates = await getPublicCertificates();
 
   return (
     <>
@@ -178,29 +176,7 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
 
       <FactoryGallery t={t.gallery} />
 
-      {/* Join our team — the open-position count comes from the vacancies; with none open it invites a CV instead. */}
-      <section aria-labelledby="join-us" className="container-page pt-4 pb-20 lg:pb-24">
-        <div className="reveal relative isolate flex flex-col justify-between gap-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-navy via-[#0f3a48] to-teal p-8 pb-16 text-white shadow-lg sm:p-12 sm:pb-16 lg:flex-row lg:items-center">
-          <div className="max-w-xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-aqua">
-              <BriefcaseIcon aria-hidden className="size-3.5" />
-              {t.careers.join.openLabel}: <span className="tabular-nums">{openPositions}</span>
-            </p>
-            <h2 id="join-us" className="mt-4 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
-              {t.careers.join.title}
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-white/80 sm:text-lg">{t.careers.join.text}</p>
-          </div>
-          <Link
-            href={openPositions > 0 ? careersHref : `${careersHref}#apply`}
-            className="inline-flex h-12 w-fit shrink-0 items-center gap-2 rounded-full bg-aqua px-6 text-sm font-bold text-navy transition-[gap,background-color] outline-none hover:gap-3 hover:bg-aqua-soft focus-visible:ring-[3px] focus-visible:ring-white/60"
-          >
-            {openPositions > 0 ? t.careers.join.cta : t.careers.join.ctaGeneral}
-            <ArrowRightIcon aria-hidden className="size-4" />
-          </Link>
-          <WaveLines className="text-white/60" />
-        </div>
-      </section>
+      <CertificatesSection certificates={certificates} locale={locale} t={t.certificates} className="pb-20 lg:pb-24" />
     </>
   );
 }

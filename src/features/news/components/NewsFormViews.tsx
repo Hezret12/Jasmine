@@ -111,7 +111,7 @@ export function NewsEditView({ slug }: { slug: string }) {
             excerptEn: article.excerpt.en,
             bodyEn: fromParagraphs(article.body.en),
             slug: article.slug,
-            image: article.image,
+            images: article.images,
             publishedAt: article.publishedAt,
             status: article.status,
           }}

@@ -95,9 +95,6 @@ const tk: Dictionary = {
       { title: "Bölek satuw we HoReCa", description: "Dükanlar, kafeler, restoranlar we myhmanhanalar bilen hyzmatdaşlyk." },
       { title: "Korporatiw sargytlar", description: "Çäreler üçin içgiler we brendli sowgat toplumlary." },
     ],
-    partnerTitle: "Mizemez Lezzet-iň hyzmatdaşy boluň",
-    partnerText: "Arza galdyryň — işiňiz üçin aýratyn teklip taýýarlarys.",
-    partnerCta: "Arza galdyrmak",
   },
 
 
@@ -120,6 +117,13 @@ const tk: Dictionary = {
     share: "Paýlaşmak",
     copyLink: "Salgyny göçürmek",
     copied: "Salgy göçürildi",
+    // Photo gallery
+    gallery: "Suratlar",
+    photo: "Surat",
+    openPhoto: "Suraty açmak",
+    prevPhoto: "Öňki surat",
+    nextPhoto: "Indiki surat",
+    closeGallery: "Görmegi ýapmak",
   },
 
   catalog: {
@@ -197,6 +201,25 @@ const tk: Dictionary = {
     title: "Önümçilik meýdançasy",
     subtitle: "Doly aýlawly häzirki zaman senagat toplumy — çig maly taýýarlamakdan taýýar önümi ugratmaga çenli.",
     captions: ["Senagat toplumy", "Guýujy liniýa", "Ammar we logistika", "Hil gözegçiligi barlaghanasy"],
+  },
+
+  certificates: {
+    eyebrow: "Hil",
+    title: "Sertifikatlar we standartlar",
+    subtitle: "JASMÍN önümçiligi halkara we milli hil hem-de howpsuzlyk standartlary bilen tassyklanýar.",
+    issuer: "Beren edara",
+    number: "№",
+    validUntil: "Möhleti",
+    noExpiry: "Möhletsiz",
+    open: "Sertifikaty görmek",
+    openFile: "Täze goýmada açmak",
+    download: "Göçürip almak",
+    close: "Ýapmak",
+    previous: "Öňki sertifikat",
+    next: "Indiki sertifikat",
+    showAll: "Ähli sertifikatlar",
+    showLess: "Az görkez",
+    pdfHint: "PDF görnüşindäki resminama",
   },
 
   aboutUs: {
@@ -302,13 +325,6 @@ const tk: Dictionary = {
     general: {
       title: "Laýyk iş ornuny tapmadyňyzmy?",
       text: "Rezýumäňizi iberiň — laýyk iş orny açylanda siziň bilen habarlaşarys.",
-    },
-    join: {
-      title: "Biziň toparymyza goşulyň",
-      text: "Mizemez Lezzet bilen ösüň — resmi işe kabul edilmek, okuw we häzirki zaman önümçiligi.",
-      openLabel: "Açyk iş orunlary",
-      cta: "Iş orunlaryna serediň",
-      ctaGeneral: "Rezýume ibermek",
     },
     form: {
       title: "Iş ornuna arza bermek",

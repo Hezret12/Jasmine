@@ -6,7 +6,6 @@ import {
   FactoryIcon,
   GiftIcon,
   MapPinIcon,
-  PhoneIcon,
   StoreIcon,
   TruckIcon,
 } from "lucide-react";
@@ -14,14 +13,15 @@ import {
 import { siteConfig, sitePaths } from "@/config/site";
 import { localizePath } from "@/i18n/config";
 import { getLocaleContext, type LocaleParams } from "@/i18n";
-import { toTelHref } from "@/lib/format";
 import { buildPageMetadata } from "@/lib/seo";
+import { getPublicCertificates } from "@/features/certificates/api";
 import { getNewsArticles } from "@/features/news/api";
 import { ArrowLink } from "@/components/site/ArrowLink";
 import { WaveLines } from "@/components/site/decor";
 import { PhotoHero } from "@/components/site/PhotoHero";
 import { NewsHeadline, NewsLeadCard } from "@/components/site/NewsCard";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { CERTIFICATES_ANCHOR, CertificatesSection } from "@/components/site/sections";
 
 const OFFER_ICONS = [TruckIcon, MapPinIcon, StoreIcon, GiftIcon];
 
@@ -36,10 +36,9 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 
 export default async function HomePage({ params }: { params: LocaleParams }) {
   const { locale, t } = await getLocaleContext(params);
-  const articles = await getNewsArticles();
+  const [articles, certificates] = await Promise.all([getNewsArticles(), getPublicCertificates()]);
   const catalogHref = localizePath(locale, sitePaths.catalog);
   const aboutHref = localizePath(locale, sitePaths.aboutUs);
-  const contactsHref = localizePath(locale, sitePaths.contacts);
 
   const [leadArticle, ...moreArticles] = articles;
 
@@ -185,31 +184,17 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             );
           })}
         </ul>
-
-        <div className="reveal relative isolate mt-5 flex flex-col justify-between gap-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-navy via-[#0f3a48] to-teal p-8 pb-16 text-white shadow-lg sm:p-12 sm:pb-16 lg:flex-row lg:items-center">
-          <div className="max-w-xl">
-            <h2 className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">{t.offer.partnerTitle}</h2>
-            <p className="mt-3 text-base leading-relaxed text-white/80 sm:text-lg">{t.offer.partnerText}</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href={`${contactsHref}#contact-form`}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-aqua px-6 text-sm font-bold text-navy transition-[gap,background-color] outline-none hover:gap-3 hover:bg-aqua-soft focus-visible:ring-[3px] focus-visible:ring-white/60"
-            >
-              {t.offer.partnerCta}
-              <ArrowRightIcon aria-hidden className="size-4" />
-            </Link>
-            <a
-              href={toTelHref(siteConfig.contact.phone)}
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-white/35 px-6 text-sm font-bold whitespace-nowrap text-white transition-colors outline-none hover:bg-white/10 focus-visible:ring-[3px] focus-visible:ring-white/60"
-            >
-              <PhoneIcon aria-hidden className="size-4" />
-              {siteConfig.contact.phone}
-            </a>
-          </div>
-          <WaveLines className="text-white/60" />
-        </div>
       </section>
+
+      {/* 03 — Certificates */}
+      <CertificatesSection
+        certificates={certificates}
+        locale={locale}
+        t={t.certificates}
+        number={3}
+        limit={3}
+        moreHref={`${aboutHref}#${CERTIFICATES_ANCHOR}`}
+      />
 
       {/* News */}
       <section className="container-page py-16 lg:py-20">

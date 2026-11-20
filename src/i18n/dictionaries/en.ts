@@ -95,9 +95,6 @@ const en: Dictionary = {
       { title: "Retail and HoReCa", description: "Partnerships with shops, cafés, restaurants and hotels." },
       { title: "Corporate orders", description: "Drinks for events and branded gift sets." },
     ],
-    partnerTitle: "Become a Mizemez Lezzet partner",
-    partnerText: "Send us a request — we will prepare a tailored offer for your business.",
-    partnerCta: "Send a request",
   },
 
 
@@ -120,6 +117,13 @@ const en: Dictionary = {
     share: "Share",
     copyLink: "Copy link",
     copied: "Link copied",
+    // Photo gallery
+    gallery: "Photos",
+    photo: "Photo",
+    openPhoto: "Open photo",
+    prevPhoto: "Previous photo",
+    nextPhoto: "Next photo",
+    closeGallery: "Close viewer",
   },
 
   catalog: {
@@ -197,6 +201,25 @@ const en: Dictionary = {
     title: "Production site",
     subtitle: "A modern full-cycle industrial complex — from preparing raw materials to shipping finished products.",
     captions: ["Industrial complex", "Bottling line", "Warehouse and logistics", "Quality control laboratory"],
+  },
+
+  certificates: {
+    eyebrow: "Quality",
+    title: "Certificates and standards",
+    subtitle: "JASMÍN production is backed by international and national quality and safety standards.",
+    issuer: "Issued by",
+    number: "No.",
+    validUntil: "Valid until",
+    noExpiry: "No expiry date",
+    open: "View certificate",
+    openFile: "Open in a new tab",
+    download: "Download",
+    close: "Close",
+    previous: "Previous certificate",
+    next: "Next certificate",
+    showAll: "All certificates",
+    showLess: "Show fewer",
+    pdfHint: "PDF document",
   },
 
   aboutUs: {
@@ -302,13 +325,6 @@ const en: Dictionary = {
     general: {
       title: "Didn't find the right position?",
       text: "Send us your CV — we'll contact you when a suitable role opens.",
-    },
-    join: {
-      title: "Join our team",
-      text: "Grow with Mizemez Lezzet — official employment, training and modern production.",
-      openLabel: "Open positions",
-      cta: "View positions",
-      ctaGeneral: "Send your CV",
     },
     form: {
       title: "Apply for this position",

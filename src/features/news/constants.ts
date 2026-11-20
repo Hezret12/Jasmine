@@ -1,10 +1,15 @@
 import type { Option } from "@/lib/types";
 
-/**
- * Cover images an editor can pick from. Until media upload is connected to
- * storage, articles reuse the photos that already ship with the site.
- */
-export const NEWS_COVER_OPTIONS: Option[] = [
+/** Photos per article; the first one is the cover. */
+export const NEWS_MAX_IMAGES = 5;
+
+/** Upload limits — checked in the browser now, and by the backend once uploads are stored. */
+export const NEWS_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+export const NEWS_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+export const NEWS_IMAGE_ACCEPT = NEWS_IMAGE_TYPES.join(",");
+
+/** Photos that already ship with the site, offered next to uploading. */
+export const NEWS_IMAGE_LIBRARY: Option[] = [
   { value: "/images/brand/hero.jpg", label: "Bottle with mint leaves" },
   { value: "/images/brand/refresh.jpg", label: "Citrus and bubbles" },
   { value: "/images/brand/citrus-mint.jpg", label: "Glass with citrus and mint" },

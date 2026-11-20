@@ -12,11 +12,17 @@ import type { NewsArticle } from "@/features/news/types";
 export const newsEditHref = (article: Pick<NewsArticle, "slug">) => `/admin/news/${article.slug}/edit`;
 
 /** Cover thumbnail with the Russian and Turkmen titles. */
-export function NewsIdentity({ article }: { article: Pick<NewsArticle, "image" | "title"> }) {
+export function NewsIdentity({ article }: { article: Pick<NewsArticle, "images" | "title"> }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
       <span className="relative block h-11 w-16 shrink-0 overflow-hidden rounded-lg border bg-muted">
-        <Image src={article.image} alt="" fill sizes="64px" className="object-cover" />
+        <Image src={article.images[0]} alt="" fill sizes="64px" className="object-cover" />
+        {article.images.length > 1 && (
+          <span className="absolute right-0.5 bottom-0.5 rounded-md bg-background/90 px-1 text-[10px] leading-4 font-semibold tabular-nums">
+            {article.images.length}
+            <span className="sr-only"> photos</span>
+          </span>
+        )}
       </span>
       <div className="grid min-w-0 leading-tight">
         <span className="truncate font-medium">{article.title.ru}</span>

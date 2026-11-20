@@ -11,6 +11,7 @@ import { getNewsArticle, getNewsArticles } from "@/features/news/api";
 import { formatNewsDate, readingMinutes } from "@/features/news/utils";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { NewsCard } from "@/components/site/NewsCard";
+import { NewsGallery } from "@/components/site/NewsGallery";
 import { PhotoHero } from "@/components/site/PhotoHero";
 import { ShareLinks } from "@/components/site/ShareLinks";
 
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: { params: ArticleParams }): P
     path: `${sitePaths.news}/${article.slug}`,
     title: article.title[locale],
     description: article.excerpt[locale],
-    image: { url: article.image, alt: article.title[locale] },
+    image: { url: article.images[0], alt: article.title[locale] },
     publishedTime: article.publishedAt,
   });
 }
@@ -78,13 +79,13 @@ export default async function NewsArticlePage({ params }: { params: ArticleParam
           slug: article.slug,
           title,
           description: article.excerpt[locale],
-          image: article.image,
+          images: article.images,
           publishedAt: article.publishedAt,
         })}
       />
 
       <article>
-        <PhotoHero image={article.image} imageAlt={title}>
+        <PhotoHero image={article.images[0]} imageAlt={title}>
           <nav aria-label={t.news.breadcrumb} style={{ "--d": 100 } as React.CSSProperties} className="animate-rise">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[var(--hero-soft)]">
               <li>
@@ -141,6 +142,9 @@ export default async function NewsArticlePage({ params }: { params: ArticleParam
                   ),
                 )}
               </div>
+
+              {/* The cover is the hero photo; the rest follow the text. */}
+              <NewsGallery images={article.images.slice(1)} title={title} labels={t.news} className="mt-14 max-w-[68ch]" />
 
               {/* Phones / tablets: share + back after the article. */}
               <div className="mt-12 max-w-[68ch] border-t border-border pt-8 lg:hidden">

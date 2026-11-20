@@ -45,7 +45,7 @@ export function NewsCard({ article, locale, labels, index = 0, headingLevel: Hea
       <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-card transition-[translate,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl">
         <div className="relative aspect-[16/10] overflow-hidden bg-muted">
           <Image
-            src={article.image}
+            src={article.images[0]}
             alt=""
             fill
             sizes="(min-width: 1280px) 395px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
@@ -105,7 +105,7 @@ export function NewsLeadCard({
       )}
     >
       <Image
-        src={article.image}
+        src={article.images[0]}
         alt=""
         fill
         priority={priority}
@@ -157,7 +157,7 @@ export function NewsHeadline({ article, locale, labels, index = 0 }: Omit<NewsCa
       <article className="group relative flex h-full items-center gap-4 rounded-[1.25rem] border border-border bg-card p-3 shadow-card transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md sm:gap-5 sm:p-3.5">
         <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-xl bg-muted min-[400px]:w-28 sm:w-36">
           <Image
-            src={article.image}
+            src={article.images[0]}
             alt=""
             fill
             sizes="144px"
