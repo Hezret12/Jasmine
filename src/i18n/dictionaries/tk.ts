@@ -219,6 +219,7 @@ const tk: Dictionary = {
     next: "Indiki sertifikat",
     showAll: "Ähli sertifikatlar",
     showLess: "Az görkez",
+    loading: "Resminama ýüklenýär…",
     pdfHint: "PDF görnüşindäki resminama",
   },
 
