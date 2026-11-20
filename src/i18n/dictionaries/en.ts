@@ -219,6 +219,7 @@ const en: Dictionary = {
     next: "Next certificate",
     showAll: "All certificates",
     showLess: "Show fewer",
+    loading: "Loading document…",
     pdfHint: "PDF document",
   },
 

@@ -116,6 +116,7 @@ export function CertificateFileField({ value, onChange, onBlur, invalid }: Certi
                 url={value.url}
                 title={value.name}
                 previewUrl={value.previewUrl}
+                loadingLabel="Loading PDF…"
                 fallback="This PDF can't be previewed. Check it with “Open in a new tab”."
               />
             </div>

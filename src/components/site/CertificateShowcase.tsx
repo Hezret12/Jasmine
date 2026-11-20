@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { LoadingBadge } from "@/components/shared/LoadingBadge";
 import { PdfPages } from "@/components/shared/PdfPages";
 import { CertificateThumb } from "@/features/certificates/components/CertificateThumb";
 import type { Certificate } from "@/features/certificates/types";
@@ -44,6 +45,8 @@ const actionClass =
 export function CertificateShowcase({ certificates, locale, labels }: CertificateShowcaseProps) {
   const [open, setOpen] = useState<number | null>(null);
   const [expanded, setExpanded] = useState(false);
+  // Scan shown in the viewer — until it has loaded (or failed), a loading badge covers the stage.
+  const [loadedImage, setLoadedImage] = useState<string | null>(null);
   const count = certificates.length;
   const collapsible = count > COLLAPSED_COUNT;
   const current = open === null ? null : certificates[open];
@@ -141,6 +144,7 @@ export function CertificateShowcase({ certificates, locale, labels }: Certificat
                     url={current.file.url}
                     title={`${current.code} — ${current.name[locale]}`}
                     previewUrl={current.file.previewUrl}
+                    loadingLabel={labels.loading}
                     fallback={
                       <a href={current.file.url} target="_blank" rel="noreferrer" className="font-semibold text-primary underline-offset-2 hover:underline">
                         {labels.openFile}
@@ -149,14 +153,26 @@ export function CertificateShowcase({ certificates, locale, labels }: Certificat
                   />
                 </div>
               ) : (
-                <Image
-                  key={current.file.url}
-                  src={current.file.url}
-                  alt={`${current.code} — ${current.name[locale]}`}
-                  fill
-                  sizes="(min-width: 768px) 680px, 100vw"
-                  className="animate-in object-contain p-4 duration-300 fade-in sm:p-6"
-                />
+                <>
+                  {loadedImage !== current.file.url && (
+                    <div className="absolute inset-0 grid place-items-center">
+                      <LoadingBadge label={labels.loading} />
+                    </div>
+                  )}
+                  <Image
+                    key={current.file.url}
+                    src={current.file.url}
+                    alt={`${current.code} — ${current.name[locale]}`}
+                    fill
+                    sizes="(min-width: 768px) 680px, 100vw"
+                    onLoad={() => setLoadedImage(current.file.url)}
+                    onError={() => setLoadedImage(current.file.url)}
+                    className={cn(
+                      "object-contain p-4 transition-opacity duration-300 sm:p-6",
+                      loadedImage === current.file.url ? "opacity-100" : "opacity-0",
+                    )}
+                  />
+                </>
               )}
             </div>
 

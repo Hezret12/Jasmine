@@ -5,7 +5,7 @@ import Image from "next/image";
 import { FileWarningIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Spinner } from "@/components/ui/spinner";
+import { LoadingBadge } from "@/components/shared/LoadingBadge";
 
 type PdfJs = typeof import("pdfjs-dist");
 
@@ -48,6 +48,8 @@ interface PdfPagesProps {
   previewUrl?: string;
   /** Shown when the PDF can't be rendered and there's no preview, e.g. an "Open in a new tab" link. */
   fallback?: React.ReactNode;
+  /** Text next to the spinner while the PDF renders, e.g. "Loading document…". */
+  loadingLabel: string;
   /**
    * `fit`: a single page is scaled to fit the box like a photo (multi-page documents scroll).
    * `scroll`: pages always stack at full width and the box scrolls.
@@ -60,7 +62,7 @@ interface PdfPagesProps {
  * Renders a PDF as sheets of paper (one image per page, via pdf.js) instead of the
  * browser's PDF viewer, so a PDF looks the same as a scanned image and works on phones.
  */
-export function PdfPages({ url, title, previewUrl, fallback, layout = "fit", className }: PdfPagesProps) {
+export function PdfPages({ url, title, previewUrl, fallback, loadingLabel, layout = "fit", className }: PdfPagesProps) {
   const [state, setState] = useState<State>({ url, status: "loading" });
   // A new document starts from "loading" without an extra effect pass.
   const current: State = state.url === url ? state : { url, status: "loading" };
@@ -146,11 +148,7 @@ export function PdfPages({ url, title, previewUrl, fallback, layout = "fit", cla
           {fallback}
         </div>
       ) : null}
-      {current.status === "loading" && (
-        <span className="absolute grid size-11 place-items-center rounded-full bg-background/85 shadow-md backdrop-blur">
-          <Spinner />
-        </span>
-      )}
+      {current.status === "loading" && <LoadingBadge label={loadingLabel} className="absolute" />}
     </div>
   );
 }
