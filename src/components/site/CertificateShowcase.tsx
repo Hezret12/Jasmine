@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { PdfPages } from "@/components/shared/PdfPages";
 import { CertificateThumb } from "@/features/certificates/components/CertificateThumb";
 import type { Certificate } from "@/features/certificates/types";
 import { formatNewsDate } from "@/features/news/utils";
@@ -134,19 +135,19 @@ export function CertificateShowcase({ certificates, locale, labels }: Certificat
             {/* Document */}
             <div className="relative h-[52dvh] min-h-0 bg-muted md:h-full">
               {current.file.kind === "pdf" ? (
-                <>
-                  <iframe
-                    key={current.file.url}
-                    src={`${current.file.url}#view=FitH`}
+                // Rendered as page images (not the browser's PDF viewer), so it looks like a scan and works on phones.
+                <div className="absolute inset-4 sm:inset-6">
+                  <PdfPages
+                    url={current.file.url}
                     title={`${current.code} — ${current.name[locale]}`}
-                    className="hidden size-full bg-white md:block"
+                    previewUrl={current.file.previewUrl}
+                    fallback={
+                      <a href={current.file.url} target="_blank" rel="noreferrer" className="font-semibold text-primary underline-offset-2 hover:underline">
+                        {labels.openFile}
+                      </a>
+                    }
                   />
-                  {/* Phones rarely show PDFs inline: show the first page and open the file instead. */}
-                  <a href={current.file.url} target="_blank" rel="noreferrer" className="grid size-full place-items-center p-6 md:hidden">
-                    <CertificateThumb file={current.file} sizes="70vw" className="h-full max-h-[44dvh] w-auto" />
-                    <span className="sr-only">{labels.openFile}</span>
-                  </a>
-                </>
+                </div>
               ) : (
                 <Image
                   key={current.file.url}

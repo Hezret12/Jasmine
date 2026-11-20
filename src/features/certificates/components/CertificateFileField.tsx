@@ -6,6 +6,7 @@ import { ExternalLinkIcon, FileUpIcon, RefreshCwIcon, Trash2Icon } from "lucide-
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
+import { PdfPages } from "@/components/shared/PdfPages";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { certificatesApi } from "@/features/certificates/api";
@@ -108,7 +109,17 @@ export function CertificateFileField({ value, onChange, onBlur, invalid }: Certi
     <div className="grid gap-3">
       <div className="overflow-hidden rounded-xl border bg-muted/60">
         {value.kind === "pdf" ? (
-          <iframe src={`${value.url}#toolbar=0&view=FitH`} title={value.name} className="block h-[28rem] w-full bg-white" />
+          // Same page rendering visitors see on the site.
+          <div className="relative aspect-[1/1.2] w-full">
+            <div className="absolute inset-3">
+              <PdfPages
+                url={value.url}
+                title={value.name}
+                previewUrl={value.previewUrl}
+                fallback="This PDF can't be previewed. Check it with “Open in a new tab”."
+              />
+            </div>
+          </div>
         ) : (
           <div className="relative aspect-[1/1.2] w-full">
             <Image src={value.url} alt={value.name} fill sizes="(min-width: 1024px) 380px, 100vw" className="object-contain p-3" />
