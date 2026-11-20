@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { PUBLISH_STATUSES } from "@/lib/publish-status";
+import { NEWS_MAX_IMAGES } from "@/features/news/constants";
 
 const title = z.string().trim().min(3, "Enter a title (at least 3 characters)").max(120, "Keep it under 120 characters");
 const excerpt = z.string().trim().min(10, "Write a short summary (at least 10 characters)").max(200, "Keep it under 200 characters");
@@ -23,7 +24,10 @@ export const newsFormSchema = z.object({
     .min(3, "Use at least 3 characters")
     .max(80, "Keep it under 80 characters")
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Lowercase letters, numbers and single dashes only"),
-  image: z.string().min(1, "Select a cover image"),
+  images: z
+    .array(z.string().min(1))
+    .min(1, "Add at least one photo")
+    .max(NEWS_MAX_IMAGES, `Up to ${NEWS_MAX_IMAGES} photos per article`),
   publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Select a date"),
   status: z.enum(PUBLISH_STATUSES, { error: "Select a status" }),
 });

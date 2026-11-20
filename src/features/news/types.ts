@@ -8,7 +8,8 @@ export interface NewsArticle {
   status: PublishStatus;
   /** ISO date (YYYY-MM-DD). */
   publishedAt: string;
-  image: string;
+  /** Photos, 1 to `NEWS_MAX_IMAGES`. The first one is the cover (cards, hero, social previews). */
+  images: string[];
   title: Localized;
   excerpt: Localized;
   /** Article body, one entry per paragraph. */

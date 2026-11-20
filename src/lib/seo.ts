@@ -185,7 +185,7 @@ export function flavorListJsonLd(
 
 export function newsArticleJsonLd(
   locale: Locale,
-  article: { slug: string; title: string; description: string; image: string; publishedAt: string },
+  article: { slug: string; title: string; description: string; images: string[]; publishedAt: string },
 ) {
   const url = absoluteUrl(localizePath(locale, `/news/${article.slug}`));
   return {
@@ -193,7 +193,7 @@ export function newsArticleJsonLd(
     "@type": "NewsArticle",
     headline: article.title,
     description: article.description,
-    image: [absoluteUrl(article.image)],
+    image: article.images.map((image) => absoluteUrl(image)),
     datePublished: article.publishedAt,
     dateModified: article.publishedAt,
     inLanguage: localeConfig[locale].intl,

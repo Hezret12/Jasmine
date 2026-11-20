@@ -5,6 +5,7 @@
  *      → GET /news?status=published, GET /news/:slug
  *  - Admin (client components): `newsApi.list/get/create/update/remove`
  *      → GET /news, GET /news/:slug, POST /news, PATCH /news/:slug, DELETE /news/:slug
+ *  - Admin photo upload: `newsApi.uploadImage` → POST /media (multipart) → { url }
  */
 import { mockResponse, paginate, simulateLatency } from "@/lib/mock";
 import type { ListParams, Paginated } from "@/lib/types";
@@ -42,7 +43,7 @@ function toArticle(values: NewsFormValues): NewsArticle {
     slug: values.slug,
     status: values.status,
     publishedAt: values.publishedAt,
-    image: values.image,
+    images: values.images,
     title: { ru: values.titleRu, tk: values.titleTk, en: values.titleEn },
     excerpt: { ru: values.excerptRu, tk: values.excerptTk, en: values.excerptEn },
     body: { ru: toParagraphs(values.bodyRu), tk: toParagraphs(values.bodyTk), en: toParagraphs(values.bodyEn) },
@@ -100,6 +101,14 @@ export const newsApi = {
     const updated = toArticle(values);
     articles = articles.map((item) => (item.slug === slug ? updated : item));
     return mockResponse(updated, 900);
+  },
+
+  /**
+   * Stores one photo and returns its URL. Mock: a `blob:` URL that lives until the page
+   * reloads, like the rest of the in-memory admin data.
+   */
+  async uploadImage(file: File): Promise<string> {
+    return mockResponse(URL.createObjectURL(file), 600);
   },
 
   async remove(slug: string): Promise<void> {

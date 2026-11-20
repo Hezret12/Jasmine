@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useForm, useWatch, type Control } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -14,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { NEWS_COVER_OPTIONS } from "@/features/news/constants";
+import { NewsImagesField } from "@/features/news/components/NewsImagesField";
 import { newsFormSchema, type NewsFormValues } from "@/features/news/schemas";
 import { todayIsoDate } from "@/features/news/utils";
 
@@ -57,22 +56,6 @@ function CharacterCount({ control, name, max }: { control: FormControlType; name
   );
 }
 
-function CoverPreview({ control }: { control: FormControlType }) {
-  const image = useWatch({ control, name: "image" });
-
-  return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-xl border bg-muted">
-      {image ? (
-        <Image src={image} alt="" fill sizes="(min-width: 1024px) 380px, 100vw" className="object-cover" />
-      ) : (
-        <p className="grid size-full place-items-center px-6 text-center text-sm text-muted-foreground">
-          Select an image to preview the cover.
-        </p>
-      )}
-    </div>
-  );
-}
-
 export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormProps) {
   const form = useForm<NewsFormValues>({
     resolver: zodResolver(newsFormSchema),
@@ -87,7 +70,7 @@ export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormPr
       excerptEn: "",
       bodyEn: "",
       slug: "",
-      image: "",
+      images: [],
       publishedAt: todayIsoDate(),
       status: "draft",
       ...defaultValues,
@@ -226,29 +209,14 @@ export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormPr
               />
             </FormSection>
 
-            <FormSection title="Cover image" description="Used on news cards, the article page and social previews.">
-              <CoverPreview control={form.control} />
+            <FormSection title="Photos" description="Up to 5 per article. The first one is the cover on news cards, the article page and social previews.">
               <FormField
                 control={form.control}
-                name="image"
-                render={({ field }) => (
+                name="images"
+                render={({ field, fieldState }) => (
                   <FormItem>
-                    <FormLabel className="sr-only">Cover image</FormLabel>
-                    <Select value={field.value ?? ""} onValueChange={field.onChange}>
-                      <FormControl>
-                        <SelectTrigger onBlur={field.onBlur}>
-                          <SelectValue placeholder="Select an image" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {NEWS_COVER_OPTIONS.map((option) => (
-                          <SelectItem key={option.value} value={option.value}>
-                            {option.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormDescription>Uploading new photos will be available once media storage is connected.</FormDescription>
+                    <FormLabel className="sr-only">Photos</FormLabel>
+                    <NewsImagesField value={field.value ?? []} onChange={field.onChange} onBlur={field.onBlur} invalid={fieldState.invalid} />
                     <FormMessage />
                   </FormItem>
                 )}

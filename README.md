@@ -32,6 +32,7 @@ npm run lint
 | Admin   | `/admin/dashboard` |
 |         | `/admin/products`, `/admin/products/create`, `/admin/products/[slug]/edit` |
 |         | `/admin/news`, `/admin/news/create`, `/admin/news/[slug]/edit` |
+|         | `/admin/certificates`, `/admin/certificates/create`, `/admin/certificates/[id]/edit` |
 |         | `/admin/content?section=home|flavours|about|about-us|news|contacts|navigation|seo` |
 |         | `/admin/users`, `/admin/users/create`, `/admin/users/[id]`, `/admin/users/[id]/edit` |
 |         | `/admin/settings?tab=general|profile|security` |

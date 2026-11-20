@@ -5,7 +5,7 @@ export const mockNews: NewsArticle[] = [
     slug: "winter-serving-ideas",
     status: "draft",
     publishedAt: "2026-10-20",
-    image: "/images/brand/citrus-mint.jpg",
+    images: ["/images/brand/citrus-mint.jpg"],
     title: {
       ru: "JASMÍN зимой: идеи подачи",
       tk: "JASMÍN gyşda: hödürlemegiň usullary",
@@ -35,7 +35,7 @@ export const mockNews: NewsArticle[] = [
     slug: "second-bottling-line",
     status: "published",
     publishedAt: "2026-11-04",
-    image: "/images/factory/bottling-line.jpg",
+    images: ["/images/factory/bottling-line.jpg", "/images/factory/complex.jpg", "/images/factory/warehouse.jpg"],
     title: {
       ru: "Вторая линия розлива увеличила мощность завода",
       tk: "Ikinji guýujy liniýa zawodyň kuwwatyny artdyrdy",
@@ -68,7 +68,7 @@ export const mockNews: NewsArticle[] = [
     slug: "quality-lab-expansion",
     status: "published",
     publishedAt: "2026-10-29",
-    image: "/images/factory/laboratory.jpg",
+    images: ["/images/factory/laboratory.jpg", "/images/factory/bottling-line.jpg"],
     title: {
       ru: "Лаборатория контроля качества расширила программу испытаний",
       tk: "Hil gözegçiligi barlaghanasy synag maksatnamasyny giňeltdi",
@@ -101,7 +101,7 @@ export const mockNews: NewsArticle[] = [
     slug: "food-expo-ashgabat",
     status: "published",
     publishedAt: "2026-10-16",
-    image: "/images/brand/hero.jpg",
+    images: ["/images/brand/hero.jpg", "/images/brand/refresh.jpg", "/images/brand/citrus-mint.jpg", "/images/products/peach.jpg"],
     title: {
       ru: "JASMÍN представили на продовольственной выставке в Ашхабаде",
       tk: "JASMÍN Aşgabatdaky azyk önümleriniň sergisinde görkezildi",
@@ -134,7 +134,7 @@ export const mockNews: NewsArticle[] = [
     slug: "new-distribution-warehouse",
     status: "published",
     publishedAt: "2026-10-08",
-    image: "/images/factory/warehouse.jpg",
+    images: ["/images/factory/warehouse.jpg"],
     title: {
       ru: "Новый склад ускорил поставки во все велаяты",
       tk: "Täze ammar ähli welaýatlara eltip bermegi çaltlandyrdy",
@@ -167,7 +167,7 @@ export const mockNews: NewsArticle[] = [
     slug: "factory-open-day",
     status: "published",
     publishedAt: "2026-09-30",
-    image: "/images/factory/complex.jpg",
+    images: ["/images/factory/complex.jpg", "/images/factory/bottling-line.jpg", "/images/factory/laboratory.jpg", "/images/factory/warehouse.jpg", "/images/brand/hero.jpg"],
     title: {
       ru: "День открытых дверей на заводе Mizemez Lezzet",
       tk: "Mizemez Lezzet zawodynda açyk gapylar güni",
@@ -200,7 +200,7 @@ export const mockNews: NewsArticle[] = [
     slug: "setdaly-launch",
     status: "published",
     publishedAt: "2026-09-15",
-    image: "/images/products/peach.jpg",
+    images: ["/images/products/peach.jpg", "/images/brand/refresh.jpg", "/images/products/gara-lemon.jpg"],
     title: { ru: "Новый вкус: Şetdaly", tk: "Täze tagam: Şetdaly", en: "New flavour: Şetdaly" },
     excerpt: {
       ru: "Встречайте персиковый холодный чай — новинку в линейке JASMÍN.",
@@ -226,7 +226,7 @@ export const mockNews: NewsArticle[] = [
     slug: "summer-in-every-sip",
     status: "published",
     publishedAt: "2026-08-22",
-    image: "/images/brand/refresh.jpg",
+    images: ["/images/brand/refresh.jpg"],
     title: { ru: "Лето в каждом глотке", tk: "Her owurtda tomus", en: "Summer in every sip" },
     excerpt: {
       ru: "Как лёд, цитрус и правильная подача делают JASMÍN по-настоящему освежающим.",
@@ -252,7 +252,7 @@ export const mockNews: NewsArticle[] = [
     slug: "art-of-iced-tea",
     status: "published",
     publishedAt: "2026-07-10",
-    image: "/images/brand/citrus-mint.jpg",
+    images: ["/images/brand/citrus-mint.jpg"],
     title: { ru: "Искусство холодного чая", tk: "Sowuk çaýyň sungaty", en: "The art of iced tea" },
     excerpt: {
       ru: "От чайного листа до бутылки — путь, который сохраняет аромат.",
@@ -278,7 +278,7 @@ export const mockNews: NewsArticle[] = [
     slug: "pomegranate-taste-and-benefits",
     status: "published",
     publishedAt: "2026-06-03",
-    image: "/images/products/pomegranate.jpg",
+    images: ["/images/products/pomegranate.jpg"],
     title: { ru: "Гранат: польза и вкус", tk: "Nar: peýdasy we tagamy", en: "Pomegranate: taste and benefits" },
     excerpt: {
       ru: "Почему гранатовый вкус стал одним из самых любимых в линейке.",
