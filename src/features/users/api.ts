@@ -1,13 +1,6 @@
 /**
- * Users API — MOCK implementation.
- *
- * Every function has the signature the real REST client will have. To connect
- * the backend, replace each body with an `apiClient` call, e.g.
- *
- *   list: (params) => apiClient<Paginated<User>>("/users", { params: toQuery(params) }),
- *   get:  (id) => apiClient<User>(`/users/${id}`),
- *
- * Hooks and pages keep working unchanged.
+ * Users API — MOCK implementation. The signatures stay when the bodies move to
+ * the database, so hooks and pages keep working unchanged.
  */
 import { mockResponse, queryCollection, simulateLatency } from "@/lib/mock";
 import type { ListParams, Paginated } from "@/lib/types";

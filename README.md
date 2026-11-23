@@ -1,6 +1,6 @@
-# Mizemez Lezzet · JASMÍN — Frontend
+# Mizemez Lezzet · JASMÍN
 
-Production-quality **UI-only** frontend for the JASMÍN iced-tea brand by Mizemez Lezzet: a trilingual (RU / TK / EN) public site, a staff sign-in screen and an admin that works as the site's content panel (products, news, site texts). There's no backend yet. Every screen runs on centralized mock data through a thin API layer, so a real REST backend (e.g. Nest.js + PostgreSQL) can be connected later without rewriting pages.
+Website and admin for the JASMÍN iced-tea brand by Mizemez Lezzet: a trilingual (RU / TK / EN) public site, a sign-in screen and an admin that works as the site's content panel. Next.js is the backend too: server code talks to PostgreSQL through Drizzle ORM. The database schema and scripts are in place; the screens still read centralized mock data through a thin API layer and move to the database feature by feature.
 
 ## Stack
 
@@ -9,18 +9,35 @@ Production-quality **UI-only** frontend for the JASMÍN iced-tea brand by Mizeme
 - **shadcn/ui** (new-york style, on its required `radix-ui` primitives) · **lucide-react** icons
 - **React Hook Form** + **Zod** for forms and validation
 - **Sonner** for toasts
+- **PostgreSQL** + **Drizzle ORM** (`pg` driver)
 - ESLint (`eslint-config-next`)
 
 ## Getting started
 
-Requires **Node.js 24** (see `.nvmrc`).
+Requires **Node.js 24** (see `.nvmrc`) and **PostgreSQL** (16 or newer).
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
-npm run lint
+npm run db:create-local   # once: creates the "jasmine" role + database, writes DATABASE_URL to .env.local
+npm run db:setup          # creates the tables and loads demo content + the admin account
+npm run dev               # http://localhost:3000
 ```
+
+`db:create-local` asks for the password of your local `postgres` superuser (psql prompts for it; the script never sees it).
+
+### Database scripts
+
+| Script | What it does |
+| --- | --- |
+| `npm run db:push` | Creates or updates the tables to match `src/server/db/schema.ts` |
+| `npm run db:seed` | Loads the demo content and the `mizemez` admin into an empty database. Local databases only |
+| `npm run db:setup` | `db:push` + `db:seed` |
+| `npm run db:reset` | Drops everything and recreates the tables. Local databases only |
+| `npm run db:studio` | Opens Drizzle Studio to browse the data |
+
+Schema changes: edit `src/server/db/schema.ts`, then `npm run db:push`. There are no migration files yet on purpose: the schema is still changing. The initial migration is generated once, before the first production deploy, and from then on every change ships as a reviewed migration.
+
+The seed also creates the admin account **`mizemez`**. It has no password until authentication is added, so nobody can sign in with it yet.
 
 > **The admin is closed until authentication exists:** `/admin` works only under `npm run dev`. Its pages are named `page.dev.tsx`, so `next build` leaves them out and production answers 404. A plain `page.tsx` or `route.ts` under `src/app/admin` fails the build. `/login` refuses every sign-in.
 
@@ -71,9 +88,10 @@ src/
 │   catalog/ · news/          # Shared by the public site and the admin (Products, News)
 │   content/                  # Site-content editor over the i18n dictionaries
 │   distributors/ · contact/  # Public site only
+├── server/db/                # ★ Drizzle schema (schema.ts) and the server-only client (index.ts)
 ├── i18n/                     # ★ Locale config + RU / TK dictionaries (all public copy)
 ├── hooks/                    # Generic hooks (async data, table state, media query, theme…)
-├── lib/                      # utils (cn), formatters, constants, api-client, mock helpers,
+├── lib/                      # utils (cn), formatters, constants, mock helpers,
 │                             #   seo.ts (metadata + JSON-LD builders), fonts.ts
 └── config/
     ├── navigation.ts         # ★ Admin sidebar/breadcrumb config with permission keys
@@ -143,12 +161,12 @@ Drafts never reach the public site: `getFlavors()` and `getNewsArticles()` retur
 Page (app/…/page.tsx)  →  Feature view (features/x/components)
                        →  Feature hook (features/x/hooks.ts)
                        →  Feature API (features/x/api.ts)  →  mockData.ts   ← today
-                                                           →  REST API      ← later
+                                                           →  PostgreSQL    ← next (src/server/db)
 ```
 
 - `api.ts` functions already have their final signatures (`list(params)`, `get(id)`, `create(values)`, `update(id, values)`, `remove(id)`) and return promises with simulated latency, so loading, empty and error states are real.
 - Create, edit and delete operate on an **in-memory copy** of the mock data. Changes show up while navigating and reset on reload.
-- To connect the backend, replace the body of each API function with `apiClient(...)` from `src/lib/api-client.ts` and set `NEXT_PUBLIC_API_URL` (see `.env.example`). Hooks, views and pages don't change.
+- To move a feature to the database, replace the body of its API functions with Drizzle queries through `db` from `src/server/db` (server only). Hooks, views and pages don't change.
 - `hooks/use-async-data.ts` is a minimal fetching hook. Swapping it for TanStack Query later only touches `features/*/hooks.ts`.
 - `config/navigation.ts` items carry `permission` keys. `filterNavigation(groups, can)` is where role-based access plugs in.
 
