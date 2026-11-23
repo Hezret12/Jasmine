@@ -1,6 +1,6 @@
 # Mizemez Lezzet · JASMÍN — Frontend
 
-Production-quality **UI-only** frontend for the JASMÍN iced-tea brand by Mizemez Lezzet: a bilingual (RU / TK) public site, authentication screens and an admin that works as the site's content panel (products, news, site texts). There's no backend yet. Every screen runs on centralized mock data through a thin API layer, so a real REST backend (e.g. Nest.js + PostgreSQL) can be connected later without rewriting pages.
+Production-quality **UI-only** frontend for the JASMÍN iced-tea brand by Mizemez Lezzet: a trilingual (RU / TK / EN) public site, a staff sign-in screen and an admin that works as the site's content panel (products, news, site texts). There's no backend yet. Every screen runs on centralized mock data through a thin API layer, so a real REST backend (e.g. Nest.js + PostgreSQL) can be connected later without rewriting pages.
 
 ## Stack
 
@@ -8,10 +8,12 @@ Production-quality **UI-only** frontend for the JASMÍN iced-tea brand by Mizeme
 - **Tailwind CSS v4** with CSS-variable design tokens
 - **shadcn/ui** (new-york style, on its required `radix-ui` primitives) · **lucide-react** icons
 - **React Hook Form** + **Zod** for forms and validation
-- **Recharts** for charts · **Sonner** for toasts
+- **Sonner** for toasts
 - ESLint (`eslint-config-next`)
 
 ## Getting started
+
+Requires **Node.js 24** (see `.nvmrc`).
 
 ```bash
 npm install
@@ -20,7 +22,7 @@ npm run build    # production build
 npm run lint
 ```
 
-**Demo login:** `admin@mizemez.com` / `Password123`. Any other combination shows the error state.
+> **The admin is closed until authentication exists:** `/admin` works only under `npm run dev`. Its pages are named `page.dev.tsx`, so `next build` leaves them out and production answers 404. A plain `page.tsx` or `route.ts` under `src/app/admin` fails the build. `/login` refuses every sign-in.
 
 ## Routes
 
@@ -28,14 +30,14 @@ npm run lint
 | ------- | ------------------------------------------------------------------ |
 | Site    | `/` → `/ru`; `/{ru,tk}`, `/{ru,tk}/catalog`, `/about`, `/about-us`, `/news`, `/news/[slug]`, `/contacts` |
 | SEO     | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`             |
-| Auth    | `/login`, `/forgot-password`                                       |
+| Auth    | `/login`                                                           |
 | Admin   | `/admin/dashboard` |
 |         | `/admin/products`, `/admin/products/create`, `/admin/products/[slug]/edit` |
 |         | `/admin/news`, `/admin/news/create`, `/admin/news/[slug]/edit` |
 |         | `/admin/certificates`, `/admin/certificates/create`, `/admin/certificates/[id]/edit` |
-|         | `/admin/content?section=home|flavours|about|about-us|news|contacts|navigation|seo` |
-|         | `/admin/users`, `/admin/users/create`, `/admin/users/[id]`, `/admin/users/[id]/edit` |
-|         | `/admin/settings?tab=general|profile|security` |
+|         | `/admin/content?section=home|about-us|seo` |
+|         | `/admin/users`, `/admin/users/create`, `/admin/users/[id]/edit` |
+|         | `/admin/settings` |
 
 ## Project structure
 
@@ -65,7 +67,7 @@ src/
 │       ├── constants.ts      # Options, labels, status → badge mapping
 │       ├── types.ts
 │       └── mockData.ts
-│   (auth, dashboard, settings follow the same shape)
+│   (auth, dashboard follow the same shape; settings is a read-only view)
 │   catalog/ · news/          # Shared by the public site and the admin (Products, News)
 │   content/                  # Site-content editor over the i18n dictionaries
 │   distributors/ · contact/  # Public site only
@@ -101,7 +103,7 @@ Components use semantic utilities only (`bg-primary`, `text-muted-foreground`, `
 
 ### Dark mode
 
-Full dark palette under `.dark`. The toggle (admin header, site header, auth screens and **Settings → General → Appearance**) switches themes with a **circular reveal** via the View Transitions API, growing from the clicked button. It falls back to an instant switch when the API is unsupported or the user prefers reduced motion. An inline script applies the saved theme (or the OS preference) before first paint, so there's no flash.
+Full dark palette under `.dark`. The toggle (admin header, site header, sign-in screen) switches themes with a **circular reveal** via the View Transitions API, growing from the clicked button. It falls back to an instant switch when the API is unsupported or the user prefers reduced motion. An inline script applies the saved theme (or the OS preference) before first paint, so there's no flash.
 
 ## Languages & SEO
 
@@ -127,8 +129,9 @@ The admin only manages what the public site shows — there is no ordering, pric
 | --- | --- | --- |
 | **Products** | Catalog flavours: name, category, photo, accent colour, texts in RU / TK, draft or published | `features/catalog` |
 | **News** | Articles in RU / TK with cover, date, URL, draft or published | `features/news` |
-| **Site content** | Every text on the site, RU and TK side by side, grouped by page | `src/i18n/dictionaries` via `features/content` |
-| **Users** | Team accounts with Admin / Editor / Viewer roles | `features/users` |
+| **Site content** | Marketing copy of the home and About pages, plus SEO, in three languages. Interface labels stay in code | `src/i18n/dictionaries` via `features/content` |
+| **Users** | Team accounts with Admin / Editor roles | `features/users` |
+| **Settings** | Contact details, read-only until the database is connected | `config/site.ts`, dictionaries |
 
 Drafts never reach the public site: `getFlavors()` and `getNewsArticles()` return published items only.
 

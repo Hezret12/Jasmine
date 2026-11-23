@@ -1,12 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { AlertCircleIcon, InfoIcon } from "lucide-react";
+import { AlertCircleIcon } from "lucide-react";
 
 import type { Dictionary } from "@/i18n";
 import { PasswordInput } from "@/components/shared/PasswordInput";
@@ -16,19 +15,14 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { AuthError, authApi } from "@/features/auth/api";
-import { DEMO_ACCOUNTS, type AccountRole } from "@/features/auth/mockData";
+import { AuthUnavailableError, authApi } from "@/features/auth/api";
 import { createLoginSchema, type LoginValues } from "@/features/auth/schemas";
 
 interface LoginFormProps {
   labels: Dictionary["auth"];
-  /** Contacts page in the visitor's language. */
-  contactHref: string;
-  /** Website home in the visitor's language — where regular users land after signing in. */
-  homeHref: string;
 }
 
-export function LoginForm({ labels, contactHref, homeHref }: LoginFormProps) {
+export function LoginForm({ labels }: LoginFormProps) {
   const t = labels.login;
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
@@ -44,21 +38,14 @@ export function LoginForm({ labels, contactHref, homeHref }: LoginFormProps) {
   const onSubmit = async (values: LoginValues) => {
     setFormError(null);
     try {
-      const { role } = await authApi.login(values);
+      await authApi.login(values);
       setRedirecting(true);
       toast.success(t.welcome, { description: t.redirecting });
-      router.push(role === "admin" ? "/admin/dashboard" : homeHref);
+      router.push("/admin/dashboard");
     } catch (error) {
-      setFormError(error instanceof AuthError ? t.errorInvalid : t.errorGeneric);
+      setFormError(error instanceof AuthUnavailableError ? t.errorUnavailable : t.errorGeneric);
       form.setFocus("password");
     }
-  };
-
-  const fillDemo = (role: AccountRole) => {
-    const account = DEMO_ACCOUNTS.find((demo) => demo.role === role)!;
-    form.setValue("email", account.email, { shouldValidate: true });
-    form.setValue("password", account.password, { shouldValidate: true });
-    setFormError(null);
   };
 
   const busy = isSubmitting || redirecting;
@@ -106,12 +93,7 @@ export function LoginForm({ labels, contactHref, homeHref }: LoginFormProps) {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <div className="flex items-center justify-between gap-3">
-                  <FormLabel>{t.password}</FormLabel>
-                  <Link href="/forgot-password" className="text-sm font-medium text-primary hover:underline">
-                    {t.forgot}
-                  </Link>
-                </div>
+                <FormLabel>{t.password}</FormLabel>
                 <FormControl>
                   <PasswordInput autoComplete="current-password" placeholder="••••••••" disabled={busy} className="h-11 rounded-xl" {...field} />
                 </FormControl>
@@ -143,36 +125,7 @@ export function LoginForm({ labels, contactHref, homeHref }: LoginFormProps) {
         </form>
       </Form>
 
-      <Alert variant="info" className="rounded-xl">
-        <InfoIcon />
-        <AlertTitle>{t.demoTitle}</AlertTitle>
-        <AlertDescription className="grid gap-2">
-          <ul className="grid w-full gap-1.5">
-            {DEMO_ACCOUNTS.map((account) => (
-              <li key={account.role} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
-                <span className="min-w-0">
-                  <span className="font-semibold text-foreground">{account.role === "admin" ? t.demoAdmin : t.demoUser}</span>
-                  {" · "}
-                  <span className="font-mono text-foreground">{account.email}</span>
-                </span>
-                <Button type="button" variant="link" size="sm" className="h-auto p-0" onClick={() => fillDemo(account.role)}>
-                  {t.demoFill}
-                </Button>
-              </li>
-            ))}
-          </ul>
-          <p>
-            {t.demoPassword}: <span className="font-mono text-foreground">{DEMO_ACCOUNTS[0].password}</span>. {t.demoOther}
-          </p>
-        </AlertDescription>
-      </Alert>
-
-      <p className="border-t border-border pt-5 text-center text-sm text-muted-foreground">
-        {t.needAccess}{" "}
-        <Link href={contactHref} className="font-semibold text-primary hover:underline">
-          {t.contact}
-        </Link>
-      </p>
+      <p className="border-t border-border pt-5 text-center text-sm text-muted-foreground">{t.help}</p>
     </div>
   );
 }

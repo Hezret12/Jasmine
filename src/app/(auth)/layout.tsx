@@ -18,7 +18,7 @@ export const metadata: Metadata = { ...baseMetadata, robots: { index: false, fol
 export const viewport: Viewport = baseViewport;
 
 /**
- * Shell for the sign-in screens, in the visitor's language (resolved by
+ * Shell for the staff sign-in screen, in the visitor's language (resolved by
  * `src/proxy.ts`): the form on a calm card to the left, a brand panel to the
  * right (factory photo under a navy veil, the site's water ribbons). The brand
  * panel stays dark in both themes; it is hidden below `lg`.

@@ -216,7 +216,7 @@ export function ContentEditorView({ sectionId }: { sectionId?: string }) {
     <div className="grid gap-6">
       <PageHeader
         title="Site content"
-        description="Edit every text on the public website, side by side in Russian, Turkmen and English."
+        description="Edit the main website copy and SEO, side by side in Russian, Turkmen and English."
       />
       {error ? (
         <Card>

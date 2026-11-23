@@ -14,7 +14,7 @@ export function UserCreateView() {
   const handleSubmit = async (values: UserFormValues) => {
     try {
       const user = await usersApi.create(values);
-      toast.success("User created", { description: `${user.firstName} ${user.lastName} was added to the workspace.` });
+      toast.success("User created", { description: `${user.firstName} ${user.lastName} was added to the team.` });
       router.push("/admin/users");
     } catch {
       toast.error("Couldn't create user", { description: "Please review the form and try again." });

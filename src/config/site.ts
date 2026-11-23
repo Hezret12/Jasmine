@@ -33,9 +33,6 @@ export const sitePaths = {
 
 export type SitePage = keyof typeof sitePaths;
 
-/** Sign-in screen of the admin panel (not locale-prefixed: the admin is English). */
-export const loginPath = "/login";
-
 /** Header navigation order. Labels come from `dictionary.nav[page]`. */
 export const mainNavigation: SitePage[] = ["home", "catalog", "aboutUs", "news", "careers", "contacts"];
 

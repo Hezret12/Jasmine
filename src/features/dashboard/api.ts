@@ -1,37 +1,34 @@
 /**
- * Dashboard API — MOCK implementation. Later: GET /dashboard/overview
- *
- * Counts are derived from the catalog, news and users APIs, so creating or
- * deleting something in the admin is reflected here straight away.
+ * Dashboard API: everything is derived from the other features' APIs, so it
+ * follows them when they move from mock data to the database.
  */
-import { mockResponse } from "@/lib/mock";
+import { applicationsApi, vacanciesApi } from "@/features/careers/api";
 import { catalogApi } from "@/features/catalog/api";
-import { mockActivity, mockVisits } from "@/features/dashboard/mockData";
-import type { DashboardOverview } from "@/features/dashboard/types";
+import { certificatesApi } from "@/features/certificates/api";
+import type { DashboardOverview, DraftItem } from "@/features/dashboard/types";
 import { newsApi } from "@/features/news/api";
-import { mockUsers } from "@/features/users/mockData";
 
 const EVERYTHING = { page: 1, pageSize: 1000 };
+const NEW_APPLICATIONS_SHOWN = 5;
 
 export const dashboardApi = {
   async getOverview(): Promise<DashboardOverview> {
-    const [products, news] = await Promise.all([catalogApi.list(EVERYTHING), newsApi.list(EVERYTHING)]);
-    const published = <T extends { status: string }>(items: T[]) => items.filter((item) => item.status === "published").length;
-    const publishedProducts = published(products.items);
-    const publishedNews = published(news.items);
+    const [products, news, vacancies, certificates, alerts, applications] = await Promise.all([
+      catalogApi.list({ ...EVERYTHING, filters: { status: "draft", category: "all" } }),
+      newsApi.list({ ...EVERYTHING, filters: { status: "draft" } }),
+      vacanciesApi.list({ ...EVERYTHING, filters: { status: "draft" } }),
+      certificatesApi.list({ ...EVERYTHING, filters: { status: "draft", validity: "all" } }),
+      certificatesApi.alerts(),
+      applicationsApi.list({ page: 1, pageSize: NEW_APPLICATIONS_SHOWN, filters: { status: "new", vacancy: "all" } }),
+    ]);
 
-    return mockResponse(
-      {
-        stats: {
-          publishedProducts,
-          publishedNews,
-          drafts: products.total - publishedProducts + (news.total - publishedNews),
-          teamMembers: mockUsers.length,
-        },
-        visits: mockVisits,
-        activity: mockActivity,
-      },
-      200,
-    );
+    const drafts: DraftItem[] = [
+      ...products.items.map((item) => ({ section: "Product", title: item.name, href: `/admin/products/${item.slug}/edit` })),
+      ...news.items.map((item) => ({ section: "News", title: item.title.ru, href: `/admin/news/${item.slug}/edit` })),
+      ...vacancies.items.map((item) => ({ section: "Vacancy", title: item.title.ru, href: `/admin/vacancies/${item.slug}/edit` })),
+      ...certificates.items.map((item) => ({ section: "Certificate", title: item.code, href: `/admin/certificates/${item.id}/edit` })),
+    ];
+
+    return { newApplications: { items: applications.items, total: applications.total }, drafts, certificates: alerts };
   },
 };

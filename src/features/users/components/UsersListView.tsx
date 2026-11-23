@@ -2,8 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { toast } from "sonner";
-import { DownloadIcon, PlusIcon, SearchXIcon, UsersIcon } from "lucide-react";
+import { PlusIcon, SearchXIcon, UsersIcon } from "lucide-react";
 
 import { useTableState } from "@/hooks/use-table-state";
 import { DataTable } from "@/components/admin/DataTable";
@@ -46,7 +45,7 @@ export function UsersListView() {
     <EmptyState
       icon={UsersIcon}
       title="No users yet"
-      description="Invite your team to get started."
+      description="Add your team to get started."
       action={
         <Button asChild>
           <Link href="/admin/users/create">
@@ -64,24 +63,18 @@ export function UsersListView() {
         title="Users"
         description="Manage the people who can sign in to the admin, their roles and access."
         actions={
-          <>
-            <Button variant="outline" onClick={() => toast.success("Export started", { description: "We'll email you the CSV shortly." })}>
-              <DownloadIcon />
-              Export
-            </Button>
-            <Button asChild>
-              <Link href="/admin/users/create">
-                <PlusIcon />
-                Add user
-              </Link>
-            </Button>
-          </>
+          <Button asChild>
+            <Link href="/admin/users/create">
+              <PlusIcon />
+              Add user
+            </Link>
+          </Button>
         }
       />
 
       <Card className="overflow-hidden">
         <TableToolbar
-          search={<SearchInput value={table.search} onChange={table.setSearch} placeholder="Search name, email or phone…" />}
+          search={<SearchInput value={table.search} onChange={table.setSearch} placeholder="Search name or email…" />}
           filters={
             <>
               <FilterSelect

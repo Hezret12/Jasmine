@@ -12,7 +12,7 @@ export function UserStatusBadge({ status }: { status: UserStatus }) {
 
 export function UserRoleBadge({ role }: { role: UserRole }) {
   return (
-    <Badge variant={role === "viewer" ? "outline" : "brand"}>
+    <Badge variant={role === "admin" ? "brand" : "outline"}>
       {role === "admin" && <ShieldCheckIcon />}
       {getUserRoleLabel(role)}
     </Badge>

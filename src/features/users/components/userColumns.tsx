@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EyeIcon, PencilIcon, Trash2Icon } from "lucide-react";
+import { PencilIcon, Trash2Icon } from "lucide-react";
 
 import { formatDate } from "@/lib/format";
 import type { DataTableColumn } from "@/components/admin/DataTable";
@@ -20,7 +20,7 @@ export function getUserColumns({ onDelete }: Options): DataTableColumn<User>[] {
       mobile: "primary",
       className: "min-w-64",
       cell: (user) => (
-        <Link href={`/admin/users/${user.id}`} className="block rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
+        <Link href={`/admin/users/${user.id}/edit`} className="block rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/40">
           <UserIdentity user={user} />
         </Link>
       ),
@@ -35,14 +35,6 @@ export function getUserColumns({ onDelete }: Options): DataTableColumn<User>[] {
       cell: (user) => <span className="text-muted-foreground">{formatDate(user.createdAt)}</span>,
     },
     {
-      id: "lastActiveAt",
-      header: "Last active",
-      className: "hidden lg:table-cell",
-      cell: (user) => (
-        <span className="text-muted-foreground">{user.lastActiveAt ? formatDate(user.lastActiveAt, "dateTime") : "Never"}</span>
-      ),
-    },
-    {
       id: "actions",
       header: <span className="sr-only">Actions</span>,
       mobile: "actions",
@@ -51,7 +43,6 @@ export function getUserColumns({ onDelete }: Options): DataTableColumn<User>[] {
         <RowActions
           label={`Actions for ${user.firstName} ${user.lastName}`}
           actions={[
-            { label: "View profile", icon: EyeIcon, href: `/admin/users/${user.id}` },
             { label: "Edit", icon: PencilIcon, href: `/admin/users/${user.id}/edit` },
             { label: "Delete", icon: Trash2Icon, destructive: true, separated: true, onSelect: () => onDelete(user) },
           ]}

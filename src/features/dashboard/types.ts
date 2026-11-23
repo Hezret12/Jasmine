@@ -1,22 +1,17 @@
-export type ActivityType = "news" | "product" | "content" | "user";
+import type { VacancyApplication } from "@/features/careers/types";
+import type { Certificate } from "@/features/certificates/types";
 
-export interface ActivityItem {
-  id: string;
-  type: ActivityType;
-  actor: string;
-  message: string;
-  date: string;
+export interface DraftItem {
+  /** Section the draft belongs to, e.g. "News". */
+  section: string;
+  title: string;
+  href: string;
 }
 
 export interface DashboardOverview {
-  /** Live counts of what is currently managed in the admin. */
-  stats: {
-    publishedProducts: number;
-    publishedNews: number;
-    drafts: number;
-    teamMembers: number;
-  };
-  /** Monthly visits to the public site, compared with the same month a year earlier. */
-  visits: { month: string; visits: number; previous: number }[];
-  activity: ActivityItem[];
+  /** Newest applications still waiting for a first look, and how many there are in total. */
+  newApplications: { items: VacancyApplication[]; total: number };
+  drafts: DraftItem[];
+  /** Published certificates that are expired or expire soon. */
+  certificates: { expiring: Certificate[]; expired: Certificate[] };
 }

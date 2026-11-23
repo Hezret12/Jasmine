@@ -51,7 +51,7 @@ export const adminNavigation: NavGroup[] = [
     ],
   },
   {
-    label: "Workspace",
+    label: "Administration",
     items: [
       { title: "Users", href: "/admin/users", icon: UsersIcon, permission: "users.read" },
       { title: "Settings", href: "/admin/settings", icon: SettingsIcon, permission: "settings.manage" },

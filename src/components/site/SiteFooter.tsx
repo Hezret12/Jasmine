@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 
-import { footerCompanyNavigation, loginPath, siteConfig, sitePaths } from "@/config/site";
+import { footerCompanyNavigation, siteConfig, sitePaths } from "@/config/site";
 import { toTelHref } from "@/lib/format";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
@@ -56,11 +56,6 @@ export function SiteFooter({ locale, t, flavors }: SiteFooterProps) {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href={`${loginPath}?lang=${locale}`} className="transition-colors hover:text-primary">
-                {t.nav.login}
-              </Link>
-            </li>
           </FooterColumn>
 
           <FooterColumn title={t.footer.contacts}>

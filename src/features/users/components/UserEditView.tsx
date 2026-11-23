@@ -15,7 +15,7 @@ import { UserForm } from "@/features/users/components/UserForm";
 import { useUser } from "@/features/users/hooks";
 import type { UserFormValues } from "@/features/users/schemas";
 
-export function UserFormSkeleton() {
+function UserFormSkeleton() {
   return (
     <div className="grid gap-6">
       {[0, 1].map((key) => (
@@ -35,7 +35,7 @@ export function UserFormSkeleton() {
   );
 }
 
-export function UserNotFound() {
+function UserNotFound() {
   return (
     <EmptyState
       icon={UserXIcon}
@@ -57,8 +57,8 @@ export function UserEditView({ id }: { id: string }) {
   const handleSubmit = async (values: UserFormValues) => {
     try {
       await usersApi.update(id, values);
-      toast.success("Changes saved", { description: `${values.firstName} ${values.lastName}'s profile was updated.` });
-      router.push(`/admin/users/${id}`);
+      toast.success("Changes saved", { description: `${values.firstName} ${values.lastName} was updated.` });
+      router.push("/admin/users");
     } catch {
       toast.error("Couldn't save changes", { description: "Please try again." });
     }
@@ -67,8 +67,8 @@ export function UserEditView({ id }: { id: string }) {
   return (
     <div className="mx-auto grid w-full max-w-3xl gap-6">
       <PageHeader
-        backHref={`/admin/users/${id}`}
-        backLabel="User profile"
+        backHref="/admin/users"
+        backLabel="Users"
         title="Edit user"
         description={user ? `Update ${user.firstName} ${user.lastName}'s details and access.` : "Update details and access."}
       />
@@ -85,13 +85,11 @@ export function UserEditView({ id }: { id: string }) {
             firstName: user.firstName,
             lastName: user.lastName,
             email: user.email,
-            phone: user.phone,
             role: user.role,
             status: user.status,
-            requirePasswordChange: false,
           }}
           onSubmit={handleSubmit}
-          onCancel={() => router.push(`/admin/users/${id}`)}
+          onCancel={() => router.push("/admin/users")}
         />
       )}
     </div>

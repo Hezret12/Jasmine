@@ -6,7 +6,7 @@ import { ChevronRightIcon } from "lucide-react";
 
 import { segmentLabels } from "@/config/navigation";
 
-/** Builds breadcrumbs from the URL. Unknown segments (ids) are shown as "Details". */
+/** Builds breadcrumbs from the URL. Unknown segments (ids) are shown as "Details", without a link. */
 export function Breadcrumbs() {
   const pathname = usePathname();
   const segments = pathname.split("/").filter(Boolean).slice(1); // drop "admin"
@@ -14,6 +14,7 @@ export function Breadcrumbs() {
   const crumbs = segments.map((segment, index) => ({
     href: `/admin/${segments.slice(0, index + 1).join("/")}`,
     label: segmentLabels[segment] ?? "Details",
+    hasPage: segment in segmentLabels,
   }));
 
   if (crumbs.length === 0) return null;
@@ -30,6 +31,8 @@ export function Breadcrumbs() {
                 <span aria-current="page" className="truncate font-medium">
                   {crumb.label}
                 </span>
+              ) : !crumb.hasPage ? (
+                <span className="truncate text-muted-foreground">{crumb.label}</span>
               ) : (
                 <Link href={crumb.href} className="truncate text-muted-foreground transition-colors hover:text-foreground">
                   {crumb.label}

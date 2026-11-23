@@ -3,15 +3,14 @@
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MenuIcon, UserRoundIcon, XIcon } from "lucide-react";
+import { MenuIcon, XIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { loginPath, mainNavigation, sitePaths } from "@/config/site";
+import { mainNavigation, sitePaths } from "@/config/site";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import { Logo } from "@/components/shared/Logo";
 import { controlGroupClass, LocaleSwitcher, SiteThemeToggle } from "@/components/site/SiteControls";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 function subscribeToScroll(onChange: () => void) {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -65,22 +64,9 @@ export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {/* Three languages do not fit beside the logo on phones; there the switcher lives in the menu. */}
           <LocaleSwitcher locale={locale} label={controls.switchLanguage} className="max-sm:hidden" />
-          {/* Theme toggle + sign-in; on phones both move into the menu so the bar never overflows. */}
+          {/* Theme toggle; on phones it moves into the menu so the bar never overflows. */}
           <div className={cn(controlGroupClass, "max-sm:hidden")}>
             <SiteThemeToggle labels={controls} />
-            <span aria-hidden className="h-4 w-px bg-border" />
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Link
-                  href={`${loginPath}?lang=${locale}`}
-                  aria-label={nav.login}
-                  className="grid size-8 place-items-center rounded-full text-primary transition-colors outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/40"
-                >
-                  <UserRoundIcon aria-hidden className="size-[18px]" />
-                </Link>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">{nav.login}</TooltipContent>
-            </Tooltip>
           </div>
           <button
             type="button"
@@ -122,14 +108,6 @@ export function SiteHeader({ locale, nav, controls }: SiteHeaderProps) {
           />
           <div className="mt-3 flex gap-2 border-t border-border/50 pt-4 sm:hidden">
             <SiteThemeToggle labels={controls} variant="full" />
-            <Link
-              href={`${loginPath}?lang=${locale}`}
-              onClick={() => setMenuOpen(false)}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors outline-none hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/40"
-            >
-              <UserRoundIcon aria-hidden className="size-[18px]" />
-              {nav.login}
-            </Link>
           </div>
         </nav>
       )}

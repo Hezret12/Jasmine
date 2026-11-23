@@ -26,19 +26,16 @@ function toUser(values: UserFormValues, base?: User): User {
     firstName: values.firstName,
     lastName: values.lastName,
     email: values.email,
-    phone: values.phone,
     role: values.role,
     status: values.status,
-    location: base?.location ?? "—",
     createdAt: base?.createdAt ?? new Date().toISOString(),
-    lastActiveAt: base?.lastActiveAt ?? null,
   };
 }
 
 export const usersApi = {
   async list(params: ListParams<UserFilters>): Promise<Paginated<User>> {
     const withName = users.map((user) => ({ ...user, name: `${user.firstName} ${user.lastName}` }));
-    const result = queryCollection(withName, params, { searchFields: ["name", "email", "phone"] });
+    const result = queryCollection(withName, params, { searchFields: ["name", "email"] });
     return mockResponse(result);
   },
 

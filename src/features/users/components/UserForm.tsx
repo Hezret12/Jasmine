@@ -7,7 +7,6 @@ import { FormActions } from "@/components/shared/FormActions";
 import { FormSection } from "@/components/shared/FormSection";
 import { PasswordInput } from "@/components/shared/PasswordInput";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -19,11 +18,9 @@ const EMPTY_VALUES: Partial<UserFormValues> = {
   firstName: "",
   lastName: "",
   email: "",
-  phone: "",
   status: "active",
   password: "",
   confirmPassword: "",
-  requirePasswordChange: true,
 };
 
 interface UserFormProps {
@@ -47,7 +44,7 @@ export function UserForm({ mode, defaultValues, onSubmit, onCancel }: UserFormPr
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="grid gap-6">
-        <FormSection title="Personal information" description="Basic details used across the workspace.">
+        <FormSection title="Personal information" description="Name and the email used to sign in.">
           <div className="grid gap-5 sm:grid-cols-2">
             <FormField
               control={form.control}
@@ -83,19 +80,6 @@ export function UserForm({ mode, defaultValues, onSubmit, onCancel }: UserFormPr
                   <FormLabel>Email</FormLabel>
                   <FormControl>
                     <Input type="email" autoComplete="email" placeholder="jane@company.com" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="phone"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel optional>Phone</FormLabel>
-                  <FormControl>
-                    <Input type="tel" autoComplete="tel" placeholder="+1 (555) 000-0000" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -195,21 +179,6 @@ export function UserForm({ mode, defaultValues, onSubmit, onCancel }: UserFormPr
               )}
             />
           </div>
-          <FormField
-            control={form.control}
-            name="requirePasswordChange"
-            render={({ field }) => (
-              <FormItem className="flex items-start gap-3">
-                <FormControl>
-                  <Checkbox checked={field.value} onCheckedChange={(checked) => field.onChange(checked === true)} />
-                </FormControl>
-                <div className="grid gap-1">
-                  <FormLabel className="font-normal">Require password change at next sign-in</FormLabel>
-                  <FormDescription>Recommended when you set a password on someone&apos;s behalf.</FormDescription>
-                </div>
-              </FormItem>
-            )}
-          />
         </FormSection>
 
         <FormActions>

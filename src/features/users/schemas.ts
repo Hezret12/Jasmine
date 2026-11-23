@@ -14,15 +14,10 @@ export function createUserFormSchema(mode: "create" | "edit") {
       firstName: z.string().trim().min(1, "First name is required").max(50, "Keep it under 50 characters"),
       lastName: z.string().trim().min(1, "Last name is required").max(50, "Keep it under 50 characters"),
       email: z.string().trim().min(1, "Email is required").pipe(z.email("Enter a valid email address")),
-      phone: z
-        .string()
-        .trim()
-        .regex(/^$|^[+\d\s().-]{7,20}$/, "Enter a valid phone number"),
       role: z.enum(USER_ROLES, { error: "Select a role" }),
       status: z.enum(USER_STATUSES, { error: "Select a status" }),
       password: z.string(),
       confirmPassword: z.string(),
-      requirePasswordChange: z.boolean(),
     })
     .superRefine((data, ctx) => {
       const settingPassword = mode === "create" || data.password.length > 0;

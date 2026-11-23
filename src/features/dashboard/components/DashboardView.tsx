@@ -1,45 +1,25 @@
 "use client";
 
-import Link from "next/link";
-import { FileClockIcon, NewspaperIcon, PackageIcon, PenLineIcon, PlusIcon, UsersIcon } from "lucide-react";
+import { AwardIcon, FileClockIcon, InboxIcon } from "lucide-react";
 
-import { formatNumber } from "@/lib/format";
+import { formatDate, formatNumber } from "@/lib/format";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { StatCard, StatCardSkeleton } from "@/components/admin/StatCard";
 import { ErrorState } from "@/components/shared/ErrorState";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { currentUser } from "@/features/auth/mockData";
-import { ChartCardSkeleton, VisitsChart } from "@/features/dashboard/components/VisitsChart";
-import { CatalogOverview, LatestNews, QuickActions, RecentActivity } from "@/features/dashboard/components/widgets";
+import { GENERAL_APPLICATION_LABEL } from "@/features/careers/components/applicationColumns";
+import { CertificateValidityBadge } from "@/features/certificates/components/CertificateValidityBadge";
+import { certificateEditHref } from "@/features/certificates/components/certificateColumns";
+import { AttentionList } from "@/features/dashboard/components/widgets";
 import { useDashboardOverview } from "@/features/dashboard/hooks";
 
 export function DashboardView() {
-  const { data, isLoading, error, refetch } = useDashboardOverview();
-  const showSkeleton = isLoading && !data;
+  const { data, error, refetch } = useDashboardOverview();
+  const certificates = data && [...data.certificates.expired, ...data.certificates.expiring];
 
   return (
     <div className="grid gap-6">
-      <PageHeader
-        title={`Welcome back, ${currentUser.name.split(" ")[0]}`}
-        description="Everything that is live on the JASMÍN website, at a glance."
-        actions={
-          <>
-            <Button asChild variant="outline">
-              <Link href="/admin/products/create">
-                <PlusIcon />
-                Add product
-              </Link>
-            </Button>
-            <Button asChild>
-              <Link href="/admin/news/create">
-                <PenLineIcon />
-                New article
-              </Link>
-            </Button>
-          </>
-        }
-      />
+      <PageHeader title="Dashboard" description="What needs your attention on the JASMÍN website." />
 
       {error ? (
         <Card>
@@ -47,30 +27,52 @@ export function DashboardView() {
         </Card>
       ) : (
         <>
-          <section aria-label="Content overview" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {showSkeleton || !data ? (
-              [0, 1, 2, 3].map((key) => <StatCardSkeleton key={key} />)
+          <section aria-label="Needs attention" className="grid gap-4 sm:grid-cols-3">
+            {!data || !certificates ? (
+              [0, 1, 2].map((key) => <StatCardSkeleton key={key} />)
             ) : (
               <>
-                <StatCard label="Products in catalog" icon={PackageIcon} value={formatNumber(data.stats.publishedProducts)} />
-                <StatCard label="Published news" icon={NewspaperIcon} value={formatNumber(data.stats.publishedNews)} />
-                <StatCard label="Drafts" icon={FileClockIcon} value={formatNumber(data.stats.drafts)} />
-                <StatCard label="Team members" icon={UsersIcon} value={formatNumber(data.stats.teamMembers)} />
+                <StatCard label="New applications" icon={InboxIcon} value={formatNumber(data.newApplications.total)} />
+                <StatCard label="Drafts" icon={FileClockIcon} value={formatNumber(data.drafts.length)} />
+                <StatCard label="Certificates to renew" icon={AwardIcon} value={formatNumber(certificates.length)} />
               </>
             )}
           </section>
 
-          <div className="grid gap-6 xl:grid-cols-3">
-            {showSkeleton || !data ? <ChartCardSkeleton className="xl:col-span-2" /> : <VisitsChart data={data.visits} className="xl:col-span-2" />}
-            <QuickActions />
+          <div className="grid items-start gap-6 xl:grid-cols-2">
+            <AttentionList
+              title="New applications"
+              description="Candidates waiting for a first look"
+              emptyText="No new applications."
+              viewAllHref="/admin/applications"
+              items={data?.newApplications.items.map((application) => ({
+                id: application.id,
+                href: "/admin/applications",
+                title: application.name,
+                detail: `${application.vacancyTitle ?? GENERAL_APPLICATION_LABEL} · ${formatDate(application.createdAt, "dateTime")}`,
+              }))}
+            />
+            <AttentionList
+              title="Certificates to renew"
+              description="Expired certificates are hidden from the site"
+              emptyText="Every published certificate is valid."
+              viewAllHref="/admin/certificates"
+              items={certificates?.map((certificate) => ({
+                id: certificate.id,
+                href: certificateEditHref(certificate),
+                title: certificate.code,
+                detail: certificate.name.ru,
+                badge: <CertificateValidityBadge certificate={certificate} />,
+              }))}
+            />
+            <AttentionList
+              className="xl:col-span-2"
+              title="Drafts"
+              description="Not visible on the site until published"
+              emptyText="No drafts."
+              items={data?.drafts.map((draft) => ({ id: draft.href, href: draft.href, title: draft.title, detail: draft.section }))}
+            />
           </div>
-
-          <div className="grid gap-6 xl:grid-cols-3">
-            <LatestNews className="xl:col-span-2" />
-            <RecentActivity items={data?.activity} isLoading={showSkeleton} />
-          </div>
-
-          <CatalogOverview />
         </>
       )}
     </div>

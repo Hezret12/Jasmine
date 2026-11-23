@@ -1,44 +1,43 @@
-"use client";
+import { InfoIcon } from "lucide-react";
 
-import { usePathname, useRouter } from "next/navigation";
-import { LockIcon, SlidersHorizontalIcon, UserIcon } from "lucide-react";
-
+import { siteConfig } from "@/config/site";
+import { localeConfig, locales } from "@/i18n/config";
+import { getDictionary } from "@/i18n";
 import { PageHeader } from "@/components/admin/PageHeader";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { SettingsTab } from "@/features/settings/constants";
-import { GeneralSettings } from "@/features/settings/components/GeneralSettings";
-import { ProfileSettings } from "@/features/settings/components/ProfileSettings";
-import { SecuritySettings } from "@/features/settings/components/SecuritySettings";
+import { FormSection } from "@/components/shared/FormSection";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-const SETTINGS_TABS: { value: SettingsTab; label: string; icon: React.ElementType; content: React.ComponentType }[] = [
-  { value: "general", label: "General", icon: SlidersHorizontalIcon, content: GeneralSettings },
-  { value: "profile", label: "Profile", icon: UserIcon, content: ProfileSettings },
-  { value: "security", label: "Security", icon: LockIcon, content: SecuritySettings },
-];
+function Detail({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="grid gap-1">
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className="text-sm font-medium break-words">{value}</dd>
+    </div>
+  );
+}
 
-export function SettingsView({ tab }: { tab: SettingsTab }) {
-  const router = useRouter();
-  const pathname = usePathname();
+/** Company contact details exactly as the site shows them. A server component, so the dictionaries stay out of the browser. */
+export function SettingsView() {
+  const { email, phone, factoryPhone } = siteConfig.contact;
 
   return (
-    <div className="grid gap-6">
-      <PageHeader title="Settings" description="Manage the workspace, your profile and account security." />
-      {/* The active tab lives in the URL (?tab=) so it can be linked to and survives reloads. */}
-      <Tabs value={tab} onValueChange={(value) => router.replace(`${pathname}?tab=${value}`, { scroll: false })} className="gap-6">
-        <TabsList variant="underline">
-          {SETTINGS_TABS.map(({ value, label, icon: Icon }) => (
-            <TabsTrigger key={value} value={value}>
-              <Icon />
-              {label}
-            </TabsTrigger>
+    <div className="mx-auto grid w-full max-w-3xl gap-6">
+      <PageHeader title="Settings" description="Contact details shown on the website." />
+      <Alert variant="info">
+        <InfoIcon />
+        <AlertTitle>Read-only for now</AlertTitle>
+        <AlertDescription>These details become editable here once the database is connected.</AlertDescription>
+      </Alert>
+      <FormSection title="Contacts" description="Used in the footer, on the Contacts page and in search results.">
+        <dl className="grid gap-5 sm:grid-cols-2">
+          <Detail label="Email" value={email} />
+          <Detail label="Phone" value={phone} />
+          <Detail label="Factory phone" value={factoryPhone} />
+          {locales.map((locale) => (
+            <Detail key={locale} label={`Address · ${localeConfig[locale].name}`} value={getDictionary(locale).contacts.address} />
           ))}
-        </TabsList>
-        {SETTINGS_TABS.map(({ value, content: Content }) => (
-          <TabsContent key={value} value={value} className="max-w-4xl">
-            <Content />
-          </TabsContent>
-        ))}
-      </Tabs>
+        </dl>
+      </FormSection>
     </div>
   );
 }

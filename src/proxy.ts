@@ -25,7 +25,7 @@ const valid = (value: string | null | undefined): Locale | null => (value && isL
  * - `/` has no content of its own: send visitors to the home page in their
  *   language (remembered choice first, then the browser). A temporary redirect,
  *   so search engines keep indexing the locale URLs.
- * - The sign-in screens live outside the locale-prefixed site: resolve their
+ * - The sign-in screen lives outside the locale-prefixed site: resolve its
  *   language (`?lang=` → remembered choice → browser), remember an explicit
  *   `?lang=`, and pass the result to the page in a request header.
  */
@@ -50,4 +50,4 @@ export function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/", "/login", "/forgot-password"] };
+export const config = { matcher: ["/", "/login"] };
