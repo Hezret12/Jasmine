@@ -1,11 +1,15 @@
 import { InfoIcon } from "lucide-react";
 
-import { siteConfig } from "@/config/site";
-import { localeConfig, locales } from "@/i18n/config";
-import { getDictionary } from "@/i18n";
+import { contentLocales } from "@/i18n/config";
+import { fmt } from "@/i18n/admin/core";
+import { getAdminI18n } from "@/i18n/admin/server";
+import { getCurrentUser } from "@/server/auth";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { FormSection } from "@/components/shared/FormSection";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { ChangePasswordForm } from "@/features/settings/components/ChangePasswordForm";
+import { ContactsForm } from "@/features/settings/components/ContactsForm";
+import { loadSiteContacts } from "@/features/settings/data";
 
 function Detail({ label, value }: { label: string; value: string }) {
   return (
@@ -16,28 +20,39 @@ function Detail({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** Company contact details exactly as the site shows them. A server component, so the dictionaries stay out of the browser. */
-export function SettingsView() {
-  const { email, phone, factoryPhone } = siteConfig.contact;
+/**
+ * The signed-in user's password, and the company contacts the site shows:
+ * administrators edit them, editors see them read-only.
+ */
+export async function SettingsView() {
+  const [{ t }, user, contacts] = await Promise.all([getAdminI18n(), getCurrentUser(), loadSiteContacts()]);
+  const s = t.settings;
 
   return (
     <div className="mx-auto grid w-full max-w-3xl gap-6">
-      <PageHeader title="Settings" description="Contact details shown on the website." />
-      <Alert variant="info">
-        <InfoIcon />
-        <AlertTitle>Read-only for now</AlertTitle>
-        <AlertDescription>These details become editable here once the database is connected.</AlertDescription>
-      </Alert>
-      <FormSection title="Contacts" description="Used in the footer, on the Contacts page and in search results.">
-        <dl className="grid gap-5 sm:grid-cols-2">
-          <Detail label="Email" value={email} />
-          <Detail label="Phone" value={phone} />
-          <Detail label="Factory phone" value={factoryPhone} />
-          {locales.map((locale) => (
-            <Detail key={locale} label={`Address · ${localeConfig[locale].name}`} value={getDictionary(locale).contacts.address} />
-          ))}
-        </dl>
-      </FormSection>
+      <PageHeader title={s.title} description={s.description} />
+      <ChangePasswordForm />
+      {user?.role === "admin" ? (
+        <ContactsForm contacts={contacts} />
+      ) : (
+        <>
+          <Alert variant="info">
+            <InfoIcon />
+            <AlertTitle>{s.readOnlyTitle}</AlertTitle>
+            <AlertDescription>{s.readOnlyText}</AlertDescription>
+          </Alert>
+          <FormSection title={s.contactsTitle} description={s.contactsText}>
+            <dl className="grid gap-5 sm:grid-cols-2">
+              <Detail label={s.email} value={contacts.email} />
+              <Detail label={s.phone} value={contacts.phone} />
+              <Detail label={s.factoryPhone} value={contacts.factoryPhone} />
+              {contentLocales.map((locale) => (
+                <Detail key={locale} label={fmt(s.address, { language: t.shell.languages[locale] })} value={contacts.address[locale]} />
+              ))}
+            </dl>
+          </FormSection>
+        </>
+      )}
     </div>
   );
 }

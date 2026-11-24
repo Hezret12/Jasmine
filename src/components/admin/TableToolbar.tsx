@@ -1,6 +1,9 @@
+"use client";
+
 import { XIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { useUiStrings } from "@/components/shared/UiStringsProvider";
 import { Button } from "@/components/ui/button";
 
 interface TableToolbarProps {
@@ -14,6 +17,7 @@ interface TableToolbarProps {
 }
 
 export function TableToolbar({ search, filters, hasActiveFilters, onReset, className }: TableToolbarProps) {
+  const ui = useUiStrings();
   return (
     <div className={cn("flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center", className)}>
       <div className="w-full lg:max-w-xs">{search}</div>
@@ -21,7 +25,7 @@ export function TableToolbar({ search, filters, hasActiveFilters, onReset, class
       {hasActiveFilters && onReset && (
         <Button variant="ghost" size="sm" onClick={onReset} className="w-fit text-muted-foreground lg:ml-auto">
           <XIcon />
-          Reset filters
+          {ui.resetFilters}
         </Button>
       )}
     </div>

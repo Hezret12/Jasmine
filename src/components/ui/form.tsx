@@ -19,6 +19,7 @@ import {
 
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
+import { useUiStrings } from "@/components/shared/UiStringsProvider";
 
 const Form = FormProvider;
 
@@ -65,11 +66,16 @@ function useFormField() {
   };
 }
 
+/**
+ * One field: label, control, hint and error stacked from the top. `content-start` keeps
+ * them packed when a neighbouring field in the same row is taller (it has a hint or an
+ * error): otherwise the grid would spread the spare height and push this input down.
+ */
 function FormItem({ className, ...props }: React.ComponentProps<"div">) {
   const id = React.useId();
   return (
     <FormItemContext.Provider value={{ id }}>
-      <div data-slot="form-item" className={cn("grid gap-2", className)} {...props} />
+      <div data-slot="form-item" className={cn("grid content-start gap-2", className)} {...props} />
     </FormItemContext.Provider>
   );
 }
@@ -81,6 +87,7 @@ function FormLabel({
   ...props
 }: React.ComponentProps<typeof LabelPrimitive.Root> & { optional?: boolean }) {
   const { error, formItemId } = useFormField();
+  const ui = useUiStrings();
   return (
     <Label
       data-slot="form-label"
@@ -90,7 +97,7 @@ function FormLabel({
       {...props}
     >
       {children}
-      {optional && <span className="font-normal text-muted-foreground">(optional)</span>}
+      {optional && <span className="font-normal text-muted-foreground">{ui.optional}</span>}
     </Label>
   );
 }

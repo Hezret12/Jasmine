@@ -7,12 +7,11 @@ import { ChevronLeftIcon, ChevronRightIcon, ImagePlusIcon, StarIcon, XIcon } fro
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { newsApi } from "@/features/news/api";
 import {
   NEWS_IMAGE_ACCEPT,
-  NEWS_IMAGE_LIBRARY,
   NEWS_IMAGE_MAX_BYTES,
   NEWS_IMAGE_TYPES,
   NEWS_MAX_IMAGES,
@@ -45,7 +44,7 @@ function TileAction({ label, onClick, children }: { label: string; onClick: () =
 
 /**
  * Article photos: up to `NEWS_MAX_IMAGES`, the first one is the cover. Photos are uploaded
- * from the computer (button or drag-and-drop) or picked from the site's own photos, and can
+ * from the computer (button or drag-and-drop), and can
  * be reordered, promoted to cover or removed.
  */
 export function NewsImagesField({ value, onChange, onBlur, invalid }: NewsImagesFieldProps) {
@@ -53,9 +52,10 @@ export function NewsImagesField({ value, onChange, onBlur, invalid }: NewsImages
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(0);
   const [dragOver, setDragOver] = useState(false);
+  const { t, fmt } = useAdminI18n();
+  const p = t.news.photos;
 
   const slotsLeft = NEWS_MAX_IMAGES - value.length - uploading;
-  const libraryOptions = NEWS_IMAGE_LIBRARY.filter((option) => !value.includes(option.value));
 
   const update = (images: string[]) => {
     onChange(images);
@@ -72,17 +72,17 @@ export function NewsImagesField({ value, onChange, onBlur, invalid }: NewsImages
   async function addFiles(files: File[]) {
     const valid = files.filter((file) => {
       if (!NEWS_IMAGE_TYPES.includes(file.type)) {
-        toast.error(`${file.name}: only JPG, PNG or WebP images`);
+        toast.error(fmt(p.onlyImages, { file: file.name }));
         return false;
       }
       if (file.size > NEWS_IMAGE_MAX_BYTES) {
-        toast.error(`${file.name}: larger than ${MAX_MB} MB`);
+        toast.error(fmt(p.tooLarge, { file: file.name, size: MAX_MB }));
         return false;
       }
       return true;
     });
     if (valid.length > slotsLeft) {
-      toast.warning(`An article can have up to ${NEWS_MAX_IMAGES} photos — ${valid.length - Math.max(slotsLeft, 0)} skipped`);
+      toast.warning(fmt(p.tooMany, { max: NEWS_MAX_IMAGES, skipped: valid.length - Math.max(slotsLeft, 0) }));
     }
     const accepted = valid.slice(0, Math.max(slotsLeft, 0));
     if (accepted.length === 0) return;
@@ -93,7 +93,7 @@ export function NewsImagesField({ value, onChange, onBlur, invalid }: NewsImages
       // Append to the current list: the editor may have reordered or removed photos meanwhile.
       update([...getValues("images"), ...urls].slice(0, NEWS_MAX_IMAGES));
     } catch {
-      toast.error("Could not upload the photos. Try again.");
+      toast.error(p.uploadFailed);
     } finally {
       setUploading((count) => count - accepted.length);
     }
@@ -125,27 +125,27 @@ export function NewsImagesField({ value, onChange, onBlur, invalid }: NewsImages
                 )}
               >
                 {index === 0 && <StarIcon aria-hidden className="size-3 fill-current" />}
-                {index === 0 ? "Cover" : index + 1}
+                {index === 0 ? p.cover : index + 1}
               </span>
               <div className="absolute top-2 right-2 flex gap-1">
                 {index > 0 && (
-                  <TileAction label="Make cover" onClick={() => move(index, 0)}>
+                  <TileAction label={p.makeCover} onClick={() => move(index, 0)}>
                     <StarIcon />
                   </TileAction>
                 )}
-                <TileAction label="Remove photo" onClick={() => update(value.filter((_, i) => i !== index))}>
+                <TileAction label={p.remove} onClick={() => update(value.filter((_, i) => i !== index))}>
                   <XIcon />
                 </TileAction>
               </div>
               {value.length > 1 && (
                 <div className="absolute right-2 bottom-2 flex gap-1">
                   {index > 0 && (
-                    <TileAction label="Move earlier" onClick={() => move(index, index - 1)}>
+                    <TileAction label={p.earlier} onClick={() => move(index, index - 1)}>
                       <ChevronLeftIcon />
                     </TileAction>
                   )}
                   {index < value.length - 1 && (
-                    <TileAction label="Move later" onClick={() => move(index, index + 1)}>
+                    <TileAction label={p.later} onClick={() => move(index, index + 1)}>
                       <ChevronRightIcon />
                     </TileAction>
                   )}
@@ -156,7 +156,7 @@ export function NewsImagesField({ value, onChange, onBlur, invalid }: NewsImages
           {Array.from({ length: uploading }, (_, index) => (
             <li key={`uploading-${index}`} className="grid aspect-[4/3] place-items-center rounded-xl border border-dashed bg-muted/60">
               <Spinner className="text-muted-foreground" />
-              <span className="sr-only">Uploading…</span>
+              <span className="sr-only">{p.uploading}</span>
             </li>
           ))}
         </ul>
@@ -184,10 +184,8 @@ export function NewsImagesField({ value, onChange, onBlur, invalid }: NewsImages
           )}
         >
           <ImagePlusIcon aria-hidden className="size-6 text-primary" />
-          <span className="text-sm font-semibold">Upload photos</span>
-          <span className="text-xs text-muted-foreground">
-            Click or drop files here · JPG, PNG or WebP up to {MAX_MB} MB
-          </span>
+          <span className="text-sm font-semibold">{p.upload}</span>
+          <span className="text-xs text-muted-foreground">{fmt(p.uploadHint, { size: MAX_MB })}</span>
         </button>
       )}
       <input
@@ -202,23 +200,9 @@ export function NewsImagesField({ value, onChange, onBlur, invalid }: NewsImages
         }}
       />
 
-      {slotsLeft > 0 && libraryOptions.length > 0 && (
-        <Select value="" onValueChange={(src) => update([...value, src])}>
-          <SelectTrigger className="w-full" aria-label="Add a photo from the site">
-            <SelectValue placeholder="…or add one of the site's photos" />
-          </SelectTrigger>
-          <SelectContent>
-            {libraryOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      )}
 
       <p className="text-xs text-muted-foreground tabular-nums">
-        {value.length} / {NEWS_MAX_IMAGES} photos · the first one is the cover
+        {fmt(p.count, { count: value.length, max: NEWS_MAX_IMAGES })}
       </p>
     </div>
   );

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon, type LucideIcon } from "lucide-react";
 
-import { siteConfig, sitePaths } from "@/config/site";
+import { sitePaths } from "@/config/site";
 import { toTelHref } from "@/lib/format";
-import { getLocaleContext, type LocaleParams } from "@/i18n";
+import type { LocaleParams } from "@/i18n";
+import { getLocaleContext } from "@/i18n/server";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { ContactForm } from "@/features/contact/components/ContactForm";
-import { getDistributors } from "@/features/distributors/api";
+import { getDistributors } from "@/features/distributors/data";
+import { getSiteContacts } from "@/features/settings/data";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { LocationsSection } from "@/components/site/sections";
@@ -25,8 +27,7 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 
 export default async function ContactsPage({ params }: { params: LocaleParams }) {
   const { locale, t } = await getLocaleContext(params);
-  const distributors = await getDistributors();
-  const { phone, email } = siteConfig.contact;
+  const [distributors, { phone, email }] = await Promise.all([getDistributors(), getSiteContacts()]);
 
   const channels: ContactChannel[] = [
     { icon: MapPinIcon, label: t.contacts.addressLabel, value: t.contacts.address },
@@ -73,7 +74,7 @@ export default async function ContactsPage({ params }: { params: LocaleParams })
 
           <div id="contact-form" style={{ "--i": 1 } as React.CSSProperties} className="reveal scroll-mt-28 rounded-[1.75rem] border border-border bg-card p-7 shadow-card sm:p-8">
             <h2 className="mb-5 text-2xl font-bold tracking-tight">{t.contacts.form.title}</h2>
-            <ContactForm labels={t.contacts.form} />
+            <ContactForm labels={t.contacts.form} locale={locale} />
           </div>
         </div>
       </section>

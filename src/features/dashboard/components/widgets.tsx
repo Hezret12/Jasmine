@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 
 export interface AttentionItem {
   id: string;
@@ -27,6 +28,7 @@ interface AttentionListProps {
 
 /** A dashboard card listing items that wait for an editor, each linking to where it is handled. */
 export function AttentionList({ title, description, emptyText, items, viewAllHref, className }: AttentionListProps) {
+  const { t } = useAdminI18n();
   return (
     <Card className={cn("min-w-0 overflow-hidden", className)}>
       <CardHeader className="border-b">
@@ -36,7 +38,7 @@ export function AttentionList({ title, description, emptyText, items, viewAllHre
           <CardAction>
             <Button asChild variant="ghost" size="sm">
               <Link href={viewAllHref}>
-                View all
+                {t.shell.actions.viewAll}
                 <ArrowRightIcon />
               </Link>
             </Button>

@@ -1,5 +1,8 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import { Spinner } from "@/components/ui/spinner";
+import { useUiStrings } from "@/components/shared/UiStringsProvider";
 
 interface LoadingStateProps {
   label?: string;
@@ -7,7 +10,8 @@ interface LoadingStateProps {
 }
 
 /** Centered spinner for sections or full pages that are loading. */
-export function LoadingState({ label = "Loading…", className }: LoadingStateProps) {
+export function LoadingState({ label, className }: LoadingStateProps) {
+  const ui = useUiStrings();
   return (
     <div
       role="status"
@@ -15,7 +19,7 @@ export function LoadingState({ label = "Loading…", className }: LoadingStatePr
       className={cn("flex min-h-60 flex-col items-center justify-center gap-3 text-sm text-muted-foreground", className)}
     >
       <Spinner className="size-6 text-primary" />
-      <span>{label}</span>
+      <span>{label ?? ui.loading}</span>
     </div>
   );
 }

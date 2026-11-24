@@ -4,9 +4,10 @@ import { ArrowRightIcon, FlaskConicalIcon, GraduationCapIcon, ShieldCheckIcon } 
 
 import { sitePaths } from "@/config/site";
 import { localizePath } from "@/i18n/config";
-import { getLocaleContext, type LocaleParams } from "@/i18n";
+import type { LocaleParams } from "@/i18n";
+import { getLocaleContext } from "@/i18n/server";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import { getVacancies } from "@/features/careers/api";
+import { getVacancies } from "@/features/careers/data";
 import { formatNewsDate } from "@/features/news/utils";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { ApplicationForm } from "@/components/site/ApplicationForm";

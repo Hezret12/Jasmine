@@ -1,32 +1,40 @@
+"use client";
+
 import { ShieldCheckIcon } from "lucide-react";
 
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { UserAvatar } from "@/components/shared/UserAvatar";
 import { Badge } from "@/components/ui/badge";
-import { USER_STATUS_CONFIG, getUserRoleLabel } from "@/features/users/constants";
+import { statusConfig } from "@/features/users/constants";
 import type { User, UserRole, UserStatus } from "@/features/users/types";
 
 export function UserStatusBadge({ status }: { status: UserStatus }) {
-  return <StatusBadge status={status} config={USER_STATUS_CONFIG} />;
+  const { t } = useAdminI18n();
+  return <StatusBadge status={status} config={statusConfig(t.users)} />;
 }
 
 export function UserRoleBadge({ role }: { role: UserRole }) {
+  const { t } = useAdminI18n();
   return (
-    <Badge variant={role === "admin" ? "brand" : "outline"}>
+    <Badge variant={role === "admin" ? "brand" : role === "editor" ? "outline" : "neutral"}>
       {role === "admin" && <ShieldCheckIcon />}
-      {getUserRoleLabel(role)}
+      {t.users.roles[role]}
     </Badge>
   );
 }
 
-export function UserIdentity({ user }: { user: Pick<User, "firstName" | "lastName" | "email"> }) {
-  const name = `${user.firstName} ${user.lastName}`;
+export function UserIdentity({ user }: { user: Pick<User, "name" | "username" | "email"> }) {
+  const { name } = user;
   return (
     <div className="flex min-w-0 items-center gap-3">
       <UserAvatar name={name} className="size-9" />
       <div className="grid min-w-0 leading-tight">
         <span className="truncate font-medium">{name}</span>
-        <span className="truncate text-xs text-muted-foreground">{user.email}</span>
+        <span className="truncate text-xs text-muted-foreground">
+          {user.username ? `@${user.username} · ` : ""}
+          {user.email}
+        </span>
       </div>
     </div>
   );

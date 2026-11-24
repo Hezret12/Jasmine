@@ -29,21 +29,24 @@ export function setAtPath(target: unknown, path: string, value: string) {
   if (last !== undefined && parent && typeof parent === "object") (parent as Record<string, unknown>)[last] = value;
 }
 
-const WORD_OVERRIDES: Record<string, string> = { cta: "Button", alt: "alt text", tk: "TK", ru: "RU", en: "EN" };
+const LANGUAGE_CODES: Record<string, string> = { tk: "TK", ru: "RU", en: "EN" };
 
-/** `stats.0.label` → `Stats 1 · Label`, `ctaCatalog` → `Button catalog`. */
-export function fieldLabel(path: string) {
+/**
+ * `stats.0.label` → `Stats 1 · Label`, `ctaCatalog` → `Button catalog`, each word taken
+ * from `words` (the admin language) when it is there.
+ */
+export function fieldLabel(path: string, words: Readonly<Record<string, string>> = {}) {
   return path
     .split(".")
     .map((segment) => {
       if (/^\d+$/.test(segment)) return String(Number(segment) + 1);
-      const words = segment
+      const text = segment
         .replace(/([a-z])([A-Z])/g, "$1 $2")
         .toLowerCase()
         .split(" ")
-        .map((word) => WORD_OVERRIDES[word] ?? word)
+        .map((word) => LANGUAGE_CODES[word] ?? words[word] ?? word)
         .join(" ");
-      return words.charAt(0).toUpperCase() + words.slice(1);
+      return text.charAt(0).toUpperCase() + text.slice(1);
     })
     .join(" · ")
     .replace(/ · (\d+)/g, " $1");

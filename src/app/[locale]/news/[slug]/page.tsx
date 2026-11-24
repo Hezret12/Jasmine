@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeftIcon, CalendarIcon, ChevronRightIcon, ClockIcon } from "lucide-react";
 
 import { sitePaths } from "@/config/site";
 import { locales, localizePath } from "@/i18n/config";
-import { getLocaleContext } from "@/i18n";
+import { getLocaleContext } from "@/i18n/server";
+import { findSlugRedirect } from "@/server/redirects";
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, newsArticleJsonLd } from "@/lib/seo";
-import { getNewsArticle, getNewsArticles } from "@/features/news/api";
+import { getNewsArticle, getNewsArticles } from "@/features/news/data";
 import { formatNewsDate, readingMinutes } from "@/features/news/utils";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { NewsCard } from "@/components/site/NewsCard";
@@ -17,8 +18,9 @@ import { ShareLinks } from "@/components/site/ShareLinks";
 
 type ArticleParams = Promise<{ locale: string; slug: string }>;
 
-// Every article is known at build time; unknown slugs are a 404.
-export const dynamicParams = false;
+// Published articles are prerendered at build time; ones published later render on
+// first request and are cached like the rest (until the news change in the admin).
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const articles = await getNewsArticles();
@@ -52,8 +54,14 @@ const backLinkClass =
  */
 export default async function NewsArticlePage({ params }: { params: ArticleParams }) {
   const { locale, t } = await getLocaleContext(params);
-  const article = await getNewsArticle((await params).slug);
-  if (!article) notFound();
+  const { slug } = await params;
+  const article = await getNewsArticle(slug);
+  if (!article) {
+    // A renamed article keeps its old links working.
+    const moved = await findSlugRedirect("news", slug);
+    if (moved) permanentRedirect(localizePath(locale, `${sitePaths.news}/${moved}`));
+    notFound();
+  }
 
   const title = article.title[locale];
   const body = article.body[locale];

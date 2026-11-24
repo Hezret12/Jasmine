@@ -2,6 +2,7 @@
 
 import { toast } from "sonner";
 
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { vacanciesApi } from "@/features/careers/api";
 import type { Vacancy } from "@/features/careers/types";
@@ -13,28 +14,24 @@ interface DeleteVacancyDialogProps {
 }
 
 export function DeleteVacancyDialog({ vacancy, onOpenChange, onDeleted }: DeleteVacancyDialogProps) {
+  const { locale, t, rich } = useAdminI18n();
+  const r = t.careers.removeVacancy;
   return (
     <ConfirmDialog
       open={!!vacancy}
       onOpenChange={onOpenChange}
       variant="destructive"
-      title="Delete this vacancy?"
-      description={
-        <>
-          <span className="font-medium text-foreground">{vacancy?.title.ru}</span> will be removed from the site in every
-          language. Applications already received stay in the inbox. This can&apos;t be undone — switch it to draft instead
-          if you only want to close the position.
-        </>
-      }
-      confirmLabel="Delete vacancy"
+      title={r.title}
+      description={rich(r.text, { name: <span className="font-medium text-foreground">{vacancy?.title[locale]}</span> })}
+      confirmLabel={r.confirm}
       onConfirm={async () => {
         if (!vacancy) return;
         try {
           await vacanciesApi.remove(vacancy.slug);
-          toast.success("Vacancy deleted", { description: vacancy.title.ru });
+          toast.success(r.deleted, { description: vacancy.title[locale] });
           onDeleted?.();
         } catch {
-          toast.error("Couldn't delete the vacancy", { description: "Please try again." });
+          toast.error(r.failed, { description: t.shell.toasts.tryAgain });
         }
       }}
     />

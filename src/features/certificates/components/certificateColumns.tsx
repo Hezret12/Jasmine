@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ExternalLinkIcon, FileTextIcon, PencilIcon, Trash2Icon } from "lucide-react";
 
-import { formatDate } from "@/lib/format";
+import type { AdminI18n } from "@/components/admin/AdminI18nProvider";
 import type { DataTableColumn } from "@/components/admin/DataTable";
 import { RowActions } from "@/components/admin/RowActions";
 import { PublishStatusBadge } from "@/components/shared/PublishStatusBadge";
@@ -13,13 +13,16 @@ export const certificateEditHref = (certificate: Pick<Certificate, "id">) => `/a
 
 interface Options {
   onDelete: (certificate: Certificate) => void;
+  i18n: AdminI18n;
 }
 
-export function getCertificateColumns({ onDelete }: Options): DataTableColumn<Certificate>[] {
+export function getCertificateColumns({ onDelete, i18n }: Options): DataTableColumn<Certificate>[] {
+  const { t, fmt, formatDate } = i18n;
+  const c = t.certificates.columns;
   return [
     {
       id: "code",
-      header: "Certificate",
+      header: c.certificate,
       sortable: true,
       mobile: "primary",
       className: "min-w-72",
@@ -38,7 +41,7 @@ export function getCertificateColumns({ onDelete }: Options): DataTableColumn<Ce
     },
     {
       id: "number",
-      header: "Number",
+      header: c.number,
       className: "hidden md:table-cell",
       cell: (certificate) => (
         <span className="grid leading-tight">
@@ -49,7 +52,7 @@ export function getCertificateColumns({ onDelete }: Options): DataTableColumn<Ce
     },
     {
       id: "expiresAt",
-      header: "Valid until",
+      header: c.validUntil,
       sortable: true,
       cell: (certificate) => (
         <span className="flex flex-wrap items-center gap-2">
@@ -61,27 +64,27 @@ export function getCertificateColumns({ onDelete }: Options): DataTableColumn<Ce
     { id: "status", header: "Status", sortable: true, cell: (certificate) => <PublishStatusBadge status={certificate.status} /> },
     {
       id: "file",
-      header: "File",
+      header: c.file,
       className: "hidden xl:table-cell",
       cell: (certificate) => (
         <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
           <FileTextIcon aria-hidden className="size-3.5" />
-          {certificate.file.kind === "pdf" ? "PDF" : "Image"}
+          {certificate.file.kind === "pdf" ? c.pdf : c.image}
         </span>
       ),
     },
     {
       id: "actions",
-      header: <span className="sr-only">Actions</span>,
+      header: <span className="sr-only">{c.actions}</span>,
       mobile: "actions",
       className: "w-12 text-right",
       cell: (certificate) => (
         <RowActions
-          label={`Actions for ${certificate.code} ${certificate.number}`}
+          label={fmt(t.shell.actions.actionsFor, { name: `${certificate.code} ${certificate.number}` })}
           actions={[
-            { label: "Edit", icon: PencilIcon, href: certificateEditHref(certificate) },
-            { label: "Open document", icon: ExternalLinkIcon, onSelect: () => window.open(certificate.file.url, "_blank", "noopener") },
-            { label: "Delete", icon: Trash2Icon, destructive: true, separated: true, onSelect: () => onDelete(certificate) },
+            { label: t.shell.actions.edit, icon: PencilIcon, href: certificateEditHref(certificate) },
+            { label: c.openDocument, icon: ExternalLinkIcon, onSelect: () => window.open(certificate.file.url, "_blank", "noopener") },
+            { label: t.shell.actions.delete, icon: Trash2Icon, destructive: true, separated: true, onSelect: () => onDelete(certificate) },
           ]}
         />
       ),

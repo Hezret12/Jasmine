@@ -1,7 +1,10 @@
+"use client";
+
 import { AlertCircleIcon, RotateCwIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { useUiStrings } from "@/components/shared/UiStringsProvider";
 
 interface ErrorStateProps {
   title?: string;
@@ -12,12 +15,13 @@ interface ErrorStateProps {
 }
 
 export function ErrorState({
-  title = "Something went wrong",
-  description = "We couldn't load this content. Please try again.",
+  title,
+  description,
   onRetry,
   action,
   className,
 }: ErrorStateProps) {
+  const ui = useUiStrings();
   return (
     <div
       role="alert"
@@ -27,15 +31,15 @@ export function ErrorState({
         <AlertCircleIcon className="size-6" />
       </span>
       <div className="grid max-w-sm gap-1">
-        <h3 className="text-h4">{title}</h3>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <h3 className="text-h4">{title ?? ui.errorTitle}</h3>
+        <p className="text-sm text-muted-foreground">{description ?? ui.errorDescription}</p>
       </div>
       {(onRetry || action) && (
         <div className="flex gap-2">
           {onRetry && (
             <Button variant="outline" onClick={onRetry}>
               <RotateCwIcon />
-              Try again
+              {ui.tryAgain}
             </Button>
           )}
           {action}

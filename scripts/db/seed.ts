@@ -2,12 +2,11 @@
  * Local development only: fills an empty database with the demo content the site
  * used to read from `mockData.ts`. Real content is entered in the admin.
  *
- * Also creates the default staff account `mizemez` (role admin). It has no password
- * until authentication is added; sign-in is not possible before that.
+ * Also creates the default administrator `mizemez`, with the password from
+ * SEED_ADMIN_PASSWORD in .env.local.
  *
  * Photos stay in /public; each one gets a `media` row pointing at its URL path.
  */
-import { randomUUID } from "node:crypto";
 import { statSync } from "node:fs";
 import path from "node:path";
 
@@ -17,10 +16,11 @@ import { siteConfig } from "../../src/config/site";
 import { locales, type Localized } from "../../src/i18n/config";
 import { getDictionary } from "../../src/i18n";
 import { mockApplications, mockVacancies } from "../../src/features/careers/mockData";
-import { mockFlavors } from "../../src/features/catalog/mockData";
+import { mockCategories, mockFlavors } from "../../src/features/catalog/mockData";
 import { mockCertificates } from "../../src/features/certificates/mockData";
 import { mockDistributors } from "../../src/features/distributors/mockData";
 import { mockNews } from "../../src/features/news/mockData";
+import { createStaffAccount } from "./accounts";
 import { assertLocalDatabase, connect, run, schema } from "./lib";
 
 type Transaction = Parameters<Parameters<ReturnType<typeof connect>["db"]["transaction"]>[0]>[0];
@@ -65,17 +65,12 @@ run(async () => {
     const [{ products }] = await db.select({ products: count() }).from(schema.product);
     if (products > 0) throw new Error("The database already has content. Run `npm run db:reset` first to start over.");
 
+    const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+    if (!adminPassword) throw new Error("Set SEED_ADMIN_PASSWORD in .env.local (the first password of the admin account).");
+    await createStaffAccount(db, { name: "Mizemez", username: "mizemez", email: "admin@mizemez.com", password: adminPassword, role: "admin" });
+
     await db.transaction(async (tx) => {
       const mediaId = publicMediaStore(tx);
-
-      await tx.insert(schema.user).values({
-        id: randomUUID(),
-        name: "Mizemez",
-        username: "mizemez",
-        email: "admin@mizemez.com",
-        emailVerified: true,
-        role: "admin",
-      });
 
       await tx.insert(schema.siteSettings).values({
         email: siteConfig.contact.email,
@@ -84,14 +79,25 @@ run(async () => {
         address: localizedFromDictionaries((t) => t.contacts.address),
       });
 
+      const categoryIds = new Map<string, string>();
+      for (const [index, category] of mockCategories.entries()) {
+        const [row] = await tx
+          .insert(schema.productCategory)
+          .values({ slug: category.slug, name: category.name, sortOrder: index })
+          .returning({ id: schema.productCategory.id });
+        categoryIds.set(category.slug, row.id);
+      }
+
       for (const [index, flavor] of mockFlavors.entries()) {
+        const categoryId = categoryIds.get(flavor.category);
+        if (!categoryId) throw new Error(`Unknown category "${flavor.category}" for ${flavor.slug}`);
         const [row] = await tx
           .insert(schema.product)
           .values({
             slug: flavor.slug,
             status: flavor.status,
             name: flavor.name,
-            category: flavor.category,
+            categoryId,
             imageId: await mediaId(flavor.image),
             accent: flavor.accent,
             subtitle: flavor.subtitle,
@@ -209,6 +215,7 @@ run(async () => {
     const totals = await Promise.all(
       (
         [
+          ["categories", schema.productCategory],
           ["products", schema.product],
           ["product sizes", schema.productSize],
           ["news", schema.news],

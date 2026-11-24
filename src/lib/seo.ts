@@ -49,10 +49,20 @@ interface PageMetadataInput {
   publishedTime?: string;
 }
 
-export function buildPageMetadata({ locale, path = "", title, description, image, publishedTime }: PageMetadataInput): Metadata {
+/** The share image chosen in the admin (Site content → Site images), or the shipped one. */
+async function defaultShareImage() {
+  // Loaded lazily: this file is also used by layouts that never touch the database.
+  const { getSiteImages } = await import("@/features/site-images/data");
+  const { defaultSiteImages } = await import("@/features/site-images/slots");
+  const url = (await getSiteImages()).share;
+  // The shipped image's size is known; an uploaded one is described by its URL alone.
+  return url === defaultSiteImages.share ? { ...siteConfig.ogImage } : { url };
+}
+
+export async function buildPageMetadata({ locale, path = "", title, description, image, publishedTime }: PageMetadataInput): Promise<Metadata> {
   const url = localizePath(locale, path);
   const languages = Object.fromEntries(locales.map((item) => [item, localizePath(item, path)]));
-  const images = [image ?? { ...siteConfig.ogImage, alt: `${siteConfig.brand} — ${siteConfig.name}` }];
+  const images = [image ?? { ...(await defaultShareImage()), alt: `${siteConfig.brand} — ${siteConfig.name}` }];
 
   return {
     title,
@@ -98,7 +108,12 @@ const organizationRef = () => ({
 /** Languages the company communicates in — every site locale. */
 const availableLanguages = locales.map((item) => localeConfig[item].intl);
 
-export function organizationJsonLd(locale: Locale, t: Dictionary) {
+export function organizationJsonLd(
+  locale: Locale,
+  t: Dictionary,
+  contact: { email: string; phone: string } = siteConfig.contact,
+  shareImage: string = siteConfig.ogImage.url,
+) {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -108,19 +123,19 @@ export function organizationJsonLd(locale: Locale, t: Dictionary) {
         name: siteConfig.name,
         url: absoluteUrl(localizePath(locale)),
         logo: LOGO,
-        image: absoluteUrl(siteConfig.ogImage.url),
+        image: absoluteUrl(shareImage),
         description: t.meta.description,
         foundingDate: String(siteConfig.foundingYear),
-        email: siteConfig.contact.email,
-        telephone: siteConfig.contact.phone,
+        email: contact.email,
+        telephone: contact.phone,
         brand: { "@type": "Brand", name: siteConfig.brand },
         areaServed: { "@type": "Country", name: "Turkmenistan" },
         contactPoint: [
           {
             "@type": "ContactPoint",
             contactType: "customer service",
-            telephone: siteConfig.contact.phone,
-            email: siteConfig.contact.email,
+            telephone: contact.phone,
+            email: contact.email,
             areaServed: "TM",
             availableLanguage: availableLanguages,
           },

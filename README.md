@@ -39,7 +39,7 @@ Schema changes: edit `src/server/db/schema.ts`, then `npm run db:push`. There ar
 
 The seed also creates the admin account **`mizemez`**. It has no password until authentication is added, so nobody can sign in with it yet.
 
-> **The admin is closed until authentication exists:** `/admin` works only under `npm run dev`. Its pages are named `page.dev.tsx`, so `next build` leaves them out and production answers 404. A plain `page.tsx` or `route.ts` under `src/app/admin` fails the build. `/login` refuses every sign-in.
+> **Accounts:** `/login` signs in everyone (email, or username for staff). Visitors sign up at `/register` and get the `customer` role; staff accounts (`editor`, `admin`) are created by an admin in **Admin → Users**. Every admin page and Server Action checks the role on the server (`src/server/auth`). There is no email yet, so an admin resets forgotten passwords.
 
 ## Routes
 

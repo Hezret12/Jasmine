@@ -1,21 +1,14 @@
+import type { AdminDictionary } from "@/i18n/admin/dictionaries";
 import type { Option } from "@/lib/types";
-import type { ApplicationStatus, EmploymentType } from "@/features/careers/types";
+import { APPLICATION_STATUSES, EMPLOYMENT_TYPES, type ApplicationStatus, type EmploymentType } from "@/features/careers/types";
 
-/** Admin labels (the admin is English; the site takes its labels from the dictionaries). */
-export const EMPLOYMENT_TYPE_OPTIONS: Option<EmploymentType>[] = [
-  { value: "full_time", label: "Full-time" },
-  { value: "part_time", label: "Part-time" },
-  { value: "shift", label: "Shift work" },
-  { value: "internship", label: "Internship" },
-];
+type CareersText = AdminDictionary["careers"];
 
-export const APPLICATION_STATUS_OPTIONS: Option<ApplicationStatus>[] = [
-  { value: "new", label: "New" },
-  { value: "reviewing", label: "Reviewing" },
-  { value: "interview", label: "Interview" },
-  { value: "hired", label: "Hired" },
-  { value: "rejected", label: "Rejected" },
-];
+/** Admin options, labelled in the admin's language (the site takes its labels from its own dictionaries). */
+export const employmentOptions = (t: CareersText): Option<EmploymentType>[] => EMPLOYMENT_TYPES.map((value) => ({ value, label: t.employment[value] }));
+
+export const applicationStatusOptions = (t: CareersText): Option<ApplicationStatus>[] =>
+  APPLICATION_STATUSES.map((value) => ({ value, label: t.statuses[value] }));
 
 /** schema.org `employmentType` for the JobPosting structured data. */
 export const SCHEMA_EMPLOYMENT_TYPE: Record<EmploymentType, string> = {

@@ -4,13 +4,13 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { NewspaperIcon, PlusIcon, SearchXIcon } from "lucide-react";
 
-import { PUBLISH_STATUS_OPTIONS, type PublishStatus } from "@/lib/publish-status";
+import { publishStatusOptions, type PublishStatus } from "@/lib/publish-status";
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { useTableState } from "@/hooks/use-table-state";
 import { DataTable } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { TableToolbar } from "@/components/admin/TableToolbar";
-import { DataPagination } from "@/components/shared/DataPagination";
 import { ErrorState } from "@/components/shared/ErrorState";
 import { SearchInput } from "@/components/shared/SearchInput";
 import { Button } from "@/components/ui/button";
@@ -25,11 +25,12 @@ const INITIAL_FILTERS: NewsFilters = { status: "all" };
 const CREATE_HREF = "/admin/news/create";
 
 function CreateButton() {
+  const { t } = useAdminI18n();
   return (
     <Button asChild>
       <Link href={CREATE_HREF}>
         <PlusIcon />
-        New article
+        {t.news.list.add}
       </Link>
     </Button>
   );
@@ -37,25 +38,28 @@ function CreateButton() {
 
 export function NewsListView() {
   const table = useTableState({ initialFilters: INITIAL_FILTERS, initialSort: { id: "publishedAt", direction: "desc" } });
-  const { data, isLoading, error, refetch } = useNewsList(table.params);
+  const list = useNewsList(table.query);
   const [toDelete, setToDelete] = useState<NewsArticle | null>(null);
-  const columns = useMemo(() => getNewsColumns({ onDelete: setToDelete }), []);
+  const i18n = useAdminI18n();
+  const { t } = i18n;
+  const l = t.news.list;
+  const columns = useMemo(() => getNewsColumns({ onDelete: setToDelete, i18n }), [i18n]);
 
   return (
-    <div className="grid gap-6">
+    <div className="flex flex-col gap-6 md:min-h-0 md:flex-1">
       <PageHeader
-        title="News"
-        description="Write and publish the articles shown in the News section of the site, in Russian, Turkmen and English."
+        title={t.news.titles.list}
+        description={l.description}
         actions={<CreateButton />}
       />
 
-      <Card className="overflow-hidden">
+      <Card className="overflow-hidden md:min-h-0 md:flex-1">
         {/* Status quick filter */}
         <div className="overflow-x-auto border-b px-4 pt-3">
           <Tabs value={table.filters.status} onValueChange={(value) => table.setFilter("status", value as PublishStatus | "all")}>
             <TabsList variant="underline" className="border-b-0">
-              <TabsTrigger value="all">All articles</TabsTrigger>
-              {PUBLISH_STATUS_OPTIONS.map((option) => (
+              <TabsTrigger value="all">{l.allTab}</TabsTrigger>
+              {publishStatusOptions(t.shell.status).map((option) => (
                 <TabsTrigger key={option.value} value={option.value}>
                   {option.label}
                 </TabsTrigger>
@@ -65,19 +69,23 @@ export function NewsListView() {
         </div>
 
         <TableToolbar
-          search={<SearchInput value={table.search} onChange={table.setSearch} placeholder="Search title or URL…" />}
+          search={<SearchInput value={table.search} onChange={table.setSearch} placeholder={l.search} />}
           hasActiveFilters={table.hasActiveFilters}
           onReset={table.resetFilters}
         />
 
-        {error ? (
-          <ErrorState description="We couldn't load the articles. Please try again." onRetry={refetch} />
+        {list.error ? (
+          <ErrorState description={l.loadError} onRetry={list.reload} />
         ) : (
           <DataTable
             columns={columns}
-            data={data?.items}
+            data={list.items}
             getRowId={(article) => article.slug}
-            isLoading={isLoading}
+            isLoading={list.isLoading}
+            hasMore={list.hasMore}
+            isLoadingMore={list.isLoadingMore}
+            onLoadMore={list.loadMore}
+            total={list.total}
             loadingRows={5}
             sort={table.sort}
             onSortChange={table.setSort}
@@ -85,19 +93,19 @@ export function NewsListView() {
               table.hasActiveFilters ? (
                 <EmptyState
                   icon={SearchXIcon}
-                  title="No articles found"
-                  description="No articles match this search or status. Try adjusting or clearing the filters."
+                  title={l.emptyFilteredTitle}
+                  description={l.emptyFilteredText}
                   action={
                     <Button variant="outline" onClick={table.resetFilters}>
-                      Clear filters
+                      {t.shell.actions.clearFilters}
                     </Button>
                   }
                 />
               ) : (
                 <EmptyState
                   icon={NewspaperIcon}
-                  title="No news yet"
-                  description="Publish your first article to fill the News section of the site."
+                  title={l.emptyTitle}
+                  description={l.emptyText}
                   action={<CreateButton />}
                 />
               )
@@ -105,20 +113,9 @@ export function NewsListView() {
           />
         )}
 
-        {data && data.total > 0 && (
-          <div className="border-t px-4 py-3">
-            <DataPagination
-              page={data.page}
-              pageSize={table.pageSize}
-              total={data.total}
-              onPageChange={table.setPage}
-              onPageSizeChange={table.setPageSize}
-            />
-          </div>
-        )}
       </Card>
 
-      <DeleteNewsDialog article={toDelete} onOpenChange={(open) => !open && setToDelete(null)} onDeleted={refetch} />
+      <DeleteNewsDialog article={toDelete} onOpenChange={(open) => !open && setToDelete(null)} onDeleted={list.reload} />
     </div>
   );
 }

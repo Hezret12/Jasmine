@@ -1,27 +1,18 @@
 import type { Option } from "@/lib/types";
 import type { StatusConfig } from "@/components/shared/StatusBadge";
-import type { UserRole, UserStatus } from "@/features/users/types";
+import type { AdminDictionary } from "@/i18n/admin/dictionaries";
+import { STAFF_ROLES, USER_ROLES, USER_STATUSES, type UserStatus } from "@/features/users/types";
 
-export const USER_ROLE_OPTIONS: Option<UserRole>[] = [
-  { value: "admin", label: "Admin" },
-  { value: "editor", label: "Editor" },
-];
+type UsersText = AdminDictionary["users"];
 
-export const USER_ROLE_DESCRIPTIONS: Record<UserRole, string> = {
-  admin: "Full access, including users, applications and settings",
-  editor: "Create and edit products, news and site content",
-};
+export const roleOptions = (t: UsersText) => USER_ROLES.map((value) => ({ value, label: t.roles[value] }));
 
-export const USER_STATUS_OPTIONS: Option<UserStatus>[] = [
-  { value: "active", label: "Active" },
-  { value: "suspended", label: "Suspended" },
-];
+/** Roles an admin can give when creating an account: staff only, customers sign up themselves. */
+export const staffRoleOptions = (t: UsersText) => STAFF_ROLES.map((value) => ({ value, label: t.roles[value] }));
 
-export const USER_STATUS_CONFIG: Record<UserStatus, StatusConfig> = {
-  active: { label: "Active", variant: "success" },
-  suspended: { label: "Suspended", variant: "destructive" },
-};
+export const statusOptions = (t: UsersText): Option<UserStatus>[] => USER_STATUSES.map((value) => ({ value, label: t.statuses[value] }));
 
-export function getUserRoleLabel(role: UserRole) {
-  return USER_ROLE_OPTIONS.find((option) => option.value === role)?.label ?? role;
-}
+export const statusConfig = (t: UsersText): Record<UserStatus, StatusConfig> => ({
+  active: { label: t.statuses.active, variant: "success" },
+  suspended: { label: t.statuses.suspended, variant: "destructive" },
+});

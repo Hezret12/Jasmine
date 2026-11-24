@@ -12,6 +12,7 @@ export const siteConfig = {
   url: process.env.SITE_URL ?? "https://mizemez.com",
   foundingYear: 2018,
   bottleVolume: "500 ml",
+  /** Defaults until an administrator saves the contacts in Settings (and the seed's starting values). */
   contact: {
     email: "info@mizemez.com",
     phone: "+993 (65) 00-00-00",

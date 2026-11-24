@@ -12,10 +12,12 @@ import {
 
 import { siteConfig, sitePaths } from "@/config/site";
 import { localizePath } from "@/i18n/config";
-import { getLocaleContext, type LocaleParams } from "@/i18n";
+import type { LocaleParams } from "@/i18n";
+import { getLocaleContext } from "@/i18n/server";
 import { buildPageMetadata } from "@/lib/seo";
-import { getPublicCertificates } from "@/features/certificates/api";
-import { getNewsArticles } from "@/features/news/api";
+import { getPublicCertificates } from "@/features/certificates/data";
+import { getSiteImages } from "@/features/site-images/data";
+import { getNewsArticles } from "@/features/news/data";
 import { ArrowLink } from "@/components/site/ArrowLink";
 import { WaveLines } from "@/components/site/decor";
 import { PhotoHero } from "@/components/site/PhotoHero";
@@ -28,7 +30,7 @@ const OFFER_ICONS = [TruckIcon, MapPinIcon, StoreIcon, GiftIcon];
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const { locale, t } = await getLocaleContext(params);
   return {
-    ...buildPageMetadata({ locale, ...t.meta.pages.home }),
+    ...(await buildPageMetadata({ locale, ...t.meta.pages.home })),
     // The home page spells out the brand instead of using the "%s · Company" template.
     title: { absolute: `${t.meta.pages.home.title} — ${siteConfig.name}` },
   };
@@ -36,7 +38,7 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 
 export default async function HomePage({ params }: { params: LocaleParams }) {
   const { locale, t } = await getLocaleContext(params);
-  const [articles, certificates] = await Promise.all([getNewsArticles(), getPublicCertificates()]);
+  const [articles, certificates, images] = await Promise.all([getNewsArticles(), getPublicCertificates(), getSiteImages()]);
   const catalogHref = localizePath(locale, sitePaths.catalog);
   const aboutHref = localizePath(locale, sitePaths.aboutUs);
 
@@ -46,7 +48,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
     <>
       {/* Hero — split photo hero (see PhotoHero for how it adapts to the theme). */}
       <PhotoHero
-        image="/images/factory/complex.jpg"
+        image={images.homeHero}
         imageAlt={t.hero.imageAlt}
         imageClassName="object-[70%_center]"
         className="lg:min-h-[720px]"
@@ -101,7 +103,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border border-primary/30 sm:translate-x-6 sm:translate-y-6" />
             <div className="lux-curtain relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-muted shadow-2xl sm:aspect-[5/5.4]">
               <Image
-                src="/images/factory/bottling-line.jpg"
+                src={images.homeProducer}
                 alt={t.producer.imageAlt}
                 fill
                 sizes="(min-width: 1280px) 560px, (min-width: 1024px) 46vw, 100vw"

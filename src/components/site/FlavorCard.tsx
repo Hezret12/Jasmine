@@ -6,7 +6,6 @@ import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import { formatVolumeRange } from "@/features/catalog/constants";
-import { flavorCategoryLabels } from "@/features/catalog/mockData";
 import type { Flavor } from "@/features/catalog/types";
 
 interface FlavorCardProps {
@@ -39,7 +38,7 @@ export function FlavorCard({
   entrance = "reveal",
   onOpen,
 }: FlavorCardProps) {
-  const category = flavorCategoryLabels[flavor.category][locale];
+  const category = flavor.category.name[locale];
 
   return (
     <li

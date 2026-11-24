@@ -12,7 +12,6 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { formatVolume } from "@/features/catalog/constants";
-import { flavorCategoryLabels } from "@/features/catalog/mockData";
 import type { Dimensions, Flavor, FlavorSize } from "@/features/catalog/types";
 
 interface FlavorDialogProps {
@@ -307,7 +306,7 @@ export function FlavorDialog({ flavors, index, onIndexChange, onClose, locale, l
             <div className="min-h-0 flex-1 px-6 pt-6 pb-1 sm:px-9 md:overflow-y-auto">
               <p className="flex items-center gap-2 pr-12 text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">
                 <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ backgroundColor: flavor.accent }} />
-                {flavorCategoryLabels[flavor.category][locale]}
+                {flavor.category.name[locale]}
               </p>
 
               <DialogTitle className="mt-2 font-heading text-3xl leading-[1.1] font-bold tracking-tight text-balance sm:text-[2.25rem]">

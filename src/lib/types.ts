@@ -5,20 +5,25 @@ export interface SortState {
   direction: SortDirection;
 }
 
-export interface ListParams<TFilters = Record<string, string>> {
-  page: number;
-  pageSize: number;
+/** What a list shows: search, sorting and filters, without the position in it. */
+export interface ListQuery<TFilters = Record<string, string>> {
   search?: string;
   sort?: SortState | null;
   filters?: TFilters;
 }
 
-export interface Paginated<T> {
+/** One slice of a list, for infinite scrolling: skip `offset` rows, return up to `limit`. */
+export interface ListParams<TFilters = Record<string, string>> extends ListQuery<TFilters> {
+  offset: number;
+  limit: number;
+}
+
+export interface ListPage<T> {
   items: T[];
+  /** Rows matching the query, across every page. */
   total: number;
-  page: number;
-  pageSize: number;
-  pageCount: number;
+  /** Where the next slice starts, or `null` when this was the last one. */
+  nextOffset: number | null;
 }
 
 export type Option<TValue extends string = string> = {

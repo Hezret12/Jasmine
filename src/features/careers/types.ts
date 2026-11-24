@@ -41,8 +41,8 @@ export interface VacancyApplication {
   phone: string;
   email: string;
   message: string;
-  /** Attached CV. Only the name and size are kept until file storage is connected. */
-  cv: { name: string; size: number } | null;
+  /** Attached CV; `url` opens it for staff only. */
+  cv: { name: string; size: number; url: string } | null;
   /** Language the candidate applied in. */
   locale: Locale;
   /** ISO date-time. */

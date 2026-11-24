@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { useUiStrings } from "@/components/shared/UiStringsProvider";
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -33,12 +34,13 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   description,
-  confirmLabel = "Confirm",
-  cancelLabel = "Cancel",
+  confirmLabel,
+  cancelLabel,
   variant = "default",
   onConfirm,
 }: ConfirmDialogProps) {
   const [pending, setPending] = useState(false);
+  const ui = useUiStrings();
 
   const handleConfirm = async () => {
     setPending(true);
@@ -65,10 +67,10 @@ export function ConfirmDialog({
           </div>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={pending}>{cancelLabel}</AlertDialogCancel>
+          <AlertDialogCancel disabled={pending}>{cancelLabel ?? ui.cancel}</AlertDialogCancel>
           <Button variant={variant === "destructive" ? "destructive" : "default"} onClick={handleConfirm} disabled={pending}>
             {pending && <Spinner />}
-            {confirmLabel}
+            {confirmLabel ?? ui.confirm}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

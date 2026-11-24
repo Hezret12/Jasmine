@@ -4,13 +4,13 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { BriefcaseIcon, PlusIcon, SearchXIcon } from "lucide-react";
 
-import { PUBLISH_STATUS_OPTIONS, type PublishStatus } from "@/lib/publish-status";
+import { PUBLISH_STATUSES, type PublishStatus } from "@/lib/publish-status";
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { useTableState } from "@/hooks/use-table-state";
 import { DataTable } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { TableToolbar } from "@/components/admin/TableToolbar";
-import { DataPagination } from "@/components/shared/DataPagination";
 import { ErrorState } from "@/components/shared/ErrorState";
 import { SearchInput } from "@/components/shared/SearchInput";
 import { Button } from "@/components/ui/button";
@@ -26,11 +26,12 @@ const INITIAL_FILTERS: VacancyFilters = { status: "all" };
 const CREATE_HREF = "/admin/vacancies/create";
 
 function CreateButton() {
+  const { t } = useAdminI18n();
   return (
     <Button asChild>
       <Link href={CREATE_HREF}>
         <PlusIcon />
-        New vacancy
+        {t.careers.vacancies.add}
       </Link>
     </Button>
   );
@@ -38,26 +39,29 @@ function CreateButton() {
 
 export function VacancyListView() {
   const table = useTableState({ initialFilters: INITIAL_FILTERS, initialSort: { id: "publishedAt", direction: "desc" } });
-  const { data, isLoading, error, refetch } = useVacancyList(table.params);
+  const list = useVacancyList(table.query);
   const [toDelete, setToDelete] = useState<VacancyWithCount | null>(null);
-  const columns = useMemo(() => getVacancyColumns({ onDelete: setToDelete }), []);
+  const i18n = useAdminI18n();
+  const { t } = i18n;
+  const l = t.careers.vacancies;
+  const columns = useMemo(() => getVacancyColumns({ onDelete: setToDelete, i18n }), [i18n]);
 
   return (
-    <div className="grid gap-6">
+    <div className="flex flex-col gap-6 md:min-h-0 md:flex-1">
       <PageHeader
-        title="Vacancies"
-        description="Open positions published on the Careers page of the site, in Russian, Turkmen and English."
+        title={t.careers.titles.vacancies}
+        description={l.description}
         actions={<CreateButton />}
       />
 
-      <Card className="overflow-hidden">
+      <Card className="overflow-hidden md:min-h-0 md:flex-1">
         <div className="overflow-x-auto border-b px-4 pt-3">
           <Tabs value={table.filters.status} onValueChange={(value) => table.setFilter("status", value as PublishStatus | "all")}>
             <TabsList variant="underline" className="border-b-0">
-              <TabsTrigger value="all">All vacancies</TabsTrigger>
-              {PUBLISH_STATUS_OPTIONS.map((option) => (
-                <TabsTrigger key={option.value} value={option.value}>
-                  {option.value === "published" ? "Open" : "Draft / closed"}
+              <TabsTrigger value="all">{l.allTab}</TabsTrigger>
+              {PUBLISH_STATUSES.map((status) => (
+                <TabsTrigger key={status} value={status}>
+                  {status === "published" ? t.careers.vacancyStatus.open : t.careers.vacancyStatus.closed}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -65,19 +69,23 @@ export function VacancyListView() {
         </div>
 
         <TableToolbar
-          search={<SearchInput value={table.search} onChange={table.setSearch} placeholder="Search position, department, city or URL…" />}
+          search={<SearchInput value={table.search} onChange={table.setSearch} placeholder={l.search} />}
           hasActiveFilters={table.hasActiveFilters}
           onReset={table.resetFilters}
         />
 
-        {error ? (
-          <ErrorState description="We couldn't load the vacancies. Please try again." onRetry={refetch} />
+        {list.error ? (
+          <ErrorState description={l.loadError} onRetry={list.reload} />
         ) : (
           <DataTable
             columns={columns}
-            data={data?.items}
+            data={list.items}
             getRowId={(vacancy) => vacancy.slug}
-            isLoading={isLoading}
+            isLoading={list.isLoading}
+            hasMore={list.hasMore}
+            isLoadingMore={list.isLoadingMore}
+            onLoadMore={list.loadMore}
+            total={list.total}
             loadingRows={4}
             sort={table.sort}
             onSortChange={table.setSort}
@@ -85,40 +93,28 @@ export function VacancyListView() {
               table.hasActiveFilters ? (
                 <EmptyState
                   icon={SearchXIcon}
-                  title="No vacancies found"
-                  description="No vacancies match this search or status. Try adjusting or clearing the filters."
+                  title={l.emptyFilteredTitle}
+                  description={l.emptyFilteredText}
                   action={
                     <Button variant="outline" onClick={table.resetFilters}>
-                      Clear filters
+                      {t.shell.actions.clearFilters}
                     </Button>
                   }
                 />
               ) : (
                 <EmptyState
                   icon={BriefcaseIcon}
-                  title="No vacancies yet"
-                  description="Open your first position — it appears on the Careers page and candidates can apply online."
+                  title={l.emptyTitle}
+                  description={l.emptyText}
                   action={<CreateButton />}
                 />
               )
             }
           />
         )}
-
-        {data && data.total > 0 && (
-          <div className="border-t px-4 py-3">
-            <DataPagination
-              page={data.page}
-              pageSize={table.pageSize}
-              total={data.total}
-              onPageChange={table.setPage}
-              onPageSizeChange={table.setPageSize}
-            />
-          </div>
-        )}
       </Card>
 
-      <DeleteVacancyDialog vacancy={toDelete} onOpenChange={(open) => !open && setToDelete(null)} onDeleted={refetch} />
+      <DeleteVacancyDialog vacancy={toDelete} onOpenChange={(open) => !open && setToDelete(null)} onDeleted={list.reload} />
     </div>
   );
 }

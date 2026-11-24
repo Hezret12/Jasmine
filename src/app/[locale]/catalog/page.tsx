@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 
 import { sitePaths } from "@/config/site";
 import { localizePath } from "@/i18n/config";
-import { getLocaleContext, type LocaleParams } from "@/i18n";
+import type { LocaleParams } from "@/i18n";
+import { getLocaleContext } from "@/i18n/server";
 import { breadcrumbJsonLd, buildPageMetadata, flavorListJsonLd } from "@/lib/seo";
-import { getFlavors } from "@/features/catalog/api";
+import { getFlavors } from "@/features/catalog/data";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { CatalogBrowser } from "@/components/site/CatalogBrowser";
 import { PageHero } from "@/components/site/PageHero";

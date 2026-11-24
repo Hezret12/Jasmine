@@ -1,123 +1,121 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { FileXIcon } from "lucide-react";
 
-import { EmptyState } from "@/components/admin/EmptyState";
+import { isNotFound } from "@/lib/action-result";
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { PageHeader } from "@/components/admin/PageHeader";
+import { EmptyState } from "@/components/admin/EmptyState";
 import { ErrorState } from "@/components/shared/ErrorState";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { CertificateNotFoundError, certificatesApi } from "@/features/certificates/api";
+import { certificatesApi } from "@/features/certificates/api";
 import { CertificateForm } from "@/features/certificates/components/CertificateForm";
 import { useCertificate } from "@/features/certificates/hooks";
 import type { CertificateFormValues } from "@/features/certificates/schemas";
 import { isCertificatePublic } from "@/features/certificates/utils";
 
-const LIST_HREF = "/admin/certificates";
-
-function CertificateNotFound() {
-  return (
-    <EmptyState
-      icon={FileXIcon}
-      title="Certificate not found"
-      description="This certificate may have been deleted or the link is incorrect."
-      action={
-        <Button asChild variant="outline">
-          <Link href={LIST_HREF}>Back to certificates</Link>
-        </Button>
-      }
-    />
-  );
+interface EditorProps {
+  onDone: () => void;
+  onSaved: () => void;
 }
 
-export function CertificateCreateView() {
-  const router = useRouter();
+const errorText = (error: unknown, fallback: string) => (error instanceof Error && error.message ? error.message : fallback);
+
+function CertificateCreate({ onDone, onSaved }: EditorProps) {
+  const { t } = useAdminI18n();
+  const v = t.certificates.views;
 
   const handleSubmit = async (values: CertificateFormValues) => {
     try {
       const certificate = await certificatesApi.create(values);
-      toast.success(isCertificatePublic(certificate) ? "Certificate published" : "Certificate saved", {
-        description: `${certificate.code} · ${certificate.number}`,
-      });
-      router.push(LIST_HREF);
-    } catch {
-      toast.error("Couldn't add the certificate", { description: "Please try again." });
+      toast.success(isCertificatePublic(certificate) ? v.published : v.saved, { description: `${certificate.code} · ${certificate.number}` });
+      onSaved();
+      onDone();
+    } catch (error) {
+      toast.error(v.createFailed, { description: errorText(error, t.shell.toasts.tryAgain) });
     }
   };
 
+  return <CertificateForm mode="create" onSubmit={handleSubmit} onCancel={onDone} />;
+}
+
+function CertificateEdit({ id, onDone, onSaved }: EditorProps & { id: string }) {
+  const { t } = useAdminI18n();
+  const v = t.certificates.views;
+  const { data: certificate, isLoading, error, refetch } = useCertificate(id);
+
+  const handleSubmit = async (values: CertificateFormValues) => {
+    try {
+      await certificatesApi.update(id, values);
+      toast.success(t.shell.saveToasts.saved, { description: `${values.code} · ${values.number}` });
+      onSaved();
+      onDone();
+    } catch (error) {
+      toast.error(v.saveFailed, { description: errorText(error, t.shell.toasts.tryAgain) });
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 lg:col-span-2">
+          <Skeleton className="h-80 rounded-2xl" />
+          <Skeleton className="h-64 rounded-2xl" />
+        </div>
+        <Skeleton className="h-[32rem] rounded-2xl" />
+      </div>
+    );
+  }
+  if (isNotFound(error)) return <EmptyState icon={FileXIcon} title={v.notFoundTitle} description={v.notFoundText} />;
+  if (error || !certificate) return <ErrorState onRetry={refetch} />;
+
+  return (
+    <CertificateForm
+      mode="edit"
+      defaultValues={{
+        code: certificate.code,
+        number: certificate.number,
+        issuer: certificate.issuer,
+        issuedAt: certificate.issuedAt,
+        noExpiry: certificate.expiresAt === null,
+        expiresAt: certificate.expiresAt ?? "",
+        nameRu: certificate.name.ru,
+        nameTk: certificate.name.tk,
+        nameEn: certificate.name.en,
+        descriptionRu: certificate.description.ru,
+        descriptionTk: certificate.description.tk,
+        descriptionEn: certificate.description.en,
+        file: certificate.file,
+        status: certificate.status,
+      }}
+      onSubmit={handleSubmit}
+      onCancel={onDone}
+    />
+  );
+}
+
+const LIST_HREF = "/admin/certificates";
+
+export function CertificateCreateView() {
+  const router = useRouter();
+  const { t } = useAdminI18n();
   return (
     <div className="grid gap-6">
-      <PageHeader
-        backHref={LIST_HREF}
-        backLabel="Certificates"
-        title="New certificate"
-        description="Upload the document, copy its details and describe it in every language."
-      />
-      <CertificateForm mode="create" onSubmit={handleSubmit} onCancel={() => router.push(LIST_HREF)} />
+      <PageHeader backHref={LIST_HREF} backLabel={t.certificates.titles.list} title={t.certificates.titles.create} description={t.certificates.views.createText} />
+      <CertificateCreate onDone={() => router.push(LIST_HREF)} onSaved={() => router.refresh()} />
     </div>
   );
 }
 
 export function CertificateEditView({ id }: { id: string }) {
   const router = useRouter();
-  const { data: certificate, isLoading, error, refetch } = useCertificate(id);
-
-  const handleSubmit = async (values: CertificateFormValues) => {
-    try {
-      await certificatesApi.update(id, values);
-      toast.success("Changes saved", { description: `${values.code} · ${values.number}` });
-      router.push(LIST_HREF);
-    } catch {
-      toast.error("Couldn't save changes", { description: "Please try again." });
-    }
-  };
-
+  const { t } = useAdminI18n();
   return (
     <div className="grid gap-6">
-      <PageHeader
-        backHref={LIST_HREF}
-        backLabel="Certificates"
-        title="Edit certificate"
-        description={certificate ? `${certificate.code} · ${certificate.name.ru}` : undefined}
-      />
-      {isLoading ? (
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="grid gap-6 lg:col-span-2">
-            <Skeleton className="h-80 rounded-2xl" />
-            <Skeleton className="h-64 rounded-2xl" />
-          </div>
-          <Skeleton className="h-[32rem] rounded-2xl" />
-        </div>
-      ) : error instanceof CertificateNotFoundError ? (
-        <CertificateNotFound />
-      ) : error || !certificate ? (
-        <ErrorState onRetry={refetch} />
-      ) : (
-        <CertificateForm
-          mode="edit"
-          defaultValues={{
-            code: certificate.code,
-            number: certificate.number,
-            issuer: certificate.issuer,
-            issuedAt: certificate.issuedAt,
-            noExpiry: certificate.expiresAt === null,
-            expiresAt: certificate.expiresAt ?? "",
-            nameRu: certificate.name.ru,
-            nameTk: certificate.name.tk,
-            nameEn: certificate.name.en,
-            descriptionRu: certificate.description.ru,
-            descriptionTk: certificate.description.tk,
-            descriptionEn: certificate.description.en,
-            file: certificate.file,
-            status: certificate.status,
-          }}
-          onSubmit={handleSubmit}
-          onCancel={() => router.push(LIST_HREF)}
-        />
-      )}
+      <PageHeader backHref={LIST_HREF} backLabel={t.certificates.titles.list} title={t.certificates.titles.edit} />
+      <CertificateEdit id={id} onDone={() => router.push(LIST_HREF)} onSaved={() => router.refresh()} />
     </div>
   );
 }

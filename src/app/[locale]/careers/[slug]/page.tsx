@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowDownIcon, ArrowLeftIcon, CheckIcon } from "lucide-react";
 
 import { sitePaths } from "@/config/site";
 import { locales, localizePath } from "@/i18n/config";
-import { getLocaleContext } from "@/i18n";
+import { getLocaleContext } from "@/i18n/server";
+import { findSlugRedirect } from "@/server/redirects";
 import { breadcrumbJsonLd, buildPageMetadata, jobPostingJsonLd } from "@/lib/seo";
-import { getVacancies, getVacancy } from "@/features/careers/api";
+import { getVacancies, getVacancy } from "@/features/careers/data";
 import { SCHEMA_EMPLOYMENT_TYPE } from "@/features/careers/constants";
 import { formatNewsDate } from "@/features/news/utils";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -17,8 +18,9 @@ import { VacancyFacts } from "@/components/site/VacancyFacts";
 
 type VacancyParams = Promise<{ locale: string; slug: string }>;
 
-// Every open vacancy is known at build time; unknown or closed ones are a 404.
-export const dynamicParams = false;
+// Open vacancies are prerendered at build time; ones opened later render on first
+// request and are cached like the rest. Closed or unknown vacancies are a 404.
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const vacancies = await getVacancies();
@@ -45,8 +47,14 @@ export async function generateMetadata({ params }: { params: VacancyParams }): P
  */
 export default async function VacancyPage({ params }: { params: VacancyParams }) {
   const { locale, t } = await getLocaleContext(params);
-  const vacancy = await getVacancy((await params).slug);
-  if (!vacancy) notFound();
+  const { slug } = await params;
+  const vacancy = await getVacancy(slug);
+  if (!vacancy) {
+    // A renamed vacancy keeps its old links working.
+    const moved = await findSlugRedirect("vacancy", slug);
+    if (moved) permanentRedirect(localizePath(locale, `${sitePaths.careers}/${moved}`));
+    notFound();
+  }
 
   const c = t.careers;
   const title = vacancy.title[locale];

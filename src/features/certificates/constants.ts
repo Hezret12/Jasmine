@@ -1,3 +1,4 @@
+import type { AdminDictionary } from "@/i18n/admin/dictionaries";
 import type { Option } from "@/lib/types";
 import type { CertificateValidity } from "@/features/certificates/types";
 
@@ -9,8 +10,8 @@ export const CERTIFICATE_FILE_MAX_BYTES = 10 * 1024 * 1024;
 export const CERTIFICATE_FILE_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 export const CERTIFICATE_FILE_ACCEPT = CERTIFICATE_FILE_TYPES.join(",");
 
-export const CERTIFICATE_VALIDITY_OPTIONS: Option<CertificateValidity>[] = [
-  { value: "valid", label: "Valid" },
-  { value: "expiring", label: "Expiring soon" },
-  { value: "expired", label: "Expired" },
+export const validityOptions = (v: AdminDictionary["certificates"]["validity"]): Option<CertificateValidity>[] => [
+  { value: "valid", label: v.valid },
+  { value: "expiring", label: v.expiring },
+  { value: "expired", label: v.expired },
 ];

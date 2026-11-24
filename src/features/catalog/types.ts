@@ -1,8 +1,7 @@
 import type { Localized } from "@/i18n/config";
 import type { PublishStatus } from "@/lib/publish-status";
+import type { ProductCategory } from "@/features/categories/types";
 
-export const FLAVOR_CATEGORIES = ["black_tea", "green_tea", "berry", "fruit"] as const;
-export type FlavorCategory = (typeof FLAVOR_CATEGORIES)[number];
 
 /** One JASMÍN iced-tea flavour — a product in the public catalog. */
 export interface Flavor {
@@ -15,7 +14,8 @@ export interface Flavor {
   subtitle: Localized;
   description: Localized;
   ingredients: Localized;
-  category: FlavorCategory;
+  /** Managed in the admin (Categories). */
+  category: ProductCategory;
   image: string;
   /** Flavour colour (hex) used for the category chip and the card glow. */
   accent: string;
@@ -60,5 +60,6 @@ export interface FlavorPackaging {
 
 export type FlavorFilters = {
   status: PublishStatus | "all";
-  category: FlavorCategory | "all";
+  /** A category id, or `all`. */
+  category: string;
 };

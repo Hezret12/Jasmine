@@ -10,6 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
+import type { Locale } from "@/i18n/config";
 import { sendContactMessage } from "@/features/contact/api";
 import { createContactSchema, type ContactValues } from "@/features/contact/schemas";
 
@@ -18,7 +19,7 @@ const fieldClass = "h-12 rounded-xl px-4 shadow-none";
 
 type Status = "idle" | "success" | "error";
 
-export function ContactForm({ labels }: { labels: Dictionary["contacts"]["form"] }) {
+export function ContactForm({ labels, locale }: { labels: Dictionary["contacts"]["form"]; locale: Locale }) {
   const [status, setStatus] = useState<Status>("idle");
   const schema = useMemo(() => createContactSchema(labels.errors), [labels.errors]);
   const form = useForm<ContactValues>({
@@ -29,7 +30,7 @@ export function ContactForm({ labels }: { labels: Dictionary["contacts"]["form"]
 
   const onSubmit = async (values: ContactValues) => {
     try {
-      await sendContactMessage(values);
+      if (!(await sendContactMessage(values, locale))) throw new Error("Not sent");
       form.reset();
       setStatus("success");
     } catch {

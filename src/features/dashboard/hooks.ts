@@ -1,8 +1,9 @@
 "use client";
 
+import { unwrap } from "@/lib/action-result";
 import { useAsyncData } from "@/hooks/use-async-data";
-import { dashboardApi } from "@/features/dashboard/api";
+import { getDashboardOverview } from "@/features/dashboard/actions";
 
 export function useDashboardOverview() {
-  return useAsyncData("dashboard", () => dashboardApi.getOverview());
+  return useAsyncData("dashboard", () => unwrap(getDashboardOverview()));
 }

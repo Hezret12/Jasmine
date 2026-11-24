@@ -1,26 +1,25 @@
 import { z } from "zod";
 
 import type { Dictionary } from "@/i18n";
+import type { AdminDictionary } from "@/i18n/admin/dictionaries";
 import { PUBLISH_STATUSES } from "@/lib/publish-status";
 import { CV_EXTENSIONS, CV_MAX_BYTES } from "@/features/careers/constants";
 import { EMPLOYMENT_TYPES } from "@/features/careers/types";
 
 /* ----------------------------------------------------------------------------
-   Admin — vacancy form (English messages, like the rest of the admin)
+   Admin — vacancy form (messages in the admin's language)
    ---------------------------------------------------------------------------- */
 
-const title = z.string().trim().min(3, "Enter a title (at least 3 characters)").max(100, "Keep it under 100 characters");
-const short = z.string().trim().min(2, "Required").max(60, "Keep it under 60 characters");
-const summary = z.string().trim().min(10, "Write a short summary (at least 10 characters)").max(300, "Keep it under 300 characters");
-/** A bullet list typed one point per line. */
-const list = z
-  .string()
-  .trim()
-  .min(1, "Add at least one point (one per line)")
-  .max(2000, "Keep it under 2,000 characters");
 
 /** Every language is required because each vacancy is published on `/ru`, `/tk` and `/en`. */
-export const vacancyFormSchema = z.object({
+export function createVacancyFormSchema(m: AdminDictionary["careers"]["validation"]) {
+  const title = z.string().trim().min(3, m.title).max(100, m.titleLong);
+  const short = z.string().trim().min(2, m.required).max(60, m.shortLong);
+  const summary = z.string().trim().min(10, m.summary).max(300, m.summaryLong);
+  /** A bullet list typed one point per line. */
+  const list = z.string().trim().min(1, m.list).max(2000, m.listLong);
+
+  return z.object({
   titleRu: title,
   departmentRu: short,
   locationRu: short,
@@ -42,18 +41,13 @@ export const vacancyFormSchema = z.object({
   responsibilitiesEn: list,
   requirementsEn: list,
   benefitsEn: list,
-  slug: z
-    .string()
-    .trim()
-    .min(3, "Use at least 3 characters")
-    .max(80, "Keep it under 80 characters")
-    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Lowercase letters, numbers and single dashes only"),
-  employmentType: z.enum(EMPLOYMENT_TYPES, { error: "Select the type of employment" }),
-  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Select a date"),
-  status: z.enum(PUBLISH_STATUSES, { error: "Select a status" }),
-});
+  employmentType: z.enum(EMPLOYMENT_TYPES, { error: m.employmentType }),
+  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, m.date),
+  status: z.enum(PUBLISH_STATUSES, { error: m.status }),
+  });
+}
 
-export type VacancyFormValues = z.infer<typeof vacancyFormSchema>;
+export type VacancyFormValues = z.infer<ReturnType<typeof createVacancyFormSchema>>;
 
 /* ----------------------------------------------------------------------------
    Public site — application form (messages in the visitor's language)

@@ -2,6 +2,7 @@
 
 import { toast } from "sonner";
 
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { newsApi } from "@/features/news/api";
 import type { NewsArticle } from "@/features/news/types";
@@ -13,27 +14,24 @@ interface DeleteNewsDialogProps {
 }
 
 export function DeleteNewsDialog({ article, onOpenChange, onDeleted }: DeleteNewsDialogProps) {
+  const { locale, t, rich } = useAdminI18n();
+  const r = t.news.remove;
   return (
     <ConfirmDialog
       open={!!article}
       onOpenChange={onOpenChange}
       variant="destructive"
-      title="Delete this article?"
-      description={
-        <>
-          <span className="font-medium text-foreground">{article?.title.ru}</span> will be removed from the site in every
-          language. This can&apos;t be undone — switch it to draft instead if you only want to hide it.
-        </>
-      }
-      confirmLabel="Delete article"
+      title={r.title}
+      description={rich(r.text, { name: <span className="font-medium text-foreground">{article?.title[locale]}</span> })}
+      confirmLabel={r.confirm}
       onConfirm={async () => {
         if (!article) return;
         try {
           await newsApi.remove(article.slug);
-          toast.success("Article deleted", { description: article.title.ru });
+          toast.success(r.deleted, { description: article.title[locale] });
           onDeleted?.();
         } catch {
-          toast.error("Couldn't delete the article", { description: "Please try again." });
+          toast.error(r.failed, { description: t.shell.toasts.tryAgain });
         }
       }}
     />

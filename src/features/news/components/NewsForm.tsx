@@ -1,10 +1,12 @@
 "use client";
 
+import { useMemo } from "react";
 import { useForm, useWatch, type Control } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { PUBLISH_STATUS_OPTIONS } from "@/lib/publish-status";
-import { slugify } from "@/lib/slug";
+import { publishStatusOptions } from "@/lib/publish-status";
+import { contentLocales, type Locale } from "@/i18n/config";
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { FormActions } from "@/components/shared/FormActions";
 import { FormSection } from "@/components/shared/FormSection";
 import { Button } from "@/components/ui/button";
@@ -14,7 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { NewsImagesField } from "@/features/news/components/NewsImagesField";
-import { newsFormSchema, type NewsFormValues } from "@/features/news/schemas";
+import { createNewsFormSchema, type NewsFormValues } from "@/features/news/schemas";
 import { todayIsoDate } from "@/features/news/utils";
 
 type FormControlType = Control<NewsFormValues>;
@@ -26,39 +28,26 @@ interface NewsFormProps {
   onCancel: () => void;
 }
 
-const LANGUAGES = [
-  {
-    key: "Ru",
-    title: "Russian",
-    description: "Shown on the Russian version of the site (/ru).",
-    placeholders: { title: "Новый вкус: Şetdaly", excerpt: "Одно-два предложения для карточки новости.", body: "Текст статьи…" },
-  },
-  {
-    key: "Tk",
-    title: "Turkmen",
-    description: "Shown on the Turkmen version of the site (/tk).",
-    placeholders: { title: "Täze tagam: Şetdaly", excerpt: "Täzelik kartoçkasy üçin bir-iki sözlem.", body: "Makalanyň teksti…" },
-  },
-  {
-    key: "En",
-    title: "English",
-    description: "Shown on the English version of the site (/en).",
-    placeholders: { title: "New flavour: Şetdaly", excerpt: "One or two sentences for the news card.", body: "Article text…" },
-  },
-] as const;
+/** Form field suffix per site language: `titleRu`, `titleTk`, `titleEn`. */
+const FIELD_SUFFIX: Record<Locale, "Ru" | "Tk" | "En"> = { ru: "Ru", tk: "Tk", en: "En" };
 
 function CharacterCount({ control, name, max }: { control: FormControlType; name: keyof NewsFormValues; max: number }) {
   const value = useWatch({ control, name });
+  const { formatNumber } = useAdminI18n();
   return (
     <span className="tabular-nums">
-      {value?.length ?? 0} / {max.toLocaleString("en-US")}
+      {value?.length ?? 0} / {formatNumber(max)}
     </span>
   );
 }
 
 export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormProps) {
+  const { t, fmt } = useAdminI18n();
+  const f = t.news.form;
+  const shell = t.shell;
+  const schema = useMemo(() => createNewsFormSchema(t.news.validation), [t.news.validation]);
   const form = useForm<NewsFormValues>({
-    resolver: zodResolver(newsFormSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       titleRu: "",
       titleTk: "",
@@ -69,22 +58,18 @@ export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormPr
       titleEn: "",
       excerptEn: "",
       bodyEn: "",
-      slug: "",
       images: [],
       publishedAt: todayIsoDate(),
       status: "draft",
       ...defaultValues,
     },
-    mode: "onTouched",
+    // Fields are checked when Save is clicked, not while typing.
+    mode: "onSubmit",
+    reValidateMode: "onSubmit",
   });
   const { isSubmitting, isDirty } = form.formState;
 
   // For new articles the URL follows the Russian title until the editor changes it by hand.
-  const syncSlug = (title: string) => {
-    if (mode === "create" && !form.getFieldState("slug").isDirty) {
-      form.setValue("slug", slugify(title), { shouldValidate: form.formState.isSubmitted });
-    }
-  };
 
   return (
     <Form {...form}>
@@ -92,22 +77,26 @@ export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormPr
         <div className="grid items-start gap-6 lg:grid-cols-3">
           {/* Main column: the article in every language */}
           <div className="grid gap-6 lg:col-span-2">
-            {LANGUAGES.map((language) => (
-              <FormSection key={language.key} title={`${language.title} content`} description={language.description}>
+            {contentLocales.map((language) => {
+              const suffix = FIELD_SUFFIX[language];
+              const placeholders = t.news.placeholders[language];
+              return (
+              <FormSection
+                key={language}
+                title={fmt(shell.contentIn, { language: shell.languages[language] })}
+                description={fmt(f.languageText, { language: shell.languages[language], path: `/${language}` })}
+              >
                 <FormField
                   control={form.control}
-                  name={`title${language.key}`}
+                  name={`title${suffix}`}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Title</FormLabel>
+                      <FormLabel>{f.title}</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder={language.placeholders.title}
+                          lang={language}
+                          placeholder={placeholders.title}
                           {...field}
-                          onChange={(event) => {
-                            field.onChange(event);
-                            if (language.key === "Ru") syncSlug(event.target.value);
-                          }}
                         />
                       </FormControl>
                       <FormMessage />
@@ -116,16 +105,16 @@ export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormPr
                 />
                 <FormField
                   control={form.control}
-                  name={`excerpt${language.key}`}
+                  name={`excerpt${suffix}`}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Summary</FormLabel>
+                      <FormLabel>{f.summary}</FormLabel>
                       <FormControl>
-                        <Textarea rows={2} className="min-h-16" placeholder={language.placeholders.excerpt} {...field} />
+                        <Textarea rows={2} className="min-h-16" lang={language} placeholder={placeholders.excerpt} {...field} />
                       </FormControl>
                       <FormDescription className="flex justify-between gap-4">
-                        <span>Shown on news cards and in search results.</span>
-                        <CharacterCount control={form.control} name={`excerpt${language.key}`} max={200} />
+                        <span>{f.summaryHint}</span>
+                        <CharacterCount control={form.control} name={`excerpt${suffix}`} max={200} />
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
@@ -133,49 +122,50 @@ export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormPr
                 />
                 <FormField
                   control={form.control}
-                  name={`body${language.key}`}
+                  name={`body${suffix}`}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Article text</FormLabel>
+                      <FormLabel>{f.body}</FormLabel>
                       <FormControl>
-                        <Textarea rows={8} className="min-h-44" placeholder={language.placeholders.body} {...field} />
+                        <Textarea rows={8} className="min-h-44" lang={language} placeholder={placeholders.body} {...field} />
                       </FormControl>
                       <FormDescription className="flex justify-between gap-4">
-                        <span>Leave an empty line between paragraphs.</span>
-                        <CharacterCount control={form.control} name={`body${language.key}`} max={5000} />
+                        <span>{f.bodyHint}</span>
+                        <CharacterCount control={form.control} name={`body${suffix}`} max={5000} />
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
               </FormSection>
-            ))}
+              );
+            })}
           </div>
 
           {/* Side column: publishing settings */}
-          <div className="grid gap-6 lg:sticky lg:top-24">
-            <FormSection title="Publishing">
+          <div className="grid gap-6 lg:sticky lg:top-0">
+            <FormSection title={shell.publishing.title}>
               <FormField
                 control={form.control}
                 name="status"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Status</FormLabel>
+                    <FormLabel>{shell.publishing.status}</FormLabel>
                     <Select value={field.value ?? ""} onValueChange={field.onChange}>
                       <FormControl>
                         <SelectTrigger onBlur={field.onBlur}>
-                          <SelectValue placeholder="Select a status" />
+                          <SelectValue placeholder={shell.publishing.statusPlaceholder} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {PUBLISH_STATUS_OPTIONS.map((option) => (
+                        {publishStatusOptions(shell.status).map((option) => (
                           <SelectItem key={option.value} value={option.value}>
                             {option.label}
                           </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
-                    <FormDescription>Drafts are only visible in the admin.</FormDescription>
+                    <FormDescription>{f.statusHint}</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -185,7 +175,7 @@ export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormPr
                 name="publishedAt"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Publish date</FormLabel>
+                    <FormLabel>{shell.publishing.publishedOn}</FormLabel>
                     <FormControl>
                       <Input type="date" {...field} />
                     </FormControl>
@@ -193,29 +183,15 @@ export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormPr
                   </FormItem>
                 )}
               />
-              <FormField
-                control={form.control}
-                name="slug"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>URL</FormLabel>
-                    <FormControl>
-                      <Input className="font-mono text-[13px]" placeholder="new-flavour-launch" {...field} />
-                    </FormControl>
-                    <FormDescription className="break-all">/news/{field.value || "…"}</FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
             </FormSection>
 
-            <FormSection title="Photos" description="Up to 5 per article. The first one is the cover on news cards, the article page and social previews.">
+            <FormSection title={f.photosTitle} description={f.photosText}>
               <FormField
                 control={form.control}
                 name="images"
                 render={({ field, fieldState }) => (
                   <FormItem>
-                    <FormLabel className="sr-only">Photos</FormLabel>
+                    <FormLabel className="sr-only">{f.photosTitle}</FormLabel>
                     <NewsImagesField value={field.value ?? []} onChange={field.onChange} onBlur={field.onBlur} invalid={fieldState.invalid} />
                     <FormMessage />
                   </FormItem>
@@ -227,11 +203,11 @@ export function NewsForm({ mode, defaultValues, onSubmit, onCancel }: NewsFormPr
 
         <FormActions>
           <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting}>
-            Cancel
+            {shell.actions.cancel}
           </Button>
           <Button type="submit" disabled={isSubmitting || (mode === "edit" && !isDirty)}>
             {isSubmitting && <Spinner />}
-            {mode === "create" ? "Create article" : "Save changes"}
+            {mode === "create" ? f.submitCreate : shell.actions.save}
           </Button>
         </FormActions>
       </form>

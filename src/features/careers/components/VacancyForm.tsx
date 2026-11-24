@@ -1,10 +1,12 @@
 "use client";
 
+import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { PUBLISH_STATUS_OPTIONS } from "@/lib/publish-status";
-import { slugify } from "@/lib/slug";
+import { PUBLISH_STATUSES } from "@/lib/publish-status";
+import { contentLocales, type Locale } from "@/i18n/config";
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { FormActions } from "@/components/shared/FormActions";
 import { FormSection } from "@/components/shared/FormSection";
 import { Button } from "@/components/ui/button";
@@ -13,8 +15,8 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { EMPLOYMENT_TYPE_OPTIONS } from "@/features/careers/constants";
-import { vacancyFormSchema, type VacancyFormValues } from "@/features/careers/schemas";
+import { employmentOptions } from "@/features/careers/constants";
+import { createVacancyFormSchema, type VacancyFormValues } from "@/features/careers/schemas";
 import { todayIsoDate } from "@/features/news/utils";
 
 interface VacancyFormProps {
@@ -24,32 +26,10 @@ interface VacancyFormProps {
   onCancel: () => void;
 }
 
-const LANGUAGES = [
-  {
-    key: "Ru",
-    title: "Russian",
-    description: "Shown on the Russian version of the site (/ru).",
-    placeholders: { title: "Оператор линии розлива", department: "Производство", location: "Ашхабад" },
-  },
-  {
-    key: "Tk",
-    title: "Turkmen",
-    description: "Shown on the Turkmen version of the site (/tk).",
-    placeholders: { title: "Guýujy liniýanyň operatory", department: "Önümçilik", location: "Aşgabat" },
-  },
-  {
-    key: "En",
-    title: "English",
-    description: "Shown on the English version of the site (/en).",
-    placeholders: { title: "Bottling line operator", department: "Production", location: "Ashgabat" },
-  },
-] as const;
+/** Form field suffix per site language: `titleRu`, `titleTk`, `titleEn`. */
+const FIELD_SUFFIX: Record<Locale, "Ru" | "Tk" | "En"> = { ru: "Ru", tk: "Tk", en: "En" };
 
-const LISTS = [
-  { field: "responsibilities", label: "Responsibilities" },
-  { field: "requirements", label: "Requirements" },
-  { field: "benefits", label: "What we offer" },
-] as const;
+const LISTS = ["responsibilities", "requirements", "benefits"] as const;
 
 const EMPTY: VacancyFormValues = {
   titleRu: "",
@@ -73,26 +53,25 @@ const EMPTY: VacancyFormValues = {
   responsibilitiesEn: "",
   requirementsEn: "",
   benefitsEn: "",
-  slug: "",
   employmentType: "full_time",
   publishedAt: "",
   status: "draft",
 };
 
 export function VacancyForm({ mode, defaultValues, onSubmit, onCancel }: VacancyFormProps) {
+  const { t, fmt } = useAdminI18n();
+  const f = t.careers.vacancyForm;
+  const shell = t.shell;
+  const schema = useMemo(() => createVacancyFormSchema(t.careers.validation), [t.careers.validation]);
   const form = useForm<VacancyFormValues>({
-    resolver: zodResolver(vacancyFormSchema),
+    resolver: zodResolver(schema),
     defaultValues: { ...EMPTY, publishedAt: todayIsoDate(), ...defaultValues },
-    mode: "onTouched",
+    // Fields are checked when Save is clicked, not while typing.
+    mode: "onSubmit",
+    reValidateMode: "onSubmit",
   });
   const { isSubmitting, isDirty } = form.formState;
 
-  // For new vacancies the URL follows the English title (Latin letters) until the editor changes it by hand.
-  const syncSlug = (title: string) => {
-    if (mode === "create" && !form.getFieldState("slug").isDirty) {
-      form.setValue("slug", slugify(title), { shouldValidate: form.formState.isSubmitted });
-    }
-  };
 
   return (
     <Form {...form}>
@@ -100,22 +79,26 @@ export function VacancyForm({ mode, defaultValues, onSubmit, onCancel }: Vacancy
         <div className="grid items-start gap-6 lg:grid-cols-3">
           {/* Main column: the vacancy in every language */}
           <div className="grid gap-6 lg:col-span-2">
-            {LANGUAGES.map((language) => (
-              <FormSection key={language.key} title={`${language.title} content`} description={language.description}>
+            {contentLocales.map((language) => {
+              const suffix = FIELD_SUFFIX[language];
+              const placeholders = t.careers.placeholders[language];
+              return (
+              <FormSection
+                key={language}
+                title={fmt(shell.contentIn, { language: shell.languages[language] })}
+                description={fmt(f.languageText, { language: shell.languages[language], path: `/${language}` })}
+              >
                 <FormField
                   control={form.control}
-                  name={`title${language.key}`}
+                  name={`title${suffix}`}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Position title</FormLabel>
+                      <FormLabel>{f.title}</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder={language.placeholders.title}
+                          lang={language}
+                          placeholder={placeholders.title}
                           {...field}
-                          onChange={(event) => {
-                            field.onChange(event);
-                            if (language.key === "En") syncSlug(event.target.value);
-                          }}
                         />
                       </FormControl>
                       <FormMessage />
@@ -125,12 +108,12 @@ export function VacancyForm({ mode, defaultValues, onSubmit, onCancel }: Vacancy
                 <div className="grid gap-4 sm:grid-cols-2">
                   <FormField
                     control={form.control}
-                    name={`department${language.key}`}
+                    name={`department${suffix}`}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Department</FormLabel>
+                        <FormLabel>{f.department}</FormLabel>
                         <FormControl>
-                          <Input placeholder={language.placeholders.department} {...field} />
+                          <Input lang={language} placeholder={placeholders.department} {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -138,12 +121,12 @@ export function VacancyForm({ mode, defaultValues, onSubmit, onCancel }: Vacancy
                   />
                   <FormField
                     control={form.control}
-                    name={`location${language.key}`}
+                    name={`location${suffix}`}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Location</FormLabel>
+                        <FormLabel>{f.location}</FormLabel>
                         <FormControl>
-                          <Input placeholder={language.placeholders.location} {...field} />
+                          <Input lang={language} placeholder={placeholders.location} {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -152,63 +135,64 @@ export function VacancyForm({ mode, defaultValues, onSubmit, onCancel }: Vacancy
                 </div>
                 <FormField
                   control={form.control}
-                  name={`summary${language.key}`}
+                  name={`summary${suffix}`}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Summary</FormLabel>
+                      <FormLabel>{f.summary}</FormLabel>
                       <FormControl>
-                        <Textarea rows={2} className="min-h-16" {...field} />
+                        <Textarea lang={language} rows={2} className="min-h-16" {...field} />
                       </FormControl>
-                      <FormDescription>One or two sentences, shown on the vacancy list and at the top of the page.</FormDescription>
+                      <FormDescription>{f.summaryHint}</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
                 {LISTS.map((list) => (
                   <FormField
-                    key={list.field}
+                    key={list}
                     control={form.control}
-                    name={`${list.field}${language.key}`}
+                    name={`${list}${suffix}`}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>{list.label}</FormLabel>
+                        <FormLabel>{f[list]}</FormLabel>
                         <FormControl>
-                          <Textarea rows={4} className="min-h-24" {...field} />
+                          <Textarea lang={language} rows={4} className="min-h-24" {...field} />
                         </FormControl>
-                        <FormDescription>One point per line.</FormDescription>
+                        <FormDescription>{f.listHint}</FormDescription>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
                 ))}
               </FormSection>
-            ))}
+              );
+            })}
           </div>
 
           {/* Side column: publishing settings */}
-          <div className="grid gap-6 lg:sticky lg:top-24">
-            <FormSection title="Publishing">
+          <div className="grid gap-6 lg:sticky lg:top-0">
+            <FormSection title={shell.publishing.title}>
               <FormField
                 control={form.control}
                 name="status"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Status</FormLabel>
+                    <FormLabel>{shell.publishing.status}</FormLabel>
                     <Select value={field.value ?? ""} onValueChange={field.onChange}>
                       <FormControl>
                         <SelectTrigger onBlur={field.onBlur}>
-                          <SelectValue placeholder="Select a status" />
+                          <SelectValue placeholder={shell.publishing.statusPlaceholder} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {PUBLISH_STATUS_OPTIONS.map((option) => (
-                          <SelectItem key={option.value} value={option.value}>
-                            {option.value === "published" ? "Open (published)" : "Draft / closed"}
+                        {PUBLISH_STATUSES.map((status) => (
+                          <SelectItem key={status} value={status}>
+                            {status === "published" ? t.careers.vacancyStatus.openPublished : t.careers.vacancyStatus.closed}
                           </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
-                    <FormDescription>Only open vacancies are shown on the site and accept applications.</FormDescription>
+                    <FormDescription>{f.statusHint}</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -218,15 +202,15 @@ export function VacancyForm({ mode, defaultValues, onSubmit, onCancel }: Vacancy
                 name="employmentType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Employment type</FormLabel>
+                    <FormLabel>{f.employmentType}</FormLabel>
                     <Select value={field.value ?? ""} onValueChange={field.onChange}>
                       <FormControl>
                         <SelectTrigger onBlur={field.onBlur}>
-                          <SelectValue placeholder="Select a type" />
+                          <SelectValue placeholder={f.employmentPlaceholder} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {EMPLOYMENT_TYPE_OPTIONS.map((option) => (
+                        {employmentOptions(t.careers).map((option) => (
                           <SelectItem key={option.value} value={option.value}>
                             {option.label}
                           </SelectItem>
@@ -242,24 +226,10 @@ export function VacancyForm({ mode, defaultValues, onSubmit, onCancel }: Vacancy
                 name="publishedAt"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Opening date</FormLabel>
+                    <FormLabel>{f.openedOn}</FormLabel>
                     <FormControl>
                       <Input type="date" {...field} />
                     </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="slug"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>URL</FormLabel>
-                    <FormControl>
-                      <Input className="font-mono text-[13px]" placeholder="bottling-line-operator" {...field} />
-                    </FormControl>
-                    <FormDescription className="break-all">/careers/{field.value || "…"}</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -270,11 +240,11 @@ export function VacancyForm({ mode, defaultValues, onSubmit, onCancel }: Vacancy
 
         <FormActions>
           <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting}>
-            Cancel
+            {shell.actions.cancel}
           </Button>
           <Button type="submit" disabled={isSubmitting || (mode === "edit" && !isDirty)}>
             {isSubmitting && <Spinner />}
-            {mode === "create" ? "Create vacancy" : "Save changes"}
+            {mode === "create" ? f.submitCreate : shell.actions.save}
           </Button>
         </FormActions>
       </form>

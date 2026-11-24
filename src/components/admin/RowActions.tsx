@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MoreHorizontalIcon, type LucideIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,11 +25,12 @@ export interface RowAction {
 }
 
 /** "⋯" menu for table rows, driven by a list of actions. */
-export function RowActions({ actions, label = "Row actions" }: { actions: RowAction[]; label?: string }) {
+export function RowActions({ actions, label }: { actions: RowAction[]; label?: string }) {
+  const { t } = useAdminI18n();
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon-sm" aria-label={label} onClick={(event) => event.stopPropagation()}>
+        <Button variant="ghost" size="icon-sm" aria-label={label ?? t.shell.actions.rowActions} onClick={(event) => event.stopPropagation()}>
           <MoreHorizontalIcon />
         </Button>
       </DropdownMenuTrigger>

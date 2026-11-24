@@ -1,3 +1,4 @@
+import { getSessionCookie } from "better-auth/cookies";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { defaultLocale, isLocale, LOCALE_COOKIE, LOCALE_HEADER, localizePath, type Locale } from "@/i18n/config";
@@ -25,11 +26,21 @@ const valid = (value: string | null | undefined): Locale | null => (value && isL
  * - `/` has no content of its own: send visitors to the home page in their
  *   language (remembered choice first, then the browser). A temporary redirect,
  *   so search engines keep indexing the locale URLs.
- * - The sign-in screen lives outside the locale-prefixed site: resolve its
- *   language (`?lang=` → remembered choice → browser), remember an explicit
- *   `?lang=`, and pass the result to the page in a request header.
+ * - The sign-in and sign-up screens live outside the locale-prefixed site:
+ *   resolve their language (`?lang=` → remembered choice → browser), remember an
+ *   explicit `?lang=`, and pass the result to the page in a request header.
+ * - `/admin` without a session cookie goes straight to sign-in. Only a shortcut:
+ *   the cookie is not verified here, every admin page checks the session itself.
  */
 export function proxy(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    if (getSessionCookie(request)) return NextResponse.next();
+    const login = new URL("/login", request.url);
+    login.searchParams.set("next", pathname + search);
+    return NextResponse.redirect(login, 307);
+  }
+
   const requested = valid(request.nextUrl.searchParams.get("lang"));
   const remembered = valid(request.cookies.get(LOCALE_COOKIE)?.value);
   const locale = requested ?? remembered ?? browserLocale(request.headers.get("accept-language"));
@@ -50,4 +61,4 @@ export function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/", "/login"] };
+export const config = { matcher: ["/", "/login", "/register", "/admin", "/admin/:path*"] };

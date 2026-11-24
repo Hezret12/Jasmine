@@ -3,6 +3,7 @@
 import { cn } from "@/lib/utils";
 import type { Option } from "@/lib/types";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useUiStrings } from "@/components/shared/UiStringsProvider";
 
 interface FilterSelectProps<TValue extends string> {
   label: string;
@@ -20,9 +21,11 @@ export function FilterSelect<TValue extends string>({
   value,
   onChange,
   options,
-  allLabel = `All`,
+  allLabel,
   className,
 }: FilterSelectProps<TValue>) {
+  const ui = useUiStrings();
+  const all = allLabel ?? ui.all;
   const active = value !== "all";
   const selected = options.find((option) => option.value === value);
 
@@ -35,11 +38,11 @@ export function FilterSelect<TValue extends string>({
       >
         <SelectValue>
           <span className="text-muted-foreground">{label}:</span>
-          <span className="font-medium">{selected?.label ?? allLabel}</span>
+          <span className="font-medium">{selected?.label ?? all}</span>
         </SelectValue>
       </SelectTrigger>
       <SelectContent align="start">
-        <SelectItem value="all">{allLabel}</SelectItem>
+        <SelectItem value="all">{all}</SelectItem>
         {options.map((option) => (
           <SelectItem key={option.value} value={option.value}>
             {option.label}

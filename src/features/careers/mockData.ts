@@ -180,7 +180,8 @@ export const mockVacancies: Vacancy[] = [
   },
 ];
 
-export const mockApplications: VacancyApplication[] = [
+/** Demo applications for `npm run db:seed`. Their CVs are names only: no files are seeded. */
+export const mockApplications: (Omit<VacancyApplication, "cv"> & { cv: { name: string; size: number } | null })[] = [
   {
     id: "app_001",
     vacancySlug: "bottling-line-operator",

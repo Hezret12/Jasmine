@@ -39,7 +39,6 @@ export const siteLocale = pgEnum("site_locale", ["ru", "tk", "en"]);
 /** `customer`: a visitor who signed up. `editor` / `admin`: staff, created only by an admin. */
 export const userRole = pgEnum("user_role", ["customer", "editor", "admin"]);
 export const publishStatus = pgEnum("publish_status", ["draft", "published"]);
-export const flavorCategory = pgEnum("flavor_category", ["black_tea", "green_tea", "berry", "fruit"]);
 export const employmentType = pgEnum("employment_type", ["full_time", "part_time", "shift", "internship"]);
 export const applicationStatus = pgEnum("application_status", ["new", "reviewing", "interview", "hired", "rejected"]);
 export const contactStatus = pgEnum("contact_status", ["new", "read", "archived"]);
@@ -65,20 +64,79 @@ const localizedList = () => jsonb().$type<Localized<string[]>>().notNull();
 const kilograms = () => numeric({ precision: 8, scale: 2, mode: "number" }).notNull();
 
 /* ----------------------------------------------------------------------------
-   Accounts. Authentication tables (sessions, credentials) are added with auth.
+   Accounts (Better Auth). Property names are the ones Better Auth uses; the
+   columns are snake_case like every other table.
    ---------------------------------------------------------------------------- */
 
 export const user = pgTable("user", {
   id: text().primaryKey(),
   name: text().notNull(),
   email: text().notNull().unique(),
-  /** Sign-in name for staff (e.g. `mizemez`); customers sign in with their email. */
-  username: text().unique(),
   emailVerified: boolean().notNull().default(false),
   image: text(),
+  /** Sign-in name for staff (e.g. `mizemez`), stored lowercase; customers sign in with their email. */
+  username: text().unique(),
+  /** The username as typed, with its original casing. */
+  displayUsername: text(),
   role: userRole().notNull().default("customer"),
+  /** A banned account cannot sign in ("Suspended" in the admin). */
+  banned: boolean().notNull().default(false),
+  banReason: text(),
+  banExpires: timestamp({ withTimezone: true }),
   ...timestamps,
 });
+
+export const session = pgTable(
+  "session",
+  {
+    id: text().primaryKey(),
+    token: text().notNull().unique(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
+    ipAddress: text(),
+    userAgent: text(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    impersonatedBy: text(),
+    ...timestamps,
+  },
+  (table) => [index().on(table.userId)],
+);
+
+/** Sign-in methods of a user. Email/password sign-in is the `credential` provider and holds the password hash. */
+export const account = pgTable(
+  "account",
+  {
+    id: text().primaryKey(),
+    accountId: text().notNull(),
+    providerId: text().notNull(),
+    userId: text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    accessToken: text(),
+    refreshToken: text(),
+    idToken: text(),
+    accessTokenExpiresAt: timestamp({ withTimezone: true }),
+    refreshTokenExpiresAt: timestamp({ withTimezone: true }),
+    scope: text(),
+    password: text(),
+    ...timestamps,
+  },
+  (table) => [index().on(table.userId)],
+);
+
+/** Short-lived tokens (email verification, password reset). */
+export const verification = pgTable(
+  "verification",
+  {
+    id: text().primaryKey(),
+    identifier: text().notNull(),
+    value: text().notNull(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
+    ...timestamps,
+  },
+  (table) => [index().on(table.identifier)],
+);
 
 /* ----------------------------------------------------------------------------
    Media
@@ -109,6 +167,20 @@ export const media = pgTable(
    Catalog
    ---------------------------------------------------------------------------- */
 
+/** Product categories (catalog filter and the chip on each card), managed in the admin. */
+export const productCategory = pgTable(
+  "product_category",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    slug: text().notNull().unique(),
+    name: localized(),
+    /** Order of the filter on the catalog page. */
+    sortOrder: integer().notNull().default(0),
+    ...timestamps,
+  },
+  (table) => [check("product_category_slug_format", sql`${table.slug} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`)],
+);
+
 export const product = pgTable(
   "product",
   {
@@ -117,7 +189,10 @@ export const product = pgTable(
     status: publishStatus().notNull().default("draft"),
     /** As printed on the label, identical in every language. */
     name: text().notNull(),
-    category: flavorCategory().notNull(),
+    /** A category that still has products cannot be deleted. */
+    categoryId: uuid()
+      .notNull()
+      .references(() => productCategory.id, { onDelete: "restrict" }),
     imageId: uuid()
       .notNull()
       .references(() => media.id, { onDelete: "restrict" }),
@@ -137,6 +212,7 @@ export const product = pgTable(
   },
   (table) => [
     index().on(table.status, table.sortOrder),
+    index().on(table.categoryId),
     check("product_accent_hex", sql`${table.accent} ~ '^#[0-9A-Fa-f]{6}$'`),
     check("product_slug_format", sql`${table.slug} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
   ],
@@ -353,6 +429,23 @@ export const siteContent = pgTable(
   (table) => [uniqueIndex("site_content_block_path_locale_unique").on(table.block, table.path, table.locale)],
 );
 
+/**
+ * Photos of the site's fixed places (page heroes, factory gallery, share image) an
+ * editor replaced. Only replaced places have a row; the others keep the photo in the code.
+ */
+export const siteImage = pgTable("site_image", {
+  /** Place on the site, e.g. `homeHero` (see `features/site-images/slots.ts`). */
+  slot: text().primaryKey(),
+  mediaId: uuid()
+    .notNull()
+    .references(() => media.id, { onDelete: "restrict" }),
+  updatedAt: timestamp({ withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+  updatedBy: text().references(() => user.id, { onDelete: "set null" }),
+});
+
 /** Company contact details. Exactly one row (`id = 1`). */
 export const siteSettings = pgTable(
   "site_settings",
@@ -407,7 +500,12 @@ export const auditLog = pgTable(
    Relations (for `db.query.*`)
    ---------------------------------------------------------------------------- */
 
+export const productCategoryRelations = relations(productCategory, ({ many }) => ({
+  products: many(product),
+}));
+
 export const productRelations = relations(product, ({ one, many }) => ({
+  category: one(productCategory, { fields: [product.categoryId], references: [productCategory.id] }),
   image: one(media, { fields: [product.imageId], references: [media.id] }),
   sizes: many(productSize),
 }));
@@ -441,8 +539,18 @@ export const certificateRelations = relations(certificate, ({ one }) => ({
 }));
 
 export const userRelations = relations(user, ({ many }) => ({
+  sessions: many(session),
+  accounts: many(account),
   applications: many(application),
   contactMessages: many(contactMessage),
+}));
+
+export const sessionRelations = relations(session, ({ one }) => ({
+  user: one(user, { fields: [session.userId], references: [user.id] }),
+}));
+
+export const accountRelations = relations(account, ({ one }) => ({
+  user: one(user, { fields: [account.userId], references: [user.id] }),
 }));
 
 export const contactMessageRelations = relations(contactMessage, ({ one }) => ({

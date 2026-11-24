@@ -2,8 +2,8 @@ import type { VacancyApplication } from "@/features/careers/types";
 import type { Certificate } from "@/features/certificates/types";
 
 export interface DraftItem {
-  /** Section the draft belongs to, e.g. "News". */
-  section: string;
+  /** What kind of content the draft is. */
+  section: "product" | "news" | "vacancy" | "certificate";
   title: string;
   href: string;
 }

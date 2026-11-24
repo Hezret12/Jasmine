@@ -13,7 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, useForm
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { submitApplication } from "@/features/careers/api";
+import { submitApplication } from "@/features/careers/submit";
 import { CV_ACCEPT } from "@/features/careers/constants";
 import { createApplicationSchema, type ApplicationValues } from "@/features/careers/schemas";
 import { formatFileSize } from "@/features/careers/utils";

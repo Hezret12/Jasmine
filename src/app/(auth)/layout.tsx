@@ -12,6 +12,8 @@ import { RootDocument } from "@/components/shared/RootDocument";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { HeroWave } from "@/components/site/decor";
 import { LocaleSwitcher } from "@/components/site/SiteControls";
+import { UiStringsProvider } from "@/components/shared/UiStringsProvider";
+import { uiMessages } from "@/i18n/ui";
 
 export const metadata: Metadata = { ...baseMetadata, robots: { index: false, follow: false } };
 
@@ -30,6 +32,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
 
   return (
     <RootDocument lang={locale}>
+      <UiStringsProvider strings={uiMessages[locale]}>
       <div className="grid min-h-dvh bg-background lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* Form side */}
         <div className="relative isolate flex flex-col overflow-hidden px-5 py-6 sm:px-10">
@@ -47,7 +50,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
                 <span className="max-md:hidden">{auth.backToSite}</span>
                 <span className="md:hidden">{auth.backToSiteShort}</span>
               </Link>
-              <ThemeToggle className="rounded-full" />
+              <ThemeToggle className="rounded-full" label={t.controls.toggleTheme} />
             </div>
           </header>
 
@@ -104,6 +107,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
           <HeroWave />
         </aside>
       </div>
+      </UiStringsProvider>
     </RootDocument>
   );
 }

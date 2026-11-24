@@ -15,9 +15,11 @@ import {
 
 import { sitePaths } from "@/config/site";
 import { localizePath } from "@/i18n/config";
-import { getLocaleContext, type LocaleParams } from "@/i18n";
+import type { LocaleParams } from "@/i18n";
+import { getLocaleContext } from "@/i18n/server";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import { getPublicCertificates } from "@/features/certificates/api";
+import { getPublicCertificates } from "@/features/certificates/data";
+import { getSiteImages } from "@/features/site-images/data";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { CountUpValue, WaveLines } from "@/components/site/decor";
 import { PhotoHero } from "@/components/site/PhotoHero";
@@ -37,7 +39,7 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
   const [intro, ...paragraphs] = t.about.paragraphs;
   // Figures shown as badges on the hero photo: production monitoring and distribution regions.
   const heroStats = { monitoring: t.about.stats[2], regions: t.about.stats[0] };
-  const certificates = await getPublicCertificates();
+  const [certificates, images] = await Promise.all([getPublicCertificates(), getSiteImages()]);
 
   return (
     <>
@@ -49,7 +51,7 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
       />
 
       <PhotoHero
-        image="/images/factory/warehouse.jpg"
+        image={images.aboutHero}
         imageAlt={t.aboutUs.imageAlt}
         className="lg:min-h-[600px]"
         overlay={
@@ -93,7 +95,7 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
             <div aria-hidden className="absolute inset-0 -translate-x-4 translate-y-4 rounded-[2rem] border border-primary/30 sm:-translate-x-6 sm:translate-y-6" />
             <div className="lux-curtain relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-muted shadow-2xl">
               <Image
-                src="/images/factory/bottling-line.jpg"
+                src={images.aboutStory}
                 alt={t.about.imageAlt}
                 fill
                 sizes="(min-width: 1280px) 590px, (min-width: 1024px) 48vw, 100vw"

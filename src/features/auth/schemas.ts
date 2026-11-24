@@ -1,29 +1,31 @@
 import { z } from "zod";
 
-/** Validation messages of the sign-in form (comes from `dictionary.auth.errors`). */
-export interface AuthValidationMessages {
-  emailRequired: string;
-  emailInvalid: string;
-  passwordRequired: string;
-}
+import type { Dictionary } from "@/i18n";
 
-const ENGLISH: AuthValidationMessages = {
-  emailRequired: "Email is required",
-  emailInvalid: "Enter a valid email address",
-  passwordRequired: "Password is required",
-};
+type Messages = Dictionary["auth"]["errors"];
 
-const emailField = (messages: AuthValidationMessages) =>
-  z.string().trim().min(1, messages.emailRequired).pipe(z.email(messages.emailInvalid));
-
-/** Login form schema with messages in the visitor's language. */
-export const createLoginSchema = (messages: AuthValidationMessages = ENGLISH) =>
+/** Sign-in: an email (customers and staff) or a username (staff). */
+export const createLoginSchema = (messages: Messages) =>
   z.object({
-    email: emailField(messages),
+    identifier: z.string().trim().min(1, messages.identifierRequired),
     password: z.string().min(1, messages.passwordRequired),
     remember: z.boolean(),
   });
 
-export const loginSchema = createLoginSchema();
+export type LoginValues = z.infer<ReturnType<typeof createLoginSchema>>;
 
-export type LoginValues = z.infer<typeof loginSchema>;
+/** Visitor sign-up. Limits match the server (Better Auth: 8–128 characters). */
+export const createRegisterSchema = (messages: Messages) =>
+  z
+    .object({
+      name: z.string().trim().min(2, messages.nameRequired).max(100, messages.nameRequired),
+      email: z.string().trim().min(1, messages.emailRequired).pipe(z.email(messages.emailInvalid)),
+      password: z.string().min(8, messages.passwordShort).max(128),
+      confirmPassword: z.string().min(1, messages.passwordRequired),
+    })
+    .refine((values) => values.password === values.confirmPassword, {
+      message: messages.passwordMismatch,
+      path: ["confirmPassword"],
+    });
+
+export type RegisterValues = z.infer<ReturnType<typeof createRegisterSchema>>;

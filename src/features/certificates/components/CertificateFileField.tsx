@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { PdfPages } from "@/components/shared/PdfPages";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { certificatesApi } from "@/features/certificates/api";
 import { CERTIFICATE_FILE_ACCEPT, CERTIFICATE_FILE_MAX_BYTES, CERTIFICATE_FILE_TYPES } from "@/features/certificates/constants";
 import type { CertificateFile } from "@/features/certificates/types";
@@ -28,6 +29,8 @@ const MAX_MB = CERTIFICATE_FILE_MAX_BYTES / 1024 / 1024;
  * drag-and-drop). Shows the document itself so the editor can check it before publishing.
  */
 export function CertificateFileField({ value, onChange, onBlur, invalid }: CertificateFileFieldProps) {
+  const { t, fmt } = useAdminI18n();
+  const ft = t.certificates.file;
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [dragOver, setDragOver] = useState(false);
@@ -35,11 +38,11 @@ export function CertificateFileField({ value, onChange, onBlur, invalid }: Certi
   async function upload(file: File | undefined) {
     if (!file) return;
     if (!CERTIFICATE_FILE_TYPES.includes(file.type)) {
-      toast.error("Unsupported file", { description: `${file.name} — use a PDF or a JPG, PNG or WebP scan.` });
+      toast.error(ft.unsupported, { description: fmt(ft.unsupportedText, { file: file.name }) });
       return;
     }
     if (file.size > CERTIFICATE_FILE_MAX_BYTES) {
-      toast.error("File is too large", { description: `${file.name} is ${formatFileSize(file.size)} — the limit is ${MAX_MB} MB.` });
+      toast.error(ft.tooLarge, { description: fmt(ft.tooLargeText, { file: file.name, size: formatFileSize(file.size), max: MAX_MB }) });
       return;
     }
     setUploading(true);
@@ -47,7 +50,7 @@ export function CertificateFileField({ value, onChange, onBlur, invalid }: Certi
       onChange(await certificatesApi.uploadFile(file));
       onBlur?.();
     } catch {
-      toast.error("Couldn't upload the file", { description: "Please try again." });
+      toast.error(ft.uploadFailed, { description: t.shell.toasts.tryAgain });
     } finally {
       setUploading(false);
     }
@@ -70,7 +73,7 @@ export function CertificateFileField({ value, onChange, onBlur, invalid }: Certi
     return (
       <div className="flex flex-col items-center gap-2 rounded-xl border-2 border-dashed px-4 py-12 text-center text-sm text-muted-foreground">
         <Spinner />
-        Uploading…
+        {ft.uploading}
       </div>
     );
   }
@@ -97,8 +100,8 @@ export function CertificateFileField({ value, onChange, onBlur, invalid }: Certi
           )}
         >
           <FileUpIcon aria-hidden className="size-7 text-primary" />
-          <span className="text-sm font-semibold">Upload the certificate</span>
-          <span className="text-xs text-muted-foreground">Click or drop a file here · PDF, JPG, PNG or WebP up to {MAX_MB} MB</span>
+          <span className="text-sm font-semibold">{ft.upload}</span>
+          <span className="text-xs text-muted-foreground">{fmt(ft.uploadHint, { max: MAX_MB })}</span>
         </button>
         {input}
       </>
@@ -116,8 +119,8 @@ export function CertificateFileField({ value, onChange, onBlur, invalid }: Certi
                 url={value.url}
                 title={value.name}
                 previewUrl={value.previewUrl}
-                loadingLabel="Loading PDF…"
-                fallback="This PDF can't be previewed. Check it with “Open in a new tab”."
+                loadingLabel={ft.loadingPdf}
+                fallback={ft.pdfFallback}
               />
             </div>
           </div>
@@ -131,25 +134,25 @@ export function CertificateFileField({ value, onChange, onBlur, invalid }: Certi
         <div className="min-w-0 text-sm">
           <p className="truncate font-medium">{value.name}</p>
           <p className="text-xs text-muted-foreground">
-            {value.kind === "pdf" ? "PDF" : "Image"} · {formatFileSize(value.size)}
+            {value.kind === "pdf" ? t.certificates.columns.pdf : t.certificates.columns.image} · {formatFileSize(value.size)}
           </p>
         </div>
         <div className="flex shrink-0 gap-1">
           <Button type="button" variant="ghost" size="icon" asChild>
-            <a href={value.url} target="_blank" rel="noreferrer" title="Open in a new tab">
+            <a href={value.url} target="_blank" rel="noreferrer" title={t.shell.actions.openInNewTab}>
               <ExternalLinkIcon />
-              <span className="sr-only">Open in a new tab</span>
+              <span className="sr-only">{t.shell.actions.openInNewTab}</span>
             </a>
           </Button>
-          <Button type="button" variant="ghost" size="icon" title="Replace file" onClick={() => inputRef.current?.click()}>
+          <Button type="button" variant="ghost" size="icon" title={ft.replace} onClick={() => inputRef.current?.click()}>
             <RefreshCwIcon />
-            <span className="sr-only">Replace file</span>
+            <span className="sr-only">{ft.replace}</span>
           </Button>
           <Button
             type="button"
             variant="ghost"
             size="icon"
-            title="Remove file"
+            title={ft.remove}
             className="text-destructive hover:text-destructive"
             onClick={() => {
               onChange(null);
@@ -157,7 +160,7 @@ export function CertificateFileField({ value, onChange, onBlur, invalid }: Certi
             }}
           >
             <Trash2Icon />
-            <span className="sr-only">Remove file</span>
+            <span className="sr-only">{ft.remove}</span>
           </Button>
         </div>
       </div>

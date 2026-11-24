@@ -1,8 +1,10 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useMemo } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { FormActions } from "@/components/shared/FormActions";
 import { FormSection } from "@/components/shared/FormSection";
 import { PasswordInput } from "@/components/shared/PasswordInput";
@@ -11,12 +13,13 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
-import { USER_ROLE_DESCRIPTIONS, USER_ROLE_OPTIONS, USER_STATUS_OPTIONS } from "@/features/users/constants";
+import { roleOptions, staffRoleOptions, statusOptions } from "@/features/users/constants";
 import { createUserFormSchema, type UserFormValues } from "@/features/users/schemas";
 
 const EMPTY_VALUES: Partial<UserFormValues> = {
-  firstName: "",
-  lastName: "",
+  name: "",
+  username: "",
+  role: "editor",
   email: "",
   status: "active",
   password: "",
@@ -33,27 +36,34 @@ interface UserFormProps {
 
 /** Presentation + validation only. Persisting data is the caller's job (see UserCreateView / UserEditView). */
 export function UserForm({ mode, defaultValues, onSubmit, onCancel }: UserFormProps) {
+  const { t } = useAdminI18n();
+  const u = t.users;
+  const f = u.form;
+  const schema = useMemo(() => createUserFormSchema(mode, u.validation), [mode, u.validation]);
   const form = useForm<UserFormValues>({
-    resolver: zodResolver(createUserFormSchema(mode)),
+    resolver: zodResolver(schema),
     defaultValues: { ...EMPTY_VALUES, ...defaultValues },
-    mode: "onTouched",
+    // Fields are checked when Save is clicked, not while typing.
+    mode: "onSubmit",
+    reValidateMode: "onSubmit",
   });
 
   const { isSubmitting, isDirty } = form.formState;
+  const role = useWatch({ control: form.control, name: "role" });
 
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="grid gap-6">
-        <FormSection title="Personal information" description="Name and the email used to sign in.">
+        <FormSection title={f.personalTitle} description={f.personalText}>
           <div className="grid gap-5 sm:grid-cols-2">
             <FormField
               control={form.control}
-              name="firstName"
+              name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>First name</FormLabel>
+                  <FormLabel>{f.name}</FormLabel>
                   <FormControl>
-                    <Input autoComplete="given-name" placeholder="Jane" {...field} />
+                    <Input autoComplete="off" placeholder={f.namePlaceholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -61,13 +71,14 @@ export function UserForm({ mode, defaultValues, onSubmit, onCancel }: UserFormPr
             />
             <FormField
               control={form.control}
-              name="lastName"
+              name="username"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Last name</FormLabel>
+                  <FormLabel optional={role === "customer"}>{f.username}</FormLabel>
                   <FormControl>
-                    <Input autoComplete="family-name" placeholder="Cooper" {...field} />
+                    <Input autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder={f.usernamePlaceholder} {...field} />
                   </FormControl>
+                  <FormDescription>{f.usernameHint}</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -77,9 +88,9 @@ export function UserForm({ mode, defaultValues, onSubmit, onCancel }: UserFormPr
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>{f.email}</FormLabel>
                   <FormControl>
-                    <Input type="email" autoComplete="email" placeholder="jane@company.com" {...field} />
+                    <Input type="email" autoComplete="email" placeholder={f.emailPlaceholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -88,29 +99,29 @@ export function UserForm({ mode, defaultValues, onSubmit, onCancel }: UserFormPr
           </div>
         </FormSection>
 
-        <FormSection title="Role & access" description="Controls what this person can see and do.">
+        <FormSection title={f.accessTitle} description={f.accessText}>
           <div className="grid gap-5 sm:grid-cols-2">
             <FormField
               control={form.control}
               name="role"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Role</FormLabel>
+                  <FormLabel>{f.role}</FormLabel>
                   <Select value={field.value ?? ""} onValueChange={field.onChange}>
                     <FormControl>
                       <SelectTrigger onBlur={field.onBlur}>
-                        <SelectValue placeholder="Select a role" />
+                        <SelectValue placeholder={f.rolePlaceholder} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {USER_ROLE_OPTIONS.map((option) => (
+                      {(mode === "create" ? staffRoleOptions(u) : roleOptions(u)).map((option) => (
                         <SelectItem key={option.value} value={option.value}>
                           {option.label}
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
-                  <FormDescription>{field.value ? USER_ROLE_DESCRIPTIONS[field.value] : "Pick the lowest role that fits."}</FormDescription>
+                  <FormDescription>{field.value ? u.roleDescriptions[field.value] : f.roleHint}</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -120,22 +131,22 @@ export function UserForm({ mode, defaultValues, onSubmit, onCancel }: UserFormPr
               name="status"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Status</FormLabel>
+                  <FormLabel>{f.status}</FormLabel>
                   <Select value={field.value ?? ""} onValueChange={field.onChange}>
                     <FormControl>
                       <SelectTrigger onBlur={field.onBlur}>
-                        <SelectValue placeholder="Select a status" />
+                        <SelectValue placeholder={f.statusPlaceholder} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {USER_STATUS_OPTIONS.map((option) => (
+                      {statusOptions(u).map((option) => (
                         <SelectItem key={option.value} value={option.value}>
                           {option.label}
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
-                  <FormDescription>Suspended users can&apos;t sign in.</FormDescription>
+                  <FormDescription>{f.statusHint}</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -144,12 +155,8 @@ export function UserForm({ mode, defaultValues, onSubmit, onCancel }: UserFormPr
         </FormSection>
 
         <FormSection
-          title={mode === "create" ? "Password" : "Change password"}
-          description={
-            mode === "create"
-              ? "Set an initial password. At least 8 characters with an uppercase letter and a number."
-              : "Leave blank to keep the current password."
-          }
+          title={mode === "create" ? f.passwordTitleCreate : f.passwordTitleEdit}
+          description={mode === "create" ? f.passwordTextCreate : f.passwordTextEdit}
         >
           <div className="grid gap-5 sm:grid-cols-2">
             <FormField
@@ -157,7 +164,7 @@ export function UserForm({ mode, defaultValues, onSubmit, onCancel }: UserFormPr
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel optional={mode === "edit"}>{mode === "create" ? "Password" : "New password"}</FormLabel>
+                  <FormLabel optional={mode === "edit"}>{mode === "create" ? f.password : f.newPassword}</FormLabel>
                   <FormControl>
                     <PasswordInput autoComplete="new-password" {...field} />
                   </FormControl>
@@ -170,7 +177,7 @@ export function UserForm({ mode, defaultValues, onSubmit, onCancel }: UserFormPr
               name="confirmPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel optional={mode === "edit"}>Confirm password</FormLabel>
+                  <FormLabel optional={mode === "edit"}>{f.confirmPassword}</FormLabel>
                   <FormControl>
                     <PasswordInput autoComplete="new-password" {...field} />
                   </FormControl>
@@ -183,11 +190,11 @@ export function UserForm({ mode, defaultValues, onSubmit, onCancel }: UserFormPr
 
         <FormActions>
           <Button type="button" variant="outline" onClick={onCancel} disabled={isSubmitting}>
-            Cancel
+            {t.shell.actions.cancel}
           </Button>
           <Button type="submit" disabled={isSubmitting || (mode === "edit" && !isDirty)}>
             {isSubmitting && <Spinner />}
-            {mode === "create" ? "Create user" : "Save changes"}
+            {mode === "create" ? f.submitCreate : t.shell.actions.save}
           </Button>
         </FormActions>
       </form>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
 import { sitePaths } from "@/config/site";
-import { getLocaleContext, type LocaleParams } from "@/i18n";
+import type { LocaleParams } from "@/i18n";
+import { getLocaleContext } from "@/i18n/server";
 import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import { getNewsArticles } from "@/features/news/api";
+import { getNewsArticles } from "@/features/news/data";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { NewsCard, NewsLeadCard } from "@/components/site/NewsCard";
 import { PageHero } from "@/components/site/PageHero";

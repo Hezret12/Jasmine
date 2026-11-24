@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 
 import { footerCompanyNavigation, siteConfig, sitePaths } from "@/config/site";
+import { getSiteContacts } from "@/features/settings/data";
 import { toTelHref } from "@/lib/format";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
@@ -24,8 +25,8 @@ function FooterColumn({ title, children }: { title: string; children: React.Reac
   );
 }
 
-export function SiteFooter({ locale, t, flavors }: SiteFooterProps) {
-  const { contact } = siteConfig;
+export async function SiteFooter({ locale, t, flavors }: SiteFooterProps) {
+  const contact = await getSiteContacts();
   const catalogHref = localizePath(locale, sitePaths.catalog);
 
   return (

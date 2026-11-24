@@ -1,30 +1,28 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { FileXIcon } from "lucide-react";
 
-import { EmptyState } from "@/components/admin/EmptyState";
+import { isNotFound, isSlugTaken } from "@/lib/action-result";
+import { useAdminI18n, type AdminI18n } from "@/components/admin/AdminI18nProvider";
 import { PageHeader } from "@/components/admin/PageHeader";
+import { EmptyState } from "@/components/admin/EmptyState";
 import { ErrorState } from "@/components/shared/ErrorState";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { VacancyNotFoundError, VacancySlugTakenError, vacanciesApi } from "@/features/careers/api";
+import { vacanciesApi } from "@/features/careers/api";
 import { VacancyForm } from "@/features/careers/components/VacancyForm";
 import { useVacancy } from "@/features/careers/hooks";
 import type { VacancyFormValues } from "@/features/careers/schemas";
 import type { Vacancy } from "@/features/careers/types";
 import { fromLines } from "@/features/careers/utils";
 
-const LIST_HREF = "/admin/vacancies";
-
 /** Shows the right toast for a failed save. */
-function reportSaveError(error: unknown, fallback: string) {
-  if (error instanceof VacancySlugTakenError) {
-    toast.error("This URL is already in use", { description: "Change the URL field and try again." });
+function reportSaveError({ t }: AdminI18n, error: unknown, fallback: string) {
+  if (isSlugTaken(error)) {
+    toast.error(t.shell.saveToasts.slugTaken, { description: t.shell.saveToasts.slugTakenText });
   } else {
-    toast.error(fallback, { description: "Please try again." });
+    toast.error(fallback, { description: error instanceof Error && error.message ? error.message : t.shell.toasts.tryAgain });
   }
 }
 
@@ -51,86 +49,91 @@ function toFormValues(vacancy: Vacancy): VacancyFormValues {
     responsibilitiesEn: fromLines(vacancy.responsibilities.en),
     requirementsEn: fromLines(vacancy.requirements.en),
     benefitsEn: fromLines(vacancy.benefits.en),
-    slug: vacancy.slug,
     employmentType: vacancy.employmentType,
     publishedAt: vacancy.publishedAt,
     status: vacancy.status,
   };
 }
 
-export function VacancyNotFound() {
-  return (
-    <EmptyState
-      icon={FileXIcon}
-      title="Vacancy not found"
-      description="This vacancy may have been deleted or the link is incorrect."
-      action={
-        <Button asChild variant="outline">
-          <Link href={LIST_HREF}>Back to vacancies</Link>
-        </Button>
-      }
-    />
-  );
+interface EditorProps {
+  onDone: () => void;
+  onSaved: () => void;
 }
 
-export function VacancyCreateView() {
-  const router = useRouter();
+function VacancyCreate({ onDone, onSaved }: EditorProps) {
+  const i18n = useAdminI18n();
+  const { locale, t } = i18n;
+  const v = t.careers.vacancyViews;
 
   const handleSubmit = async (values: VacancyFormValues) => {
     try {
       const vacancy = await vacanciesApi.create(values);
-      toast.success(vacancy.status === "published" ? "Vacancy published" : "Draft saved", { description: vacancy.title.ru });
-      router.push(LIST_HREF);
+      toast.success(vacancy.status === "published" ? v.published : t.shell.saveToasts.draftSaved, { description: vacancy.title[locale] });
+      onSaved();
+      onDone();
     } catch (error) {
-      reportSaveError(error, "Couldn't create the vacancy");
+      reportSaveError(i18n, error, v.createFailed);
     }
   };
 
+  return <VacancyForm mode="create" onSubmit={handleSubmit} onCancel={onDone} />;
+}
+
+function VacancyEdit({ slug, onDone, onSaved }: EditorProps & { slug: string }) {
+  const i18n = useAdminI18n();
+  const { locale, t } = i18n;
+  const { data: vacancy, isLoading, error, refetch } = useVacancy(slug);
+
+  const handleSubmit = async (values: VacancyFormValues) => {
+    try {
+      const saved = await vacanciesApi.update(slug, values);
+      toast.success(t.shell.saveToasts.saved, { description: saved.title[locale] });
+      onSaved();
+      onDone();
+    } catch (error) {
+      reportSaveError(i18n, error, t.careers.vacancyViews.saveFailed);
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 lg:col-span-2">
+          <Skeleton className="h-96 rounded-2xl" />
+          <Skeleton className="h-96 rounded-2xl" />
+        </div>
+        <Skeleton className="h-80 rounded-2xl" />
+      </div>
+    );
+  }
+  if (isNotFound(error)) {
+    return <EmptyState icon={FileXIcon} title={t.careers.vacancyViews.notFoundTitle} description={t.careers.vacancyViews.notFoundText} />;
+  }
+  if (error || !vacancy) return <ErrorState onRetry={refetch} />;
+
+  return <VacancyForm mode="edit" defaultValues={toFormValues(vacancy)} onSubmit={handleSubmit} onCancel={onDone} />;
+}
+
+const LIST_HREF = "/admin/vacancies";
+
+export function VacancyCreateView() {
+  const router = useRouter();
+  const { t } = useAdminI18n();
   return (
     <div className="grid gap-6">
-      <PageHeader
-        backHref={LIST_HREF}
-        backLabel="Vacancies"
-        title="New vacancy"
-        description="Describe the position in every language and open it for applications."
-      />
-      <VacancyForm mode="create" onSubmit={handleSubmit} onCancel={() => router.push(LIST_HREF)} />
+      <PageHeader backHref={LIST_HREF} backLabel={t.careers.titles.vacancies} title={t.careers.titles.createVacancy} description={t.careers.vacancyViews.createText} />
+      <VacancyCreate onDone={() => router.push(LIST_HREF)} onSaved={() => router.refresh()} />
     </div>
   );
 }
 
 export function VacancyEditView({ slug }: { slug: string }) {
   const router = useRouter();
-  const { data: vacancy, isLoading, error, refetch } = useVacancy(slug);
-
-  const handleSubmit = async (values: VacancyFormValues) => {
-    try {
-      await vacanciesApi.update(slug, values);
-      toast.success("Changes saved", { description: values.titleRu });
-      router.push(LIST_HREF);
-    } catch (error) {
-      reportSaveError(error, "Couldn't save changes");
-    }
-  };
-
+  const { t } = useAdminI18n();
   return (
     <div className="grid gap-6">
-      <PageHeader backHref={LIST_HREF} backLabel="Vacancies" title="Edit vacancy" description={vacancy?.title.ru} />
-      {isLoading ? (
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="grid gap-6 lg:col-span-2">
-            <Skeleton className="h-96 rounded-2xl" />
-            <Skeleton className="h-96 rounded-2xl" />
-          </div>
-          <Skeleton className="h-80 rounded-2xl" />
-        </div>
-      ) : error instanceof VacancyNotFoundError ? (
-        <VacancyNotFound />
-      ) : error || !vacancy ? (
-        <ErrorState onRetry={refetch} />
-      ) : (
-        <VacancyForm mode="edit" defaultValues={toFormValues(vacancy)} onSubmit={handleSubmit} onCancel={() => router.push(LIST_HREF)} />
-      )}
+      <PageHeader backHref={LIST_HREF} backLabel={t.careers.titles.vacancies} title={t.careers.titles.editVacancy} />
+      <VacancyEdit slug={slug} onDone={() => router.push(LIST_HREF)} onSaved={() => router.refresh()} />
     </div>
   );
 }

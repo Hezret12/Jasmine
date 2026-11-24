@@ -1,11 +1,15 @@
-import type { PublishStatus } from "@/lib/publish-status";
-import { StatusBadge, type StatusConfig } from "@/components/shared/StatusBadge";
+"use client";
 
-const CONFIG: Record<PublishStatus, StatusConfig> = {
-  published: { label: "Published", variant: "success" },
-  draft: { label: "Draft", variant: "neutral" },
-};
+import type { PublishStatus } from "@/lib/publish-status";
+import { StatusBadge } from "@/components/shared/StatusBadge";
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 
 export function PublishStatusBadge({ status }: { status: PublishStatus }) {
-  return <StatusBadge status={status} config={CONFIG} />;
+  const { t } = useAdminI18n();
+  return (
+    <StatusBadge
+      status={status}
+      config={{ published: { label: t.shell.status.published, variant: "success" }, draft: { label: t.shell.status.draft, variant: "neutral" } }}
+    />
+  );
 }

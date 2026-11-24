@@ -8,7 +8,8 @@ import { BuildingIcon, MapPinIcon, PhoneIcon, StoreIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { toTelHref } from "@/lib/format";
-import { siteConfig } from "@/config/site";
+import { getSiteContacts } from "@/features/settings/data";
+import { getSiteImages } from "@/features/site-images/data";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import type { Certificate } from "@/features/certificates/types";
@@ -18,15 +19,17 @@ import { CertificateShowcase } from "@/components/site/CertificateShowcase";
 import { WaveLines } from "@/components/site/decor";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
+/** Gallery tiles; the photos are chosen in the admin (Site content → Site images). */
 const FACTORY_TILES = [
-  { src: "/images/factory/complex.jpg", className: "lg:col-span-2 lg:row-span-2" },
-  { src: "/images/factory/bottling-line.jpg", className: "" },
-  { src: "/images/factory/warehouse.jpg", className: "" },
-  { src: "/images/factory/laboratory.jpg", className: "lg:col-span-2" },
-];
+  { slot: "gallery1", className: "lg:col-span-2 lg:row-span-2" },
+  { slot: "gallery2", className: "" },
+  { slot: "gallery3", className: "" },
+  { slot: "gallery4", className: "lg:col-span-2" },
+] as const;
 
 /** Production facility photo grid. */
-export function FactoryGallery({ t }: { t: Dictionary["gallery"] }) {
+export async function FactoryGallery({ t }: { t: Dictionary["gallery"] }) {
+  const images = await getSiteImages();
   return (
     <section className="container-page py-16 lg:py-20">
       <SectionHeading eyebrow={t.eyebrow} title={t.title} description={t.subtitle} />
@@ -34,13 +37,13 @@ export function FactoryGallery({ t }: { t: Dictionary["gallery"] }) {
       <ul className="mt-12 grid auto-rows-[220px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {FACTORY_TILES.map((tile, index) => (
           <li
-            key={tile.src}
+            key={tile.slot}
             style={{ "--i": index } as React.CSSProperties}
             className={cn("group reveal relative overflow-hidden rounded-[1.5rem] border border-border bg-muted shadow-card", tile.className)}
           >
             <figure className="lux-curtain relative size-full">
               <Image
-                src={tile.src}
+                src={images[tile.slot]}
                 alt={t.captions[index]}
                 fill
                 sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw"
@@ -101,8 +104,8 @@ interface LocationsSectionProps {
 }
 
 /** Factory address plus the official distributor in every region. */
-export function LocationsSection({ locale, t, distributors }: LocationsSectionProps) {
-  const { factoryPhone } = siteConfig.contact;
+export async function LocationsSection({ locale, t, distributors }: LocationsSectionProps) {
+  const { factoryPhone } = await getSiteContacts();
 
   return (
     <section className="container-page py-16 lg:py-20">

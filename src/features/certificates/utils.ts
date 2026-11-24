@@ -17,9 +17,9 @@ export function certificateValidity(certificate: Pick<Certificate, "expiresAt">,
   return days <= EXPIRING_SOON_DAYS ? "expiring" : "valid";
 }
 
-/** Shown on the site: published and not expired. Expired certificates drop off automatically. */
-export function isCertificatePublic(certificate: Certificate, today = todayIsoDate()) {
-  return certificate.status === "published" && certificateValidity(certificate, today) !== "expired";
+/** Shown on the site: the status alone decides, whatever the expiry date (the site shows the dates). */
+export function isCertificatePublic(certificate: Pick<Certificate, "status">) {
+  return certificate.status === "published";
 }
 
 /** `1536000` → `1.5 MB`. */

@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 import { sitePaths } from "@/config/site";
 import { defaultLocale, locales, localizePath } from "@/i18n/config";
 import { absoluteUrl } from "@/lib/seo";
-import { getNewsArticles } from "@/features/news/api";
-import { getVacancies } from "@/features/careers/api";
+import { getNewsArticles } from "@/features/news/data";
+import { getVacancies } from "@/features/careers/data";
 
 type Entry = MetadataRoute.Sitemap[number];
 

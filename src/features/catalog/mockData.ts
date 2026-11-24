@@ -1,15 +1,20 @@
 import type { Localized } from "@/i18n/config";
-import { SAMPLE_NUTRITION, STANDARD_SIZE } from "@/features/catalog/constants";
-import type { Flavor, FlavorCategory } from "@/features/catalog/types";
+import { STANDARD_SIZE } from "@/features/catalog/constants";
+import type { Flavor } from "@/features/catalog/types";
 
-export const flavorCategoryLabels: Record<FlavorCategory, Localized> = {
-  black_tea: { ru: "Чёрный чай", tk: "Gara çaý", en: "Black tea" },
-  green_tea: { ru: "Зелёный чай", tk: "Gök çaý", en: "Green tea" },
-  berry: { ru: "Ягодный", tk: "Ir-iýmişli", en: "Berry" },
-  fruit: { ru: "Фруктовый", tk: "Miweli", en: "Fruit" },
-};
+/** Typical iced-tea nutrition per 100 ml for the demo products. SAMPLE FIGURES — use the values printed on each label. */
+const SAMPLE_NUTRITION = { energyKcal: 30, carbsG: 7.5, caffeineMgL: 60 };
 
-export const mockFlavors: Flavor[] = [
+/** Demo categories for `npm run db:seed`, in catalog filter order. */
+export const mockCategories: { slug: string; name: Localized }[] = [
+  { slug: "black-tea", name: { ru: "Чёрный чай", tk: "Gara çaý", en: "Black tea" } },
+  { slug: "green-tea", name: { ru: "Зелёный чай", tk: "Gök çaý", en: "Green tea" } },
+  { slug: "berry", name: { ru: "Ягодный", tk: "Ir-iýmişli", en: "Berry" } },
+  { slug: "fruit", name: { ru: "Фруктовый", tk: "Miweli", en: "Fruit" } },
+];
+
+/** Demo products for `npm run db:seed`; `category` is a slug from `mockCategories`. */
+export const mockFlavors: (Omit<Flavor, "category"> & { category: string })[] = [
   {
     slug: "gara-lemon",
     status: "published",
@@ -25,7 +30,7 @@ export const mockFlavors: Flavor[] = [
       tk: "Gara çaý, limon şiresi, şeker, suw",
       en: "Black tea, lemon juice, sugar, water",
     },
-    category: "black_tea",
+    category: "black-tea",
     image: "/images/products/gara-lemon.jpg",
     accent: "#FDB813",
     sizes: [STANDARD_SIZE],
@@ -63,7 +68,7 @@ export const mockFlavors: Flavor[] = [
       en: "A light, invigorating green tea with the aroma of fresh mint. The perfect thirst-quencher on a hot day.",
     },
     ingredients: { ru: "Зелёный чай, мята, сахар, вода", tk: "Gök çaý, narpyz, şeker, suw", en: "Green tea, mint, sugar, water" },
-    category: "green_tea",
+    category: "green-tea",
     image: "/images/products/green.jpg",
     accent: "#4CAF50",
     sizes: [STANDARD_SIZE],
@@ -84,7 +89,7 @@ export const mockFlavors: Flavor[] = [
       tk: "Gök çaý, limon şiresi, şeker, suw",
       en: "Green tea, lemon juice, sugar, water",
     },
-    category: "green_tea",
+    category: "green-tea",
     image: "/images/products/green-lemon.jpg",
     accent: "#9CCC65",
     sizes: [STANDARD_SIZE],
@@ -122,7 +127,7 @@ export const mockFlavors: Flavor[] = [
       en: "Refreshing black tea with cool mint. A deep taste with a long, minty finish.",
     },
     ingredients: { ru: "Чёрный чай, мята, сахар, вода", tk: "Gara çaý, narpyz, şeker, suw", en: "Black tea, mint, sugar, water" },
-    category: "black_tea",
+    category: "black-tea",
     image: "/images/products/gara-mint.jpg",
     accent: "#228B22",
     sizes: [STANDARD_SIZE],

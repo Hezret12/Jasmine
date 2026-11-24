@@ -7,10 +7,10 @@ import { sitePaths } from "@/config/site";
 import type { DataTableColumn } from "@/components/admin/DataTable";
 import { RowActions } from "@/components/admin/RowActions";
 import { PublishStatusBadge } from "@/components/shared/PublishStatusBadge";
-import { getFlavorCategoryLabel } from "@/features/catalog/constants";
+import type { AdminI18n } from "@/components/admin/AdminI18nProvider";
 import type { Flavor } from "@/features/catalog/types";
 
-export const productEditHref = (flavor: Pick<Flavor, "slug">) => `/admin/products/${flavor.slug}/edit`;
+export const productEditHref = (flavor: Pick<Flavor, "slug">) => `/admin/products/${encodeURIComponent(flavor.slug)}/edit`;
 
 /** Bottle thumbnail with the product name and its Russian tagline. */
 export function ProductIdentity({ flavor }: { flavor: Pick<Flavor, "image" | "name" | "subtitle" | "accent"> }) {
@@ -29,13 +29,16 @@ export function ProductIdentity({ flavor }: { flavor: Pick<Flavor, "image" | "na
 
 interface Options {
   onDelete: (flavor: Flavor) => void;
+  i18n: AdminI18n;
 }
 
-export function getProductColumns({ onDelete }: Options): DataTableColumn<Flavor>[] {
+export function getProductColumns({ onDelete, i18n }: Options): DataTableColumn<Flavor>[] {
+  const { locale, t, fmt } = i18n;
+  const c = t.catalog.columns;
   return [
     {
       id: "name",
-      header: "Product",
+      header: c.product,
       sortable: true,
       mobile: "primary",
       className: "min-w-64",
@@ -50,40 +53,40 @@ export function getProductColumns({ onDelete }: Options): DataTableColumn<Flavor
     },
     {
       id: "category",
-      header: "Category",
+      header: c.category,
       sortable: true,
       cell: (flavor) => (
         <span className="inline-flex items-center gap-2 text-muted-foreground">
           <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: flavor.accent }} />
-          {getFlavorCategoryLabel(flavor.category)}
+          {flavor.category.name[locale]}
         </span>
       ),
     },
-    { id: "status", header: "Status", sortable: true, cell: (flavor) => <PublishStatusBadge status={flavor.status} /> },
+    { id: "status", header: c.status, sortable: true, cell: (flavor) => <PublishStatusBadge status={flavor.status} /> },
     {
       id: "ingredients",
-      header: "Ingredients",
+      header: c.ingredients,
       className: "hidden max-w-72 xl:table-cell",
       mobile: "hidden",
-      cell: (flavor) => <span className="block truncate text-muted-foreground">{flavor.ingredients.ru}</span>,
+      cell: (flavor) => <span className="block truncate text-muted-foreground">{flavor.ingredients[locale]}</span>,
     },
     {
       id: "actions",
-      header: <span className="sr-only">Actions</span>,
+      header: <span className="sr-only">{c.actions}</span>,
       mobile: "actions",
       className: "w-12 text-right",
       cell: (flavor) => (
         <RowActions
-          label={`Actions for ${flavor.name}`}
+          label={fmt(t.shell.actions.actionsFor, { name: flavor.name })}
           actions={[
-            { label: "Edit", icon: PencilIcon, href: productEditHref(flavor) },
+            { label: t.shell.actions.edit, icon: PencilIcon, href: productEditHref(flavor) },
             {
-              label: "View on site",
+              label: t.shell.publishing.viewOnSite,
               icon: ExternalLinkIcon,
               href: `${localizePath(defaultLocale, sitePaths.catalog)}#${flavor.slug}`,
               disabled: flavor.status !== "published",
             },
-            { label: "Delete", icon: Trash2Icon, destructive: true, separated: true, onSelect: () => onDelete(flavor) },
+            { label: t.shell.actions.delete, icon: Trash2Icon, destructive: true, separated: true, onSelect: () => onDelete(flavor) },
           ]}
         />
       ),

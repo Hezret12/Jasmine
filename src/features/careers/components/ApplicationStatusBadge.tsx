@@ -1,14 +1,18 @@
+"use client";
+
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { StatusBadge, type StatusConfig } from "@/components/shared/StatusBadge";
 import type { ApplicationStatus } from "@/features/careers/types";
 
-const CONFIG: Record<ApplicationStatus, StatusConfig> = {
-  new: { label: "New", variant: "info" },
-  reviewing: { label: "Reviewing", variant: "warning" },
-  interview: { label: "Interview", variant: "brand" },
-  hired: { label: "Hired", variant: "success" },
-  rejected: { label: "Rejected", variant: "neutral" },
+const VARIANTS: Record<ApplicationStatus, StatusConfig["variant"]> = {
+  new: "info",
+  reviewing: "warning",
+  interview: "brand",
+  hired: "success",
+  rejected: "neutral",
 };
 
 export function ApplicationStatusBadge({ status }: { status: ApplicationStatus }) {
-  return <StatusBadge status={status} config={CONFIG} />;
+  const { t } = useAdminI18n();
+  return <StatusBadge status={status} config={{ [status]: { label: t.careers.statuses[status], variant: VARIANTS[status] } } as Record<ApplicationStatus, StatusConfig>} />;
 }

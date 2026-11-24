@@ -2,6 +2,7 @@
 
 import { toast } from "sonner";
 
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { usersApi } from "@/features/users/api";
 import type { User } from "@/features/users/types";
@@ -13,16 +14,18 @@ interface DeleteUserDialogProps {
 }
 
 export function DeleteUserDialog({ user, onOpenChange, onDeleted }: DeleteUserDialogProps) {
-  const name = user ? `${user.firstName} ${user.lastName}` : "";
+  const { t, fmt, rich } = useAdminI18n();
+  const r = t.users.remove;
+  const name = user?.name ?? "";
 
   const handleConfirm = async () => {
     if (!user) return;
     try {
       await usersApi.remove(user.id);
-      toast.success("User deleted", { description: `${name} no longer has access.` });
+      toast.success(r.deleted, { description: fmt(r.deletedText, { name }) });
       onDeleted?.();
-    } catch {
-      toast.error("Couldn't delete user", { description: "Please try again in a moment." });
+    } catch (error) {
+      toast.error(r.failed, { description: error instanceof Error ? error.message : t.shell.toasts.tryAgainLater });
     }
   };
 
@@ -31,14 +34,9 @@ export function DeleteUserDialog({ user, onOpenChange, onDeleted }: DeleteUserDi
       open={!!user}
       onOpenChange={onOpenChange}
       variant="destructive"
-      title="Delete this user?"
-      description={
-        <>
-          <span className="font-medium text-foreground">{name}</span> will lose access to the admin immediately. Content they
-          created stays on the site. This action can&apos;t be undone.
-        </>
-      }
-      confirmLabel="Delete user"
+      title={r.title}
+      description={rich(r.text, { name: <span className="font-medium text-foreground">{name}</span> })}
+      confirmLabel={r.confirm}
       onConfirm={handleConfirm}
     />
   );

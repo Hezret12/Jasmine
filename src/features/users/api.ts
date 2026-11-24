@@ -1,60 +1,24 @@
 /**
- * Users API — MOCK implementation. The signatures stay when the bodies move to
- * the database, so hooks and pages keep working unchanged.
+ * Users API used by the admin screens. Thin wrappers over the Server Actions in
+ * `actions.ts` that turn their result objects into resolved values or errors.
  */
-import { mockResponse, queryCollection, simulateLatency } from "@/lib/mock";
-import type { ListParams, Paginated } from "@/lib/types";
-import { mockUsers } from "@/features/users/mockData";
+import type { ListPage, ListParams } from "@/lib/types";
+import { createUser, getUser, listUsers, removeUser, updateUser, type ActionResult } from "@/features/users/actions";
 import type { UserFormValues } from "@/features/users/schemas";
 import type { User, UserFilters } from "@/features/users/types";
 
-// In-memory copy so create/edit/delete are reflected while navigating. Resets on reload.
-let users: User[] = [...mockUsers];
-
 export class NotFoundError extends Error {}
 
-function toUser(values: UserFormValues, base?: User): User {
-  return {
-    id: base?.id ?? `usr_${Date.now()}`,
-    firstName: values.firstName,
-    lastName: values.lastName,
-    email: values.email,
-    role: values.role,
-    status: values.status,
-    createdAt: base?.createdAt ?? new Date().toISOString(),
-  };
+async function unwrap<T>(result: Promise<ActionResult<T>>): Promise<T> {
+  const value = await result;
+  if (value.ok) return value.data;
+  throw value.notFound ? new NotFoundError(value.error) : new Error(value.error);
 }
 
 export const usersApi = {
-  async list(params: ListParams<UserFilters>): Promise<Paginated<User>> {
-    const withName = users.map((user) => ({ ...user, name: `${user.firstName} ${user.lastName}` }));
-    const result = queryCollection(withName, params, { searchFields: ["name", "email"] });
-    return mockResponse(result);
-  },
-
-  async get(id: string): Promise<User> {
-    const user = users.find((item) => item.id === id);
-    await simulateLatency();
-    if (!user) throw new NotFoundError(`User ${id} was not found`);
-    return structuredClone(user);
-  },
-
-  async create(values: UserFormValues): Promise<User> {
-    const user = toUser(values);
-    users = [user, ...users];
-    return mockResponse(user, 900);
-  },
-
-  async update(id: string, values: UserFormValues): Promise<User> {
-    const existing = users.find((item) => item.id === id);
-    if (!existing) throw new NotFoundError(`User ${id} was not found`);
-    const updated = toUser(values, existing);
-    users = users.map((item) => (item.id === id ? updated : item));
-    return mockResponse(updated, 900);
-  },
-
-  async remove(id: string): Promise<void> {
-    await simulateLatency();
-    users = users.filter((item) => item.id !== id);
-  },
+  list: (params: ListParams<UserFilters>): Promise<ListPage<User>> => unwrap(listUsers(params)),
+  get: (id: string): Promise<User> => unwrap(getUser(id)),
+  create: (values: UserFormValues): Promise<User> => unwrap(createUser(values)),
+  update: (id: string, values: UserFormValues): Promise<User> => unwrap(updateUser(id, values)),
+  remove: (id: string): Promise<void> => unwrap(removeUser(id)).then(() => undefined),
 };

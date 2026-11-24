@@ -5,7 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
-import { localeConfig, locales, type Locale, type Localized } from "@/i18n/config";
+import { contentLocales, locales, type Locale, type Localized } from "@/i18n/config";
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { ErrorState } from "@/components/shared/ErrorState";
@@ -21,6 +22,7 @@ import { contentApi, type ContentChange, type SiteContent } from "@/features/con
 import { useSiteContent } from "@/features/content/hooks";
 import { CONTENT_SECTIONS, getContentSection, type ContentSection } from "@/features/content/sections";
 import { fieldLabel, flattenText, getAtPath } from "@/features/content/utils";
+import { SiteImagesEditor } from "@/features/site-images/components/SiteImagesEditor";
 
 /** Texts longer than this get a multi-line field. */
 const LONG_TEXT = 70;
@@ -42,9 +44,10 @@ function readSection(content: SiteContent, section: ContentSection): SectionValu
 }
 
 function SectionNav({ activeId, onSelect }: { activeId: string; onSelect: (id: string) => void }) {
+  const { t } = useAdminI18n();
   return (
-    <Card className="min-w-0 p-2 lg:sticky lg:top-24">
-      <nav aria-label="Content sections" className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
+    <Card className="min-w-0 p-2 lg:sticky lg:top-0">
+      <nav aria-label={t.content.sectionsLabel} className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
         {CONTENT_SECTIONS.map((section) => {
           const Icon = section.icon;
           const active = section.id === activeId;
@@ -61,8 +64,8 @@ function SectionNav({ activeId, onSelect }: { activeId: string; onSelect: (id: s
             >
               <Icon className={cn("mt-0.5 size-4 shrink-0", active ? "text-primary" : "text-muted-foreground")} />
               <span className="grid gap-0.5">
-                <span className={cn("text-sm font-medium whitespace-nowrap", active && "text-primary")}>{section.title}</span>
-                <span className="hidden text-xs text-muted-foreground lg:block">{section.description}</span>
+                <span className={cn("text-sm font-medium whitespace-nowrap", active && "text-primary")}>{t.content.sections[section.id].title}</span>
+                <span className="hidden text-xs text-muted-foreground lg:block">{t.content.sections[section.id].description}</span>
               </span>
             </button>
           );
@@ -82,17 +85,18 @@ interface TextFieldRowProps {
 function TextFieldRow({ id, label, value, onChange }: TextFieldRowProps) {
   const multiline = Math.max(...locales.map((locale) => value[locale].length)) > LONG_TEXT;
   const Field = multiline ? Textarea : Input;
+  const { t } = useAdminI18n();
 
   return (
     <fieldset className="grid gap-2">
       <legend className="mb-2 text-sm font-medium">{label}</legend>
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-        {locales.map((locale) => {
+        {contentLocales.map((locale) => {
           const empty = value[locale].trim() === "";
           return (
             <div key={locale} className="grid gap-1.5">
               <label htmlFor={`${id}-${locale}`} className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
-                {localeConfig[locale].name}
+                {t.shell.languages[locale]}
               </label>
               <Field
                 id={`${id}-${locale}`}
@@ -102,7 +106,7 @@ function TextFieldRow({ id, label, value, onChange }: TextFieldRowProps) {
                 onChange={(event) => onChange(locale, event.target.value)}
                 {...(multiline ? { rows: 3, className: "min-h-20" } : {})}
               />
-              {empty && <p className="text-xs text-destructive">This text can&apos;t be empty.</p>}
+              {empty && <p className="text-xs text-destructive">{t.content.emptyField}</p>}
             </div>
           );
         })}
@@ -114,6 +118,8 @@ function TextFieldRow({ id, label, value, onChange }: TextFieldRowProps) {
 function ContentEditor({ content, section, onSaved }: { content: SiteContent; section: ContentSection; onSaved: () => void }) {
   const router = useRouter();
   const pathname = usePathname();
+  const { t, fmt, plural } = useAdminI18n();
+  const m = t.content;
   const saved = useMemo(() => readSection(content, section), [content, section]);
   const [values, setValues] = useState(saved);
   const [isSaving, setIsSaving] = useState(false);
@@ -140,10 +146,10 @@ function ContentEditor({ content, section, onSaved }: { content: SiteContent; se
     setIsSaving(true);
     try {
       await contentApi.save(changes);
-      toast.success("Content saved", { description: `${section.title} · ${changes.length} ${changes.length === 1 ? "text" : "texts"} updated` });
+      toast.success(m.saved, { description: fmt(plural(changes.length, m.savedText), { section: m.sections[section.id].title }) });
       onSaved();
-    } catch {
-      toast.error("Couldn't save the content", { description: "Please try again." });
+    } catch (error) {
+      toast.error(m.saveFailed, { description: error instanceof Error && error.message ? error.message : t.shell.toasts.tryAgain });
     } finally {
       setIsSaving(false);
     }
@@ -165,12 +171,12 @@ function ContentEditor({ content, section, onSaved }: { content: SiteContent; se
           const prefix = `${block.key}.`;
           const keys = Object.keys(values).filter((key) => key.startsWith(prefix));
           return (
-            <FormSection key={block.key} title={block.title} contentClassName="gap-6">
+            <FormSection key={block.key} title={m.blocks[block.key]} contentClassName="gap-6">
               {keys.map((key) => (
                 <TextFieldRow
                   key={key}
                   id={key}
-                  label={fieldLabel(key.slice(prefix.length))}
+                  label={fieldLabel(key.slice(prefix.length), m.fieldWords)}
                   value={values[key]}
                   onChange={(locale, text) => setValues((current) => ({ ...current, [key]: { ...current[key], [locale]: text } }))}
                 />
@@ -181,14 +187,14 @@ function ContentEditor({ content, section, onSaved }: { content: SiteContent; se
 
         <FormActions className="items-center">
           <p className="mr-auto pl-2 text-sm text-muted-foreground">
-            {isDirty ? `${changedKeys.length} unsaved ${changedKeys.length === 1 ? "change" : "changes"}` : "All changes saved"}
+            {isDirty ? plural(changedKeys.length, m.unsaved) : m.allSaved}
           </p>
           <Button type="button" variant="outline" onClick={() => setValues(saved)} disabled={!isDirty || isSaving}>
-            Discard
+            {t.shell.actions.discard}
           </Button>
           <Button type="submit" disabled={!isDirty || hasEmptyField || isSaving}>
             {isSaving && <Spinner />}
-            Save changes
+            {t.shell.actions.save}
           </Button>
         </FormActions>
       </form>
@@ -196,9 +202,9 @@ function ContentEditor({ content, section, onSaved }: { content: SiteContent; se
       <ConfirmDialog
         open={pendingSectionId !== null}
         onOpenChange={(open) => !open && setPendingSectionId(null)}
-        title="Discard unsaved changes?"
-        description="You have edits in this section that haven't been saved. Leaving now will lose them."
-        confirmLabel="Discard and continue"
+        title={m.leaveTitle}
+        description={m.leaveText}
+        confirmLabel={m.leaveConfirm}
         variant="destructive"
         onConfirm={() => {
           if (pendingSectionId) goToSection(pendingSectionId);
@@ -208,19 +214,41 @@ function ContentEditor({ content, section, onSaved }: { content: SiteContent; se
   );
 }
 
+/** Site images: photos, saved one by one, so there is nothing unsaved to lose when leaving. */
+function ImagesSection() {
+  const router = useRouter();
+  const pathname = usePathname();
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <SectionNav activeId="images" onSelect={(id) => id !== "images" && router.replace(`${pathname}?section=${id}`, { scroll: false })} />
+      <SiteImagesEditor />
+    </div>
+  );
+}
+
 export function ContentEditorView({ sectionId }: { sectionId?: string }) {
   const { data: content, isLoading, error, refetch } = useSiteContent();
   const section = getContentSection(sectionId);
+  const { t } = useAdminI18n();
+
+  if (section.id === "images") {
+    return (
+      <div className="grid gap-6">
+        <PageHeader title={t.content.title} description={t.content.description} />
+        <ImagesSection />
+      </div>
+    );
+  }
 
   return (
     <div className="grid gap-6">
       <PageHeader
-        title="Site content"
-        description="Edit the main website copy and SEO, side by side in Russian, Turkmen and English."
+        title={t.content.title}
+        description={t.content.description}
       />
       {error ? (
         <Card>
-          <ErrorState description="We couldn't load the site content." onRetry={refetch} />
+          <ErrorState description={t.content.loadError} onRetry={refetch} />
         </Card>
       ) : !content ? (
         <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">

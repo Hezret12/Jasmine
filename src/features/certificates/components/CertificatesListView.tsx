@@ -2,115 +2,65 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { AwardIcon, EyeOffIcon, PlusIcon, SearchXIcon, TriangleAlertIcon } from "lucide-react";
+import { AwardIcon, PlusIcon, SearchXIcon } from "lucide-react";
 
-import { formatDate } from "@/lib/format";
-import { PUBLISH_STATUS_OPTIONS, type PublishStatus } from "@/lib/publish-status";
+import { publishStatusOptions, type PublishStatus } from "@/lib/publish-status";
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { useTableState } from "@/hooks/use-table-state";
 import { DataTable } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { TableToolbar } from "@/components/admin/TableToolbar";
-import { DataPagination } from "@/components/shared/DataPagination";
 import { ErrorState } from "@/components/shared/ErrorState";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { SearchInput } from "@/components/shared/SearchInput";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { certificateEditHref, getCertificateColumns } from "@/features/certificates/components/certificateColumns";
+import { getCertificateColumns } from "@/features/certificates/components/certificateColumns";
 import { DeleteCertificateDialog } from "@/features/certificates/components/DeleteCertificateDialog";
-import { CERTIFICATE_VALIDITY_OPTIONS } from "@/features/certificates/constants";
-import { useCertificateAlerts, useCertificates } from "@/features/certificates/hooks";
+import { validityOptions } from "@/features/certificates/constants";
+import { useCertificates } from "@/features/certificates/hooks";
 import type { Certificate, CertificateFilters, CertificateValidity } from "@/features/certificates/types";
-import { daysUntil } from "@/features/certificates/utils";
 
 const INITIAL_FILTERS: CertificateFilters = { status: "all", validity: "all" };
 const CREATE_HREF = "/admin/certificates/create";
 
 function CreateButton() {
+  const { t } = useAdminI18n();
   return (
     <Button asChild>
       <Link href={CREATE_HREF}>
         <PlusIcon />
-        New certificate
+        {t.certificates.list.add}
       </Link>
     </Button>
   );
 }
 
-/** Published certificates that need an editor: renew before expiry, or replace an expired one. */
-function CertificateAlerts({ refreshKey }: { refreshKey: number }) {
-  const { data } = useCertificateAlerts(refreshKey);
-  if (!data || (data.expiring.length === 0 && data.expired.length === 0)) return null;
-
-  const link = (certificate: Certificate) => (
-    <Link href={certificateEditHref(certificate)} className="font-medium underline underline-offset-2">
-      {certificate.code} · {certificate.number}
-    </Link>
-  );
-
-  return (
-    <div className="grid gap-3">
-      {data.expiring.length > 0 && (
-        <Alert variant="warning">
-          <TriangleAlertIcon />
-          <AlertTitle>{data.expiring.length === 1 ? "A certificate expires soon" : `${data.expiring.length} certificates expire soon`}</AlertTitle>
-          <AlertDescription>
-            <ul className="grid gap-0.5">
-              {data.expiring.map((certificate) => (
-                <li key={certificate.id}>
-                  {link(certificate)} — expires {formatDate(certificate.expiresAt!)} (in {daysUntil(certificate.expiresAt!)} days). Upload the
-                  renewed certificate before then.
-                </li>
-              ))}
-            </ul>
-          </AlertDescription>
-        </Alert>
-      )}
-      {data.expired.length > 0 && (
-        <Alert variant="info">
-          <EyeOffIcon />
-          <AlertTitle>{data.expired.length === 1 ? "1 expired certificate is hidden from the site" : `${data.expired.length} expired certificates are hidden from the site`}</AlertTitle>
-          <AlertDescription>
-            <ul className="grid gap-0.5">
-              {data.expired.map((certificate) => (
-                <li key={certificate.id}>
-                  {link(certificate)} — expired {formatDate(certificate.expiresAt!)}. Keep it for your records or delete it.
-                </li>
-              ))}
-            </ul>
-          </AlertDescription>
-        </Alert>
-      )}
-    </div>
-  );
-}
-
 export function CertificatesListView() {
   const table = useTableState({ initialFilters: INITIAL_FILTERS, initialSort: { id: "code", direction: "asc" } });
-  const { data, isLoading, error, refetch } = useCertificates(table.params);
+  const list = useCertificates(table.query);
   const [toDelete, setToDelete] = useState<Certificate | null>(null);
-  const [alertsKey, setAlertsKey] = useState(0);
-  const columns = useMemo(() => getCertificateColumns({ onDelete: setToDelete }), []);
+  const i18n = useAdminI18n();
+  const { t } = i18n;
+  const l = t.certificates.list;
+  const columns = useMemo(() => getCertificateColumns({ onDelete: setToDelete, i18n }), [i18n]);
 
   return (
-    <div className="grid gap-6">
+    <div className="flex flex-col gap-6 md:min-h-0 md:flex-1">
       <PageHeader
-        title="Certificates"
-        description="Quality and safety certificates shown on the Home and About pages. Visitors can open each document."
+        title={t.certificates.titles.list}
+        description={l.description}
         actions={<CreateButton />}
       />
 
-      <CertificateAlerts refreshKey={alertsKey} />
-
-      <Card className="overflow-hidden">
+      <Card className="overflow-hidden md:min-h-0 md:flex-1">
         <div className="overflow-x-auto border-b px-4 pt-3">
           <Tabs value={table.filters.status} onValueChange={(value) => table.setFilter("status", value as PublishStatus | "all")}>
             <TabsList variant="underline" className="border-b-0">
-              <TabsTrigger value="all">All certificates</TabsTrigger>
-              {PUBLISH_STATUS_OPTIONS.map((option) => (
+              <TabsTrigger value="all">{l.allTab}</TabsTrigger>
+              {publishStatusOptions(t.shell.status).map((option) => (
                 <TabsTrigger key={option.value} value={option.value}>
                   {option.label}
                 </TabsTrigger>
@@ -120,28 +70,32 @@ export function CertificatesListView() {
         </div>
 
         <TableToolbar
-          search={<SearchInput value={table.search} onChange={table.setSearch} placeholder="Search standard, number or issuer…" />}
+          search={<SearchInput value={table.search} onChange={table.setSearch} placeholder={l.search} />}
           filters={
             <FilterSelect<CertificateValidity>
-              label="Validity"
+              label={l.validityFilter}
               value={table.filters.validity}
               onChange={(value) => table.setFilter("validity", value)}
-              options={CERTIFICATE_VALIDITY_OPTIONS}
-              allLabel="Any"
+              options={validityOptions(t.certificates.validity)}
+              allLabel={l.anyValidity}
             />
           }
           hasActiveFilters={table.hasActiveFilters}
           onReset={table.resetFilters}
         />
 
-        {error ? (
-          <ErrorState description="We couldn't load the certificates. Please try again." onRetry={refetch} />
+        {list.error ? (
+          <ErrorState description={l.loadError} onRetry={list.reload} />
         ) : (
           <DataTable
             columns={columns}
-            data={data?.items}
+            data={list.items}
             getRowId={(certificate) => certificate.id}
-            isLoading={isLoading}
+            isLoading={list.isLoading}
+            hasMore={list.hasMore}
+            isLoadingMore={list.isLoadingMore}
+            onLoadMore={list.loadMore}
+            total={list.total}
             loadingRows={5}
             sort={table.sort}
             onSortChange={table.setSort}
@@ -149,46 +103,31 @@ export function CertificatesListView() {
               table.hasActiveFilters ? (
                 <EmptyState
                   icon={SearchXIcon}
-                  title="No certificates found"
-                  description="No certificates match this search or filter. Try adjusting or clearing the filters."
+                  title={l.emptyFilteredTitle}
+                  description={l.emptyFilteredText}
                   action={
                     <Button variant="outline" onClick={table.resetFilters}>
-                      Clear filters
+                      {t.shell.actions.clearFilters}
                     </Button>
                   }
                 />
               ) : (
                 <EmptyState
                   icon={AwardIcon}
-                  title="No certificates yet"
-                  description="Upload your first certificate to show it on the site."
+                  title={l.emptyTitle}
+                  description={l.emptyText}
                   action={<CreateButton />}
                 />
               )
             }
           />
         )}
-
-        {data && data.total > 0 && (
-          <div className="border-t px-4 py-3">
-            <DataPagination
-              page={data.page}
-              pageSize={table.pageSize}
-              total={data.total}
-              onPageChange={table.setPage}
-              onPageSizeChange={table.setPageSize}
-            />
-          </div>
-        )}
       </Card>
 
       <DeleteCertificateDialog
         certificate={toDelete}
         onOpenChange={(open) => !open && setToDelete(null)}
-        onDeleted={() => {
-          refetch();
-          setAlertsKey((key) => key + 1);
-        }}
+        onDeleted={list.reload}
       />
     </div>
   );

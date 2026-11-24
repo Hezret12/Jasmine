@@ -7,7 +7,7 @@ import { useTheme } from "@/hooks/use-theme";
 import { Button } from "@/components/ui/button";
 
 /** Sun/moon button — switches theme with a circular reveal that starts at the button. */
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle({ className, label = "Toggle dark mode" }: { className?: string; label?: string }) {
   const { toggleTheme } = useTheme();
 
   return (
@@ -15,7 +15,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       variant="ghost"
       size="icon"
       className={cn("relative", className)}
-      aria-label="Toggle dark mode"
+      aria-label={label}
       onClick={(event) => {
         const rect = event.currentTarget.getBoundingClientRect();
         toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });

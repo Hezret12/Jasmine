@@ -5,8 +5,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
-import { flavorCategoryLabels } from "@/features/catalog/mockData";
-import { FLAVOR_CATEGORIES, type Flavor, type FlavorCategory } from "@/features/catalog/types";
+import type { Flavor } from "@/features/catalog/types";
 import { FlavorCard } from "@/components/site/FlavorCard";
 import { FlavorDialog } from "@/components/site/FlavorDialog";
 
@@ -31,7 +30,7 @@ function setHash(slug: string | null) {
  * footer's flavour links) opens that flavour straight away.
  */
 export function CatalogBrowser({ flavors, locale, labels, contactsHref }: CatalogBrowserProps) {
-  const [category, setCategory] = useState<FlavorCategory | "all">("all");
+  const [category, setCategory] = useState<string>("all");
   // Until the visitor filters, cards use the scroll reveal; afterwards they animate on mount.
   const [hasFiltered, setHasFiltered] = useState(false);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
@@ -57,19 +56,21 @@ export function CatalogBrowser({ flavors, locale, labels, contactsHref }: Catalo
     setHash(null);
   };
 
-  const counts = new Map<FlavorCategory, number>();
-  for (const flavor of flavors) counts.set(flavor.category, (counts.get(flavor.category) ?? 0) + 1);
+  // Categories that have products, in the order set in the admin.
+  const categories = new Map<string, { category: Flavor["category"]; count: number }>();
+  for (const flavor of flavors) {
+    const entry = categories.get(flavor.category.slug);
+    categories.set(flavor.category.slug, { category: flavor.category, count: (entry?.count ?? 0) + 1 });
+  }
 
   const options = [
-    { value: "all" as const, label: labels.all, count: flavors.length },
-    ...FLAVOR_CATEGORIES.filter((value) => counts.has(value)).map((value) => ({
-      value,
-      label: flavorCategoryLabels[value][locale],
-      count: counts.get(value) ?? 0,
-    })),
+    { value: "all", label: labels.all, count: flavors.length },
+    ...[...categories.values()]
+      .sort((a, b) => a.category.sortOrder - b.category.sortOrder)
+      .map(({ category, count }) => ({ value: category.slug, label: category.name[locale], count })),
   ];
 
-  const visible = category === "all" ? flavors : flavors.filter((flavor) => flavor.category === category);
+  const visible = category === "all" ? flavors : flavors.filter((flavor) => flavor.category.slug === category);
   // The dialog pages through the cards on screen; a flavour opened from a link may sit outside the filter.
   const dialogList = openSlug && visible.some((flavor) => flavor.slug === openSlug) ? visible : flavors;
   const openIndex = openSlug ? dialogList.findIndex((flavor) => flavor.slug === openSlug) : -1;

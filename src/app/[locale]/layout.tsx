@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 
 import { locales } from "@/i18n/config";
-import { getLocaleContext, type LocaleParams } from "@/i18n";
+import type { LocaleParams } from "@/i18n";
+import { getLocaleContext } from "@/i18n/server";
 import { baseMetadata, baseViewport, organizationJsonLd } from "@/lib/seo";
-import { getFeaturedFlavors } from "@/features/catalog/api";
+import { getFeaturedFlavors } from "@/features/catalog/data";
+import { getSiteContacts } from "@/features/settings/data";
+import { getSiteImages } from "@/features/site-images/data";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { RootDocument } from "@/components/shared/RootDocument";
 import { RevealObserver } from "@/components/site/RevealObserver";
@@ -11,8 +14,9 @@ import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 
-// Only the configured locales exist; anything else under `/[locale]` is a 404.
-export const dynamicParams = false;
+// Only the configured locales are prerendered. Anything else under `/[locale]` is a 404
+// from `getLocaleContext`; `dynamicParams` stays on so articles and vacancies published
+// after the build still render on demand (a `false` here would also apply to them).
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -27,11 +31,11 @@ export const viewport: Viewport = baseViewport;
 
 export default async function SiteLayout({ children, params }: { children: React.ReactNode; params: LocaleParams }) {
   const { locale, t } = await getLocaleContext(params);
-  const footerFlavors = await getFeaturedFlavors(4);
+  const [footerFlavors, contacts, images] = await Promise.all([getFeaturedFlavors(4), getSiteContacts(), getSiteImages()]);
 
   return (
     <RootDocument lang={locale}>
-      <JsonLd data={organizationJsonLd(locale, t)} />
+      <JsonLd data={organizationJsonLd(locale, t, contacts, images.share)} />
       <div data-site className="relative flex min-h-dvh flex-col">
         <a
           href="#main"

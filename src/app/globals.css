@@ -612,9 +612,10 @@
     --scrollbar-thumb: color-mix(in srgb, var(--primary) 34%, var(--border));
   }
 
+  /* 14px with a 3px clear border: an 8px visible thumb, 10px on hover. */
   ::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
   }
 
   ::-webkit-scrollbar-track,
@@ -639,16 +640,17 @@
     background-color: color-mix(in srgb, var(--scrollbar-thumb-hover) 85%, var(--foreground));
   }
 
-  /* Inner scroll areas (tables, menus, sidebars) get a slimmer bar. */
+  /* Inner scroll areas (the admin content, tables, menus) get the same bar: in the
+     admin the whole page scrolls inside one of them. */
   body *::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 14px;
+    height: 14px;
   }
 
   @supports not selector(::-webkit-scrollbar) {
     html {
       scrollbar-color: var(--scrollbar-thumb) transparent;
-      scrollbar-width: thin;
+      scrollbar-width: auto;
     }
   }
 

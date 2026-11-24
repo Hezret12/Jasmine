@@ -1,24 +1,24 @@
 import { EyeIcon, PaperclipIcon, Trash2Icon } from "lucide-react";
 
-import { formatDate } from "@/lib/format";
+import type { AdminI18n } from "@/components/admin/AdminI18nProvider";
 import type { DataTableColumn } from "@/components/admin/DataTable";
 import { RowActions } from "@/components/admin/RowActions";
 import { ApplicationStatusBadge } from "@/features/careers/components/ApplicationStatusBadge";
 import type { VacancyApplication } from "@/features/careers/types";
 
-/** Shown in place of a vacancy title for general applications. */
-export const GENERAL_APPLICATION_LABEL = "General application";
-
 interface Options {
   onOpen: (application: VacancyApplication) => void;
   onDelete: (application: VacancyApplication) => void;
+  i18n: AdminI18n;
 }
 
-export function getApplicationColumns({ onOpen, onDelete }: Options): DataTableColumn<VacancyApplication>[] {
+export function getApplicationColumns({ onOpen, onDelete, i18n }: Options): DataTableColumn<VacancyApplication>[] {
+  const { t, fmt, formatDate } = i18n;
+  const c = t.careers.applications.columns;
   return [
     {
       id: "name",
-      header: "Candidate",
+      header: c.candidate,
       sortable: true,
       mobile: "primary",
       className: "min-w-56",
@@ -31,18 +31,18 @@ export function getApplicationColumns({ onOpen, onDelete }: Options): DataTableC
     },
     {
       id: "vacancy",
-      header: "Vacancy",
+      header: c.vacancy,
       className: "min-w-48",
       cell: (application) =>
         application.vacancyTitle ? (
           <span className="line-clamp-1">{application.vacancyTitle}</span>
         ) : (
-          <span className="text-muted-foreground italic">{GENERAL_APPLICATION_LABEL}</span>
+          <span className="text-muted-foreground italic">{t.careers.general}</span>
         ),
     },
     {
       id: "cv",
-      header: "CV",
+      header: c.cv,
       className: "hidden lg:table-cell",
       cell: (application) =>
         application.cv ? (
@@ -56,22 +56,22 @@ export function getApplicationColumns({ onOpen, onDelete }: Options): DataTableC
     },
     {
       id: "createdAt",
-      header: "Received",
+      header: c.received,
       sortable: true,
       cell: (application) => <span className="whitespace-nowrap text-muted-foreground">{formatDate(application.createdAt, "dateTime")}</span>,
     },
-    { id: "status", header: "Status", sortable: true, cell: (application) => <ApplicationStatusBadge status={application.status} /> },
+    { id: "status", header: c.status, sortable: true, cell: (application) => <ApplicationStatusBadge status={application.status} /> },
     {
       id: "actions",
-      header: <span className="sr-only">Actions</span>,
+      header: <span className="sr-only">{c.actions}</span>,
       mobile: "actions",
       className: "w-12 text-right",
       cell: (application) => (
         <RowActions
-          label={`Actions for ${application.name}`}
+          label={fmt(t.shell.actions.actionsFor, { name: application.name })}
           actions={[
-            { label: "View", icon: EyeIcon, onSelect: () => onOpen(application) },
-            { label: "Delete", icon: Trash2Icon, destructive: true, separated: true, onSelect: () => onDelete(application) },
+            { label: t.careers.applications.view, icon: EyeIcon, onSelect: () => onOpen(application) },
+            { label: t.shell.actions.delete, icon: Trash2Icon, destructive: true, separated: true, onSelect: () => onDelete(application) },
           ]}
         />
       ),

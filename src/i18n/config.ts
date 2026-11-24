@@ -8,6 +8,9 @@ export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "ru";
 
+/** The order editors fill in content in the admin: Turkmen first, then Russian and English. */
+export const contentLocales = ["tk", "ru", "en"] as const satisfies readonly Locale[];
+
 /**
  * Pages outside the locale-prefixed site (the sign-in screens) learn their language
  * from `?lang=`, then this cookie, then the browser — resolved in `src/proxy.ts`

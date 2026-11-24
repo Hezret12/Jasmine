@@ -10,16 +10,18 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { SidebarNav } from "@/components/admin/SidebarNav";
 import { useSidebar } from "@/components/admin/SidebarProvider";
+import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 
 function HelpCard() {
+  const { t } = useAdminI18n();
   return (
     <div className="rounded-xl border bg-background p-3">
-      <p className="text-sm font-medium">Public website</p>
-      <p className="mt-0.5 text-xs text-muted-foreground">See how the catalog and news look to visitors.</p>
+      <p className="text-sm font-medium">{t.shell.sidebar.websiteTitle}</p>
+      <p className="mt-0.5 text-xs text-muted-foreground">{t.shell.sidebar.websiteText}</p>
       <Button asChild variant="outline" size="sm" className="mt-3 w-full">
         <Link href="/" target="_blank">
           <ExternalLinkIcon />
-          Open website
+          {t.shell.sidebar.openWebsite}
         </Link>
       </Button>
     </div>
@@ -29,6 +31,7 @@ function HelpCard() {
 /** Desktop / tablet sidebar (hidden below md). */
 export function Sidebar() {
   const { collapsed, toggleCollapsed } = useSidebar();
+  const { t } = useAdminI18n();
 
   return (
     <aside
@@ -55,13 +58,13 @@ export function Sidebar() {
               size={collapsed ? "icon" : "sm"}
               onClick={toggleCollapsed}
               className={cn("text-muted-foreground", !collapsed && "justify-start")}
-              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-label={collapsed ? t.shell.sidebar.expand : t.shell.sidebar.collapse}
             >
               {collapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
-              {!collapsed && "Collapse"}
+              {!collapsed && t.shell.sidebar.collapseShort}
             </Button>
           </TooltipTrigger>
-          {collapsed && <TooltipContent side="right">Expand sidebar</TooltipContent>}
+          {collapsed && <TooltipContent side="right">{t.shell.sidebar.expand}</TooltipContent>}
         </Tooltip>
       </div>
     </aside>
@@ -71,12 +74,13 @@ export function Sidebar() {
 /** Mobile navigation drawer (below md). */
 export function MobileSidebar() {
   const { mobileOpen, setMobileOpen } = useSidebar();
+  const { t } = useAdminI18n();
 
   return (
     <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
       <SheetContent side="left" className="w-72 bg-sidebar p-0">
-        <SheetTitle className="sr-only">Navigation</SheetTitle>
-        <SheetDescription className="sr-only">Admin navigation menu</SheetDescription>
+        <SheetTitle className="sr-only">{t.shell.header.navigation}</SheetTitle>
+        <SheetDescription className="sr-only">{t.shell.nav.label}</SheetDescription>
         <div className="flex h-16 items-center border-b px-4">
           <Logo href="/admin/dashboard" />
         </div>
