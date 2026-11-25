@@ -121,9 +121,7 @@ export default async function NewsArticlePage({ params }: { params: ArticleParam
             <span className="text-[var(--hero-soft)]">{minutes}</span>
           </p>
 
-          <h1
-            style={{ "--d": 260 } as React.CSSProperties}
-            className="mt-4 animate-rise text-3xl leading-[1.12] font-bold tracking-tight text-balance sm:text-4xl xl:text-[2.75rem]"
+          <h1 className="mt-4 animate-settle text-3xl leading-[1.12] font-bold tracking-tight text-balance sm:text-4xl xl:text-[2.75rem]"
           >
             {title}
           </h1>

@@ -1,10 +1,10 @@
 /**
  * Local development only: drops every table and type, then creates them again from
- * the schema. Follow with `npm run db:seed` for demo data.
+ * the migrations in ./drizzle. Follow with `npm run db:seed` for demo data.
  */
 import { sql } from "drizzle-orm";
 
-import { assertLocalDatabase, connect, databaseUrl, pushSchema, run } from "./lib";
+import { assertLocalDatabase, connect, databaseUrl, migrateSchema, run } from "./lib";
 
 run(async () => {
   assertLocalDatabase("reset the database");
@@ -16,6 +16,6 @@ run(async () => {
   } finally {
     await close();
   }
-  pushSchema();
-  console.log(`✔ "${databaseUrl().pathname.slice(1)}" was emptied and recreated from the schema`);
+  await migrateSchema();
+  console.log(`✔ "${databaseUrl().pathname.slice(1)}" was emptied and recreated from the migrations`);
 });

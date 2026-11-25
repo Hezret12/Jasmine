@@ -3,6 +3,7 @@ import { InfoIcon } from "lucide-react";
 import { contentLocales } from "@/i18n/config";
 import { fmt } from "@/i18n/admin/core";
 import { getAdminI18n } from "@/i18n/admin/server";
+import { inLocale } from "@/lib/localized";
 import { getCurrentUser } from "@/server/auth";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { FormSection } from "@/components/shared/FormSection";
@@ -47,7 +48,7 @@ export async function SettingsView() {
               <Detail label={s.phone} value={contacts.phone} />
               <Detail label={s.factoryPhone} value={contacts.factoryPhone} />
               {contentLocales.map((locale) => (
-                <Detail key={locale} label={fmt(s.address, { language: t.shell.languages[locale] })} value={contacts.address[locale]} />
+                <Detail key={locale} label={fmt(s.address, { language: t.shell.languages[locale] })} value={inLocale(contacts.address, locale)} />
               ))}
             </dl>
           </FormSection>

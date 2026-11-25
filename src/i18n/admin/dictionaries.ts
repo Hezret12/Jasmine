@@ -16,6 +16,8 @@ import { certificatesMessages } from "@/features/certificates/messages";
 import { careersMessages } from "@/features/careers/messages";
 import { contentMessages } from "@/features/content/messages";
 import { categoriesMessages } from "@/features/categories/messages";
+import { distributorsMessages } from "@/features/distributors/messages";
+import { messagesMessages } from "@/features/messages/messages";
 
 const pick = <T extends Record<AdminLocale, unknown>>(messages: T, locale: AdminLocale) => messages[locale] as T["en"];
 
@@ -32,6 +34,8 @@ export function buildAdminDictionary(locale: AdminLocale) {
     careers: pick(careersMessages, locale),
     content: pick(contentMessages, locale),
     categories: pick(categoriesMessages, locale),
+    distributors: pick(distributorsMessages, locale),
+    messages: pick(messagesMessages, locale),
   };
 }
 

@@ -3,6 +3,7 @@ import { ExternalLinkIcon, InboxIcon, PencilIcon, Trash2Icon } from "lucide-reac
 
 import type { AdminI18n } from "@/components/admin/AdminI18nProvider";
 import { defaultLocale, localizePath } from "@/i18n/config";
+import { inLocale } from "@/lib/localized";
 import type { DataTableColumn } from "@/components/admin/DataTable";
 import { RowActions } from "@/components/admin/RowActions";
 import { PublishStatusBadge } from "@/components/shared/PublishStatusBadge";
@@ -32,9 +33,9 @@ export function getVacancyColumns({ onDelete, i18n }: Options): DataTableColumn<
           href={vacancyEditHref(vacancy)}
           className="grid min-w-0 rounded-md leading-tight outline-none hover:[&>span:first-child]:text-primary focus-visible:ring-2 focus-visible:ring-ring/40"
         >
-          <span className="truncate font-medium">{vacancy.title[locale]}</span>
+          <span className="truncate font-medium">{inLocale(vacancy.title, locale)}</span>
           <span className="truncate text-xs text-muted-foreground">
-            {vacancy.department[locale]} · {vacancy.location[locale]}
+            {inLocale(vacancy.department, locale)} · {inLocale(vacancy.location, locale)}
           </span>
         </Link>
       ),
@@ -52,7 +53,7 @@ export function getVacancyColumns({ onDelete, i18n }: Options): DataTableColumn<
       cell: (vacancy) => (
         <Link
           href={vacancyApplicationsHref(vacancy)}
-          aria-label={fmt(plural(vacancy.applicationCount, t.careers.vacancies.applicationsFor), { title: vacancy.title[locale] })}
+          aria-label={fmt(plural(vacancy.applicationCount, t.careers.vacancies.applicationsFor), { title: inLocale(vacancy.title, locale) })}
           className="inline-flex items-center gap-1.5 rounded-md font-medium tabular-nums outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/40"
         >
           <InboxIcon aria-hidden className="size-3.5 text-muted-foreground" />
@@ -74,7 +75,7 @@ export function getVacancyColumns({ onDelete, i18n }: Options): DataTableColumn<
       className: "w-12 text-right",
       cell: (vacancy) => (
         <RowActions
-          label={fmt(t.shell.actions.actionsFor, { name: vacancy.title[locale] })}
+          label={fmt(t.shell.actions.actionsFor, { name: inLocale(vacancy.title, locale) })}
           actions={[
             { label: t.shell.actions.edit, icon: PencilIcon, href: vacancyEditHref(vacancy) },
             { label: t.careers.vacancies.viewApplications, icon: InboxIcon, href: vacancyApplicationsHref(vacancy) },

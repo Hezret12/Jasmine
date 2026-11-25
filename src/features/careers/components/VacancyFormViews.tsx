@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { FileXIcon } from "lucide-react";
 
 import { isNotFound, isSlugTaken } from "@/lib/action-result";
+import { inLocale } from "@/lib/localized";
 import { useAdminI18n, type AdminI18n } from "@/components/admin/AdminI18nProvider";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { EmptyState } from "@/components/admin/EmptyState";
@@ -68,7 +69,7 @@ function VacancyCreate({ onDone, onSaved }: EditorProps) {
   const handleSubmit = async (values: VacancyFormValues) => {
     try {
       const vacancy = await vacanciesApi.create(values);
-      toast.success(vacancy.status === "published" ? v.published : t.shell.saveToasts.draftSaved, { description: vacancy.title[locale] });
+      toast.success(vacancy.status === "published" ? v.published : t.shell.saveToasts.draftSaved, { description: inLocale(vacancy.title, locale) });
       onSaved();
       onDone();
     } catch (error) {
@@ -87,7 +88,7 @@ function VacancyEdit({ slug, onDone, onSaved }: EditorProps & { slug: string }) 
   const handleSubmit = async (values: VacancyFormValues) => {
     try {
       const saved = await vacanciesApi.update(slug, values);
-      toast.success(t.shell.saveToasts.saved, { description: saved.title[locale] });
+      toast.success(t.shell.saveToasts.saved, { description: inLocale(saved.title, locale) });
       onSaved();
       onDone();
     } catch (error) {

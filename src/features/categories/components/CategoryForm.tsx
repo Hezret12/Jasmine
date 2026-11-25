@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { slugify } from "@/lib/slug";
 import { contentLocales, type Locale } from "@/i18n/config";
 import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
+import { languageLabel } from "@/components/admin/language-label";
 import { FormActions } from "@/components/shared/FormActions";
 import { FormSection } from "@/components/shared/FormSection";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,7 @@ interface CategoryFormProps {
 
 /**
  * Category names in every language, its ID and its place in the filter. The ID follows
- * the English name until the editor changes it; whether it is free is checked on save.
+ * the Turkmen name until the editor changes it; whether it is free is checked on save.
  */
 export function CategoryForm({ mode, categoryId, defaultValues, onSubmit, onCancel, compact = false }: CategoryFormProps) {
   const { t } = useAdminI18n();
@@ -59,8 +60,8 @@ export function CategoryForm({ mode, categoryId, defaultValues, onSubmit, onCanc
       .catch(() => form.setValue("sortOrder", "0"));
   }, [mode, form]);
 
-  const syncSlug = (englishName: string) => {
-    if (mode === "create" && !form.getFieldState("slug").isDirty) form.setValue("slug", slugify(englishName).slice(0, 40));
+  const syncSlug = (turkmenName: string) => {
+    if (mode === "create" && !form.getFieldState("slug").isDirty) form.setValue("slug", slugify(turkmenName).slice(0, 40));
   };
 
   const submit = async (values: CategoryFormValues) => {
@@ -85,7 +86,7 @@ export function CategoryForm({ mode, categoryId, defaultValues, onSubmit, onCanc
           render={({ field }) => (
             <FormItem>
               <FormLabel>
-                {f.name} · {shell.languages[language]}
+                {f.name} · {languageLabel(shell, language)}
               </FormLabel>
               <FormControl>
                 <Input
@@ -94,7 +95,7 @@ export function CategoryForm({ mode, categoryId, defaultValues, onSubmit, onCanc
                   {...field}
                   onChange={(event) => {
                     field.onChange(event);
-                    if (language === "en") syncSlug(event.target.value);
+                    if (language === "tk") syncSlug(event.target.value);
                   }}
                 />
               </FormControl>

@@ -444,6 +444,10 @@ const ru = {
     adminCta: "Открыть панель управления",
     signOut: "Выйти",
     signingOut: "Выходим…",
+    statusLabel: "Статус",
+    sentOn: "Отправлено",
+    generalApplication: "Общий отклик",
+    statuses: { new: "Получен", reviewing: "На рассмотрении", interview: "Собеседование", hired: "Приняты", rejected: "Отказ" },
   },
 
   notFound: {

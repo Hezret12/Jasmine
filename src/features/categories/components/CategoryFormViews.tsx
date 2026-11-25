@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { TagIcon } from "lucide-react";
 
 import { isNotFound } from "@/lib/action-result";
+import { inLocale } from "@/lib/localized";
 import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -26,7 +27,7 @@ export function CategoryCreateView() {
   const handleSubmit = async (values: CategoryFormValues) => {
     try {
       const category = await categoriesApi.create(values);
-      toast.success(v.created, { description: category.name[locale] });
+      toast.success(v.created, { description: inLocale(category.name, locale) });
       router.push(LIST_HREF);
     } catch (error) {
       toast.error(v.createFailed, { description: errorText(error, t.shell.toasts.tryAgain) });
@@ -50,7 +51,7 @@ export function CategoryEditView({ id }: { id: string }) {
   const handleSubmit = async (values: CategoryFormValues) => {
     try {
       const saved = await categoriesApi.update(id, values);
-      toast.success(t.shell.saveToasts.saved, { description: saved.name[locale] });
+      toast.success(t.shell.saveToasts.saved, { description: inLocale(saved.name, locale) });
       router.push(LIST_HREF);
     } catch (error) {
       toast.error(v.saveFailed, { description: errorText(error, t.shell.toasts.tryAgain) });
@@ -59,7 +60,7 @@ export function CategoryEditView({ id }: { id: string }) {
 
   return (
     <div className="mx-auto grid w-full max-w-4xl gap-6">
-      <PageHeader backHref={LIST_HREF} backLabel={t.categories.titles.list} title={t.categories.titles.edit} description={category?.name[locale]} />
+      <PageHeader backHref={LIST_HREF} backLabel={t.categories.titles.list} title={t.categories.titles.edit} description={(category ? inLocale(category.name, locale) : undefined)} />
       {isLoading ? (
         <div className="grid gap-6">
           <Skeleton className="h-40 rounded-2xl" />

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { InboxIcon, SearchXIcon } from "lucide-react";
 
 import { useTableState } from "@/hooks/use-table-state";
+import { inLocale } from "@/lib/localized";
 import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { DataTable } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
@@ -46,7 +47,7 @@ export function ApplicationListView({ initialVacancy = "all" }: { initialVacancy
     () => [
       ...(vacancies ?? []).map((vacancy) => ({
         value: vacancy.slug,
-        label: vacancy.status === "published" ? vacancy.title[locale] : fmt(l.draftSuffix, { title: vacancy.title[locale] }),
+        label: vacancy.status === "published" ? inLocale(vacancy.title, locale) : fmt(l.draftSuffix, { title: inLocale(vacancy.title, locale) }),
       })),
       { value: "general", label: t.careers.general },
     ],

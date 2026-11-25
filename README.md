@@ -29,13 +29,17 @@ npm run dev               # http://localhost:3000
 
 | Script | What it does |
 | --- | --- |
-| `npm run db:push` | Creates or updates the tables to match `src/server/db/schema.ts` |
+| `npm run db:migrate` | Applies the SQL migrations in `drizzle/` that the database has not run yet. Safe on every deploy |
+| `npm run db:generate` | Writes a new migration in `drizzle/` from changes to `src/server/db/schema.ts` |
+| `npm run db:baseline` | Marks the migrations as applied on a local database created before migrations existed (once) |
 | `npm run db:seed` | Loads the demo content and the `mizemez` admin into an empty database. Local databases only |
-| `npm run db:setup` | `db:push` + `db:seed` |
-| `npm run db:reset` | Drops everything and recreates the tables. Local databases only |
+| `npm run db:setup` | `db:migrate` + `db:seed` |
+| `npm run db:reset` | Drops everything and recreates the tables from the migrations. Local databases only |
 | `npm run db:studio` | Opens Drizzle Studio to browse the data |
 
-Schema changes: edit `src/server/db/schema.ts`, then `npm run db:push`. There are no migration files yet on purpose: the schema is still changing. The initial migration is generated once, before the first production deploy, and from then on every change ships as a reviewed migration.
+Schema changes: edit `src/server/db/schema.ts`, run `npm run db:generate`, review the new SQL file in `drizzle/`, commit it, then `npm run db:migrate` (locally and on every deploy). Never edit a migration that has already run in production; add a new one instead.
+
+> A local database created before migrations existed (with the old `db:push`) needs `npm run db:baseline` once, so `db:migrate` does not try to create its tables again.
 
 The seed also creates the admin account **`mizemez`**. It has no password until authentication is added, so nobody can sign in with it yet.
 

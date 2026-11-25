@@ -8,6 +8,7 @@ import { PublishStatusBadge } from "@/components/shared/PublishStatusBadge";
 import { CertificateThumb } from "@/features/certificates/components/CertificateThumb";
 import { CertificateValidityBadge } from "@/features/certificates/components/CertificateValidityBadge";
 import type { Certificate } from "@/features/certificates/types";
+import { inLocale } from "@/lib/localized";
 
 export const certificateEditHref = (certificate: Pick<Certificate, "id">) => `/admin/certificates/${certificate.id}/edit`;
 
@@ -34,7 +35,7 @@ export function getCertificateColumns({ onDelete, i18n }: Options): DataTableCol
           <CertificateThumb file={certificate.file} sizes="40px" className="w-10 shrink-0 shadow-sm" />
           <span className="grid min-w-0 leading-tight">
             <span className="title truncate font-medium">{certificate.code}</span>
-            <span className="truncate text-xs text-muted-foreground">{certificate.name.ru}</span>
+            <span className="truncate text-xs text-muted-foreground">{inLocale(certificate.name, "ru")}</span>
           </span>
         </Link>
       ),

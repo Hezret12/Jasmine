@@ -10,6 +10,8 @@ export const shellMessages = defineMessages(
       dashboard: "Dashboard",
       products: "Products",
       categories: "Categories",
+      distributors: "Distributors",
+      messages: "Messages",
       news: "News",
       certificates: "Certificates",
       content: "Site content",
@@ -29,8 +31,6 @@ export const shellMessages = defineMessages(
       expand: "Expand sidebar",
       collapse: "Collapse sidebar",
       collapseShort: "Collapse",
-      websiteTitle: "Public website",
-      websiteText: "See how the catalog and news look to visitors.",
       openWebsite: "Open website",
     },
     account: {
@@ -72,6 +72,8 @@ export const shellMessages = defineMessages(
     table: { filters: "Filters", noResults: "No results" },
     languages: { ru: "Russian", tk: "Turkmen", en: "English" },
     contentIn: "{language} content",
+    optionalLanguage: "{language} (optional)",
+    optionalHint: "Optional: if left empty, the site shows the Turkmen text.",
     units: { ml: "ml", pcs: "pcs", mm: "mm", kg: "kg", kcal: "kcal", g: "g", mgL: "mg/L" },
     publishing: {
       title: "Publishing",
@@ -89,6 +91,10 @@ export const shellMessages = defineMessages(
       slugTaken: "This URL is already in use",
       slugTakenText: "Change the URL field and try again.",
     },
+    notFoundPage: {
+      title: "Page not found",
+      description: "This admin page does not exist or the link is incorrect.",
+    },
     errorPage: {
       title: "This page couldn't be displayed",
       description: "An unexpected error occurred. You can try again or go back to the dashboard.",
@@ -104,6 +110,7 @@ export const shellMessages = defineMessages(
       upload: "Couldn't upload the file.",
       uploadType: "This file type is not supported.",
       uploadSize: "The file is too large.",
+      uploadEmpty: "The file is empty.",
     },
     infinite: { loadMore: "Load more", loadingMore: "Loading more…", allShown: { one: "{count} item shown", other: "All {count} items shown" } },
   },
@@ -116,6 +123,8 @@ export const shellMessages = defineMessages(
         dashboard: "Обзор",
         products: "Продукция",
         categories: "Категории",
+        distributors: "Дистрибьюторы",
+        messages: "Сообщения",
         news: "Новости",
         certificates: "Сертификаты",
         content: "Тексты сайта",
@@ -135,8 +144,6 @@ export const shellMessages = defineMessages(
         expand: "Развернуть меню",
         collapse: "Свернуть меню",
         collapseShort: "Свернуть",
-        websiteTitle: "Сайт",
-        websiteText: "Посмотрите, как каталог и новости видят посетители.",
         openWebsite: "Открыть сайт",
       },
       account: {
@@ -178,6 +185,8 @@ export const shellMessages = defineMessages(
       table: { filters: "Фильтры", noResults: "Ничего не найдено" },
       languages: { ru: "Русский", tk: "Туркменский", en: "Английский" },
       contentIn: "{language}: тексты",
+      optionalLanguage: "{language} (необязательно)",
+      optionalHint: "Необязательно: если оставить пустым, на сайте будет текст на туркменском.",
       units: { ml: "мл", pcs: "шт.", mm: "мм", kg: "кг", kcal: "ккал", g: "г", mgL: "мг/л" },
       publishing: {
         title: "Публикация",
@@ -195,6 +204,10 @@ export const shellMessages = defineMessages(
         slugTaken: "Этот адрес уже занят",
         slugTakenText: "Измените поле URL и попробуйте ещё раз.",
       },
+      notFoundPage: {
+        title: "Страница не найдена",
+        description: "Такой страницы в админке нет или ссылка неверна.",
+      },
       errorPage: {
         title: "Не удалось показать страницу",
         description: "Произошла непредвиденная ошибка. Попробуйте ещё раз или вернитесь к обзору.",
@@ -210,6 +223,7 @@ export const shellMessages = defineMessages(
         upload: "Не удалось загрузить файл.",
         uploadType: "Этот тип файла не поддерживается.",
         uploadSize: "Файл слишком большой.",
+        uploadEmpty: "Файл пустой.",
       },
       infinite: {
         loadMore: "Загрузить ещё",
@@ -225,6 +239,8 @@ export const shellMessages = defineMessages(
         dashboard: "Syn",
         products: "Önümler",
         categories: "Kategoriýalar",
+        distributors: "Distribýutorlar",
+        messages: "Hatlar",
         news: "Habarlar",
         certificates: "Şahadatnamalar",
         content: "Saýtyň tekstleri",
@@ -244,8 +260,6 @@ export const shellMessages = defineMessages(
         expand: "Menýuny giňeltmek",
         collapse: "Menýuny ýygnamak",
         collapseShort: "Ýygnamak",
-        websiteTitle: "Saýt",
-        websiteText: "Katalogyň we habarlaryň myhmanlara nähili görünýändigine serediň.",
         openWebsite: "Saýty açmak",
       },
       account: {
@@ -287,6 +301,8 @@ export const shellMessages = defineMessages(
       table: { filters: "Süzgüçler", noResults: "Hiç zat tapylmady" },
       languages: { ru: "Rus dili", tk: "Türkmen dili", en: "Iňlis dili" },
       contentIn: "{language}: tekstler",
+      optionalLanguage: "{language} (hökmany däl)",
+      optionalHint: "Hökmany däl: boş goýulsa, saýtda türkmen dilindäki tekst görkeziler.",
       units: { ml: "ml", pcs: "sany", mm: "mm", kg: "kg", kcal: "kkal", g: "g", mgL: "mg/l" },
       publishing: {
         title: "Çap etmek",
@@ -304,6 +320,10 @@ export const shellMessages = defineMessages(
         slugTaken: "Bu salgy eýýäm eýelenen",
         slugTakenText: "URL meýdançasyny üýtgedip, täzeden synanyşyň.",
       },
+      notFoundPage: {
+        title: "Sahypa tapylmady",
+        description: "Admin panelde beýle sahypa ýok ýa-da salgy nädogry.",
+      },
       errorPage: {
         title: "Sahypany görkezip bolmady",
         description: "Garaşylmadyk ýalňyşlyk ýüze çykdy. Täzeden synanyşyň ýa-da syn sahypasyna dolanyň.",
@@ -319,6 +339,7 @@ export const shellMessages = defineMessages(
         upload: "Faýly ýükläp bolmady.",
         uploadType: "Bu faýl görnüşi goldanmaýar.",
         uploadSize: "Faýl gaty uly.",
+        uploadEmpty: "Faýl boş.",
       },
       infinite: { loadMore: "Ýene ýükle", loadingMore: "Ýüklenýär…", allShown: { one: "{count} ýazgy görkezildi", other: "Ähli {count} ýazgy görkezildi" } },
     },

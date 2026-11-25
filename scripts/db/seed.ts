@@ -1,6 +1,6 @@
 /**
  * Local development only: fills an empty database with the demo content the site
- * used to read from `mockData.ts`. Real content is entered in the admin.
+ * kept in `scripts/db/seed-data/`. Real content is entered in the admin.
  *
  * Also creates the default administrator `mizemez`, with the password from
  * SEED_ADMIN_PASSWORD in .env.local.
@@ -15,11 +15,11 @@ import { count } from "drizzle-orm";
 import { siteConfig } from "../../src/config/site";
 import { locales, type Localized } from "../../src/i18n/config";
 import { getDictionary } from "../../src/i18n";
-import { mockApplications, mockVacancies } from "../../src/features/careers/mockData";
-import { mockCategories, mockFlavors } from "../../src/features/catalog/mockData";
-import { mockCertificates } from "../../src/features/certificates/mockData";
-import { mockDistributors } from "../../src/features/distributors/mockData";
-import { mockNews } from "../../src/features/news/mockData";
+import { mockApplications, mockVacancies } from "./seed-data/careers";
+import { mockCategories, mockFlavors } from "./seed-data/catalog";
+import { mockCertificates } from "./seed-data/certificates";
+import { mockDistributors } from "./seed-data/distributors";
+import { mockNews } from "./seed-data/news";
 import { createStaffAccount } from "./accounts";
 import { assertLocalDatabase, connect, run, schema } from "./lib";
 

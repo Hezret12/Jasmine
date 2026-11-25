@@ -8,6 +8,8 @@ import "server-only";
 import { eq } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 
+import { withTurkmenFallback } from "@/lib/localized";
+
 import { siteConfig } from "@/config/site";
 import { getDictionary } from "@/i18n";
 import { locales, type Localized } from "@/i18n/config";
@@ -40,4 +42,4 @@ export async function loadSiteContacts(): Promise<SiteContacts> {
 }
 
 /** For the public site: cached until the contacts change in the admin. */
-export const getSiteContacts = unstable_cache(loadSiteContacts, ["site-settings:contacts"], { tags: [SETTINGS_TAG] });
+export const getSiteContacts = unstable_cache(async () => withTurkmenFallback(await loadSiteContacts()), ["site-settings:contacts:v2"], { tags: [SETTINGS_TAG] });

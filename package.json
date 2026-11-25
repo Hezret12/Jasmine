@@ -11,9 +11,11 @@
     "start": "next start",
     "lint": "eslint .",
     "db:create-local": "tsx scripts/db/create-local.ts",
-    "db:push": "drizzle-kit push",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/db/migrate.ts",
+    "db:baseline": "tsx scripts/db/baseline.ts",
     "db:seed": "tsx scripts/db/seed.ts",
-    "db:setup": "npm run db:push && npm run db:seed",
+    "db:setup": "npm run db:migrate && npm run db:seed",
     "db:reset": "tsx scripts/db/reset.ts",
     "db:create-admin": "tsx scripts/db/create-admin.ts",
     "db:studio": "drizzle-kit studio"

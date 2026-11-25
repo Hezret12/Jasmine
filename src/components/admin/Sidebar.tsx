@@ -15,16 +15,12 @@ import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 function HelpCard() {
   const { t } = useAdminI18n();
   return (
-    <div className="rounded-xl border bg-background p-3">
-      <p className="text-sm font-medium">{t.shell.sidebar.websiteTitle}</p>
-      <p className="mt-0.5 text-xs text-muted-foreground">{t.shell.sidebar.websiteText}</p>
-      <Button asChild variant="outline" size="sm" className="mt-3 w-full">
-        <Link href="/" target="_blank">
-          <ExternalLinkIcon />
-          {t.shell.sidebar.openWebsite}
-        </Link>
-      </Button>
-    </div>
+    <Button asChild variant="outline" size="sm" className="w-full">
+      <Link href="/" target="_blank">
+        <ExternalLinkIcon />
+        {t.shell.sidebar.openWebsite}
+      </Link>
+    </Button>
   );
 }
 

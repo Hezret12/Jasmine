@@ -1,6 +1,7 @@
 import { getSessionCookie } from "better-auth/cookies";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { ADMIN_PATH_HEADER } from "@/server/auth/paths";
 import { defaultLocale, isLocale, LOCALE_COOKIE, LOCALE_HEADER, localizePath, type Locale } from "@/i18n/config";
 
 /**
@@ -35,7 +36,13 @@ const valid = (value: string | null | undefined): Locale | null => (value && isL
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
-    if (getSessionCookie(request)) return NextResponse.next();
+    if (getSessionCookie(request)) {
+      // The cookie is only checked for presence here. Tell the admin layout which
+      // page was asked for, so an invalid session still returns there after sign-in.
+      const headers = new Headers(request.headers);
+      headers.set(ADMIN_PATH_HEADER, pathname + search);
+      return NextResponse.next({ request: { headers } });
+    }
     const login = new URL("/login", request.url);
     login.searchParams.set("next", pathname + search);
     return NextResponse.redirect(login, 307);

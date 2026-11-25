@@ -7,6 +7,7 @@ import { PackageIcon, PlusIcon, SearchXIcon } from "lucide-react";
 import { publishStatusOptions, type PublishStatus } from "@/lib/publish-status";
 import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { useTableState } from "@/hooks/use-table-state";
+import { inLocale } from "@/lib/localized";
 import { DataTable } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -47,7 +48,7 @@ export function ProductsListView() {
   const l = t.catalog.list;
   const columns = useMemo(() => getProductColumns({ onDelete: setToDelete, i18n }), [i18n]);
   const { data: categories } = useCategoryOptions();
-  const categoryOptions = (categories ?? []).map((category) => ({ value: category.id, label: category.name[locale] }));
+  const categoryOptions = (categories ?? []).map((category) => ({ value: category.id, label: inLocale(category.name, locale) }));
 
   return (
     <div className="flex flex-col gap-6 md:min-h-0 md:flex-1">

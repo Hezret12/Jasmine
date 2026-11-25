@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ExternalLinkIcon, PencilIcon, Trash2Icon } from "lucide-react";
 
 import { defaultLocale, localizePath } from "@/i18n/config";
+import { inLocale } from "@/lib/localized";
 import { sitePaths } from "@/config/site";
 import type { DataTableColumn } from "@/components/admin/DataTable";
 import { RowActions } from "@/components/admin/RowActions";
@@ -21,7 +22,7 @@ export function ProductIdentity({ flavor }: { flavor: Pick<Flavor, "image" | "na
       </span>
       <div className="grid min-w-0 leading-tight">
         <span className="truncate font-medium">{flavor.name}</span>
-        <span className="truncate text-xs text-muted-foreground">{flavor.subtitle.ru}</span>
+        <span className="truncate text-xs text-muted-foreground">{inLocale(flavor.subtitle, "ru")}</span>
       </div>
     </div>
   );
@@ -58,7 +59,7 @@ export function getProductColumns({ onDelete, i18n }: Options): DataTableColumn<
       cell: (flavor) => (
         <span className="inline-flex items-center gap-2 text-muted-foreground">
           <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: flavor.accent }} />
-          {flavor.category.name[locale]}
+          {inLocale(flavor.category.name, locale)}
         </span>
       ),
     },

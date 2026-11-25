@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { optionalTranslation } from "@/lib/optional-translation";
+
 import type { Dictionary } from "@/i18n";
 import type { AdminDictionary } from "@/i18n/admin/dictionaries";
 import { PUBLISH_STATUSES } from "@/lib/publish-status";
@@ -11,7 +13,7 @@ import { EMPLOYMENT_TYPES } from "@/features/careers/types";
    ---------------------------------------------------------------------------- */
 
 
-/** Every language is required because each vacancy is published on `/ru`, `/tk` and `/en`. */
+/** Turkmen is required; Russian and English are optional (the site shows the Turkmen text where they are empty). */
 export function createVacancyFormSchema(m: AdminDictionary["careers"]["validation"]) {
   const title = z.string().trim().min(3, m.title).max(100, m.titleLong);
   const short = z.string().trim().min(2, m.required).max(60, m.shortLong);
@@ -20,13 +22,13 @@ export function createVacancyFormSchema(m: AdminDictionary["careers"]["validatio
   const list = z.string().trim().min(1, m.list).max(2000, m.listLong);
 
   return z.object({
-  titleRu: title,
-  departmentRu: short,
-  locationRu: short,
-  summaryRu: summary,
-  responsibilitiesRu: list,
-  requirementsRu: list,
-  benefitsRu: list,
+  titleRu: optionalTranslation(title),
+  departmentRu: optionalTranslation(short),
+  locationRu: optionalTranslation(short),
+  summaryRu: optionalTranslation(summary),
+  responsibilitiesRu: optionalTranslation(list),
+  requirementsRu: optionalTranslation(list),
+  benefitsRu: optionalTranslation(list),
   titleTk: title,
   departmentTk: short,
   locationTk: short,
@@ -34,13 +36,13 @@ export function createVacancyFormSchema(m: AdminDictionary["careers"]["validatio
   responsibilitiesTk: list,
   requirementsTk: list,
   benefitsTk: list,
-  titleEn: title,
-  departmentEn: short,
-  locationEn: short,
-  summaryEn: summary,
-  responsibilitiesEn: list,
-  requirementsEn: list,
-  benefitsEn: list,
+  titleEn: optionalTranslation(title),
+  departmentEn: optionalTranslation(short),
+  locationEn: optionalTranslation(short),
+  summaryEn: optionalTranslation(summary),
+  responsibilitiesEn: optionalTranslation(list),
+  requirementsEn: optionalTranslation(list),
+  benefitsEn: optionalTranslation(list),
   employmentType: z.enum(EMPLOYMENT_TYPES, { error: m.employmentType }),
   publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, m.date),
   status: z.enum(PUBLISH_STATUSES, { error: m.status }),

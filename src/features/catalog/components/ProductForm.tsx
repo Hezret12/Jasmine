@@ -11,7 +11,9 @@ import { cn } from "@/lib/utils";
 import { publishStatusOptions } from "@/lib/publish-status";
 import { slugify } from "@/lib/slug";
 import { contentLocales, type Locale } from "@/i18n/config";
+import { inLocale } from "@/lib/localized";
 import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
+import { languageLabel, withOptionalHint } from "@/components/admin/language-label";
 import { ImageFileInfo } from "@/components/admin/ImageFileInfo";
 import { UploadButton } from "@/components/admin/UploadButton";
 import { FormActions } from "@/components/shared/FormActions";
@@ -57,7 +59,8 @@ function CardPreview({ control, categories }: { control: FormControlType; catego
   const { locale, t } = useAdminI18n();
   const [image, accent, category, name] = useWatch({ control, name: ["image", "accent", "category", "name"] });
   const validAccent = /^#[0-9a-f]{6}$/i.test(accent ?? "") ? accent : "#999999";
-  const categoryLabel = categories.find((item) => item.id === category)?.name[locale];
+  const selectedCategory = categories.find((item) => item.id === category);
+  const categoryLabel = selectedCategory ? inLocale(selectedCategory.name, locale) : undefined;
   const [fullScreen, setFullScreen] = useState(false);
 
   return (
@@ -365,7 +368,7 @@ export function ProductForm({ mode, defaultValues, onSubmit, onCancel }: Product
                         <SelectContent>
                           {(categories ?? []).map((category) => (
                             <SelectItem key={category.id} value={category.id}>
-                              {category.name[locale]}
+                              {inLocale(category.name, locale)}
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -391,8 +394,8 @@ export function ProductForm({ mode, defaultValues, onSubmit, onCancel }: Product
               return (
                 <FormSection
                   key={language}
-                  title={fmt(shell.contentIn, { language: shell.languages[language] })}
-                  description={fmt(f.languageText, { language: shell.languages[language], path: `/${language}/catalog` })}
+                  title={fmt(shell.contentIn, { language: languageLabel(shell, language) })}
+                  description={withOptionalHint(shell, language, fmt(f.languageText, { language: shell.languages[language], path: `/${language}/catalog` }))}
                 >
                   <FormField
                     control={form.control}

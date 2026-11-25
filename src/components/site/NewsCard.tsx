@@ -108,7 +108,8 @@ export function NewsLeadCard({
         src={article.images[0]}
         alt=""
         fill
-        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
         sizes={hero ? "(min-width: 1280px) 1216px, 100vw" : "(min-width: 1280px) 680px, (min-width: 1024px) 56vw, 100vw"}
         className="-z-10 object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
       />

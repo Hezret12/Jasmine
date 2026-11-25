@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { optionalTranslation } from "@/lib/optional-translation";
+
 import type { AdminDictionary } from "@/i18n/admin/dictionaries";
 
 /** Company contacts form. Phones allow digits, spaces, `+`, `-` and brackets: `+993 (65) 00-00-00`. */
@@ -14,8 +16,8 @@ export function createContactsSchema(m: AdminDictionary["settings"]["contactsVal
     phone,
     factoryPhone: phone,
     addressTk: address,
-    addressRu: address,
-    addressEn: address,
+    addressRu: optionalTranslation(address),
+    addressEn: optionalTranslation(address),
   });
 }
 

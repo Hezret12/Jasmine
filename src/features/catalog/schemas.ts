@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { optionalTranslation } from "@/lib/optional-translation";
+
 import { fmt } from "@/i18n/admin/core";
 import type { AdminDictionary } from "@/i18n/admin/dictionaries";
 import { PUBLISH_STATUSES } from "@/lib/publish-status";
@@ -79,15 +81,15 @@ export function createFlavorFormSchema(m: Messages, units: Units) {
     status: z.enum(PUBLISH_STATUSES, { error: m.status }),
     image: z.string().min(1, m.image),
     accent: z.string().regex(/^#[0-9a-f]{6}$/i, m.accent),
-    subtitleRu: subtitle,
+    subtitleRu: optionalTranslation(subtitle),
     subtitleTk: subtitle,
-    descriptionRu: description,
+    descriptionRu: optionalTranslation(description),
     descriptionTk: description,
-    ingredientsRu: ingredients,
+    ingredientsRu: optionalTranslation(ingredients),
     ingredientsTk: ingredients,
-    subtitleEn: subtitle,
-    descriptionEn: description,
-    ingredientsEn: ingredients,
+    subtitleEn: optionalTranslation(subtitle),
+    descriptionEn: optionalTranslation(description),
+    ingredientsEn: optionalTranslation(ingredients),
     // Nutrition, per 100 ml (caffeine per litre, as on the label)
     energyKcal: decimal(1000, m.energy, units.kcal),
     carbsG: decimal(100, m.carbs, units.g),

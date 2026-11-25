@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ id: row.id, url: mediaUrl(row), name: row.originalName, size: row.sizeBytes, mimeType: row.mimeType });
   } catch (error) {
     if (error instanceof UploadError) {
-      const message = error.reason === "size" ? t.shell.errors.uploadSize : t.shell.errors.uploadType;
+      const message = { size: t.shell.errors.uploadSize, empty: t.shell.errors.uploadEmpty, type: t.shell.errors.uploadType }[error.reason];
       return NextResponse.json({ error: message }, { status: 400 });
     }
     console.error("[media upload]", error);

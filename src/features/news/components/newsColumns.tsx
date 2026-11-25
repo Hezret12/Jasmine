@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ExternalLinkIcon, PencilIcon, Trash2Icon } from "lucide-react";
 
 import { defaultLocale, localizePath } from "@/i18n/config";
+import { inLocale } from "@/lib/localized";
 import { useAdminI18n, type AdminI18n } from "@/components/admin/AdminI18nProvider";
 import type { DataTableColumn } from "@/components/admin/DataTable";
 import { RowActions } from "@/components/admin/RowActions";
@@ -14,7 +15,7 @@ export const newsEditHref = (article: Pick<NewsArticle, "slug">) => `/admin/news
 /** Cover thumbnail with the title in the admin's language, and the Russian one under it. */
 export function NewsIdentity({ article }: { article: Pick<NewsArticle, "images" | "title"> }) {
   const { locale, t } = useAdminI18n();
-  const secondary = locale === "ru" ? article.title.tk : article.title.ru;
+  const secondary = locale === "ru" ? article.title.tk : inLocale(article.title, "ru");
   return (
     <div className="flex min-w-0 items-center gap-3">
       <span className="relative block h-11 w-16 shrink-0 overflow-hidden rounded-lg border bg-muted">
@@ -27,7 +28,7 @@ export function NewsIdentity({ article }: { article: Pick<NewsArticle, "images" 
         )}
       </span>
       <div className="grid min-w-0 leading-tight">
-        <span className="truncate font-medium">{article.title[locale]}</span>
+        <span className="truncate font-medium">{inLocale(article.title, locale)}</span>
         <span className="truncate text-xs text-muted-foreground">{secondary}</span>
       </div>
     </div>
@@ -78,7 +79,7 @@ export function getNewsColumns({ onDelete, i18n }: Options): DataTableColumn<New
       className: "w-12 text-right",
       cell: (article) => (
         <RowActions
-          label={fmt(t.shell.actions.actionsFor, { name: article.title[locale] })}
+          label={fmt(t.shell.actions.actionsFor, { name: inLocale(article.title, locale) })}
           actions={[
             { label: t.shell.actions.edit, icon: PencilIcon, href: newsEditHref(article) },
             {

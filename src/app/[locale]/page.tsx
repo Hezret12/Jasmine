@@ -53,9 +53,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         imageClassName="object-[70%_center]"
         className="lg:min-h-[720px]"
       >
-        <h1
-          style={{ "--d": 200 } as React.CSSProperties}
-          className="animate-rise text-[2rem] leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl xl:text-[3.5rem]"
+        <h1 className="animate-settle text-[2rem] leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl xl:text-[3.5rem]"
         >
           <span className="sm:whitespace-nowrap">{t.hero.titleLead}</span> <br className="hidden sm:block" />
           <span className="text-[var(--hero-accent)]">{t.hero.titleAccent}</span>

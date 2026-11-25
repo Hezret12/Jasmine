@@ -1,14 +1,16 @@
 import { z } from "zod";
 
+import { optionalTranslation } from "@/lib/optional-translation";
+
 import type { AdminDictionary } from "@/i18n/admin/dictionaries";
 
-/** Admin category form; the name is required in every language of the site. */
+/** Admin category form; the Turkmen name is required, Russian and English are optional. */
 export function createCategoryFormSchema(m: AdminDictionary["categories"]["validation"]) {
   const name = z.string().trim().min(2, m.name).max(40, m.nameLong);
   return z.object({
     nameTk: name,
-    nameRu: name,
-    nameEn: name,
+    nameRu: optionalTranslation(name),
+    nameEn: optionalTranslation(name),
     slug: z
       .string()
       .trim()

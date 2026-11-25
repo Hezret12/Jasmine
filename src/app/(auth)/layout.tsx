@@ -72,7 +72,8 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
             src="/images/factory/bottling-line.jpg"
             alt=""
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="55vw"
             className="-z-10 animate-hero-image object-cover"
           />

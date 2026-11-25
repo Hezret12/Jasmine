@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { FileXIcon } from "lucide-react";
 
 import { isNotFound, isSlugTaken } from "@/lib/action-result";
+import { inLocale } from "@/lib/localized";
 import { useAdminI18n, type AdminI18n } from "@/components/admin/AdminI18nProvider";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { EmptyState } from "@/components/admin/EmptyState";
@@ -37,7 +38,7 @@ function NewsCreate({ onDone, onSaved }: EditorProps) {
   const handleSubmit = async (values: NewsFormValues) => {
     try {
       const article = await newsApi.create(values);
-      toast.success(article.status === "published" ? t.shell.saveToasts.published : t.shell.saveToasts.draftSaved, { description: article.title[locale] });
+      toast.success(article.status === "published" ? t.shell.saveToasts.published : t.shell.saveToasts.draftSaved, { description: inLocale(article.title, locale) });
       onSaved();
       onDone();
     } catch (error) {
@@ -56,7 +57,7 @@ function NewsEdit({ slug, onDone, onSaved }: EditorProps & { slug: string }) {
   const handleSubmit = async (values: NewsFormValues) => {
     try {
       const saved = await newsApi.update(slug, values);
-      toast.success(t.shell.saveToasts.saved, { description: saved.title[locale] });
+      toast.success(t.shell.saveToasts.saved, { description: inLocale(saved.title, locale) });
       onSaved();
       onDone();
     } catch (error) {

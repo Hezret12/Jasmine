@@ -23,7 +23,7 @@ import { toParagraphs } from "@/features/news/utils";
 
 const texts = async () => (await getAdminI18n()).t;
 
-const SORT_COLUMNS = { title: sql`${news.title}->>'ru'`, status: news.status, publishedAt: news.publishedAt } as const;
+const SORT_COLUMNS = { title: sql`${news.title}->>'tk'`, status: news.status, publishedAt: news.publishedAt } as const;
 
 function filtersOf(params: ListParams<NewsFilters>): SQL | undefined {
   const conditions: SQL[] = [];

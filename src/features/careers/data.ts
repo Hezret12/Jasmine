@@ -7,6 +7,8 @@ import "server-only";
 import { and, asc, count, desc, eq, type SQL } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 
+import { withTurkmenFallback } from "@/lib/localized";
+
 import { db } from "@/server/db";
 import { application, media, vacancy } from "@/server/db/schema";
 import { mediaUrl } from "@/server/media";
@@ -96,17 +98,18 @@ const published = eq(vacancy.status, "published");
 
 /** Open vacancies, newest first. Cached until vacancies change in the admin. */
 export const getVacancies = unstable_cache(
-  async (): Promise<Vacancy[]> => (await db.select().from(vacancy).where(published).orderBy(desc(vacancy.publishedAt), asc(vacancy.id))).map(toVacancy),
-  ["careers:published"],
+  async (): Promise<Vacancy[]> =>
+    withTurkmenFallback((await db.select().from(vacancy).where(published).orderBy(desc(vacancy.publishedAt), asc(vacancy.id))).map(toVacancy)),
+  ["careers:published:v2"],
   { tags: [CAREERS_TAG] },
 );
 
 export const getVacancy = unstable_cache(
   async (slug: string): Promise<Vacancy | undefined> => {
     const [row] = await db.select().from(vacancy).where(and(eq(vacancy.slug, slug), published));
-    return row ? toVacancy(row) : undefined;
+    return row ? withTurkmenFallback(toVacancy(row)) : undefined;
   },
-  ["careers:vacancy"],
+  ["careers:vacancy:v2"],
   { tags: [CAREERS_TAG] },
 );
 

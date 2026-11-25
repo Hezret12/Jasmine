@@ -443,6 +443,10 @@ const tk: Dictionary = {
     adminCta: "Dolandyryş paneline geçmek",
     signOut: "Çykmak",
     signingOut: "Çykylýar…",
+    statusLabel: "Ýagdaýy",
+    sentOn: "Iberildi",
+    generalApplication: "Umumy ýüz tutma",
+    statuses: { new: "Kabul edildi", reviewing: "Seredilýär", interview: "Söhbetdeşlik", hired: "Işe alyndy", rejected: "Ret edildi" },
   },
 
   notFound: {

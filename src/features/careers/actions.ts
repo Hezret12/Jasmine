@@ -35,7 +35,7 @@ const texts = async () => (await getAdminI18n()).t;
    ---------------------------------------------------------------------------- */
 
 const VACANCY_SORT = {
-  title: sql`${vacancy.title}->>'ru'`,
+  title: sql`${vacancy.title}->>'tk'`,
   status: vacancy.status,
   publishedAt: vacancy.publishedAt,
   applicationCount: sql`"applications"."total"`,

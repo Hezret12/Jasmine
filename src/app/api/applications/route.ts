@@ -7,6 +7,7 @@ import { db } from "@/server/db";
 import { application } from "@/server/db/schema";
 import { allow, clientAddress } from "@/server/rate-limit";
 import { deleteUnusedMedia, saveUpload, UploadError } from "@/server/media";
+import { inLocale } from "@/lib/localized";
 import { findOpenVacancy } from "@/features/careers/data";
 import { createApplicationSchema } from "@/features/careers/schemas";
 
@@ -51,7 +52,7 @@ export async function POST(request: Request) {
       .insert(application)
       .values({
         vacancyId: vacancy?.id ?? null,
-        vacancyTitle: vacancy?.title.ru ?? null,
+        vacancyTitle: vacancy ? inLocale(vacancy.title, "ru") : null,
         userId: user?.id ?? null,
         name: values.name,
         phone: values.phone,

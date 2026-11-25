@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { unwrap } from "@/lib/action-result";
 import { contentLocales, type Locale } from "@/i18n/config";
 import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
+import { languageLabel } from "@/components/admin/language-label";
 import { FormSection } from "@/components/shared/FormSection";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -93,7 +94,7 @@ export function ContactsForm({ contacts }: { contacts: SiteContacts }) {
                 name={ADDRESS_FIELD[language]}
                 render={({ field }) => (
                   <FormItem className="sm:col-span-2">
-                    <FormLabel>{fmt(s.address, { language: t.shell.languages[language] })}</FormLabel>
+                    <FormLabel>{fmt(s.address, { language: languageLabel(t.shell, language) })}</FormLabel>
                     <FormControl>
                       <Input lang={language} autoComplete="off" {...field} />
                     </FormControl>

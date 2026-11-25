@@ -443,6 +443,10 @@ const en: Dictionary = {
     adminCta: "Open the admin panel",
     signOut: "Sign out",
     signingOut: "Signing out…",
+    statusLabel: "Status",
+    sentOn: "Sent",
+    generalApplication: "General application",
+    statuses: { new: "Received", reviewing: "Under review", interview: "Interview", hired: "Hired", rejected: "Not selected" },
   },
 
   notFound: {

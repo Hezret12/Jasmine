@@ -345,6 +345,15 @@
   }
 }
 
+/* For the main heading and photo of a page (what Google measures as the Largest
+   Contentful Paint): visible from the first frame, only sliding into place.
+   Fading them in from opacity 0 would delay that measurement. */
+@utility animate-settle {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
 @utility animate-rise {
   @media (prefers-reduced-motion: no-preference) {
     animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -361,8 +370,13 @@
 
 @keyframes hero-image {
   from {
-    opacity: 0;
     transform: scale(1.08);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(14px);
   }
 }
 

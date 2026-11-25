@@ -46,7 +46,7 @@ export function PageHero({ eyebrow, title, description, mirrored = false, childr
           eyebrow={eyebrow}
           title={title}
           description={description}
-          className="animate-in duration-700 fill-mode-both fade-in slide-in-from-bottom-6"
+          className="animate-settle"
         />
         {children && (
           <div className="mt-7 animate-in delay-150 duration-700 fill-mode-both fade-in slide-in-from-bottom-4">{children}</div>

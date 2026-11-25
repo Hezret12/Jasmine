@@ -56,7 +56,8 @@ export function FlavorCard({
             src={flavor.image}
             alt={`${siteConfig.brand} ${flavor.name} — ${flavor.subtitle[locale]}`}
             fill
-            priority={priority}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
             sizes="(min-width: 1280px) 290px, (min-width: 1024px) 31vw, 50vw"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />

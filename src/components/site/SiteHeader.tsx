@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { CircleUserRoundIcon, MenuIcon, UserRoundIcon, XIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { authClient } from "@/lib/auth-client";
+import { useSessionHint } from "@/lib/session-hint";
 import { homeForRole } from "@/lib/auth-routes";
 import { mainNavigation, sitePaths } from "@/config/site";
 import { localizePath, type Locale } from "@/i18n/config";
@@ -25,10 +25,9 @@ function subscribeToScroll(onChange: () => void) {
  * The session is read in the browser, so the pages themselves stay static.
  */
 function useAccountLink(locale: Locale, nav: Dictionary["nav"]) {
-  const { data } = authClient.useSession();
-  const role = (data?.user as { role?: string | null } | undefined)?.role;
-  return data
-    ? { href: homeForRole(role, locale), label: nav.account, signedIn: true }
+  const session = useSessionHint();
+  return session
+    ? { href: homeForRole(session.role, locale), label: nav.account, signedIn: true }
     : { href: `/login?lang=${locale}`, label: nav.signIn, signedIn: false };
 }
 

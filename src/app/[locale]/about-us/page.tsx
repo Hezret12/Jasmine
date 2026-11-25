@@ -76,7 +76,7 @@ export default async function AboutUsPage({ params }: { params: LocaleParams }) 
           title={t.aboutUs.title}
           description={t.aboutUs.lead}
           inverted
-          className="animate-rise [--d:180]"
+          className="animate-settle"
         />
         <Link
           href={localizePath(locale, sitePaths.catalog)}

@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { categoriesApi } from "@/features/categories/api";
 import { CategoryForm } from "@/features/categories/components/CategoryForm";
 import type { ProductCategory } from "@/features/categories/types";
+import { inLocale } from "@/lib/localized";
 
 interface QuickCategoryDialogProps {
   open: boolean;
@@ -34,7 +35,7 @@ export function QuickCategoryDialog({ open, onOpenChange, onCreated }: QuickCate
             onSubmit={async (values) => {
               try {
                 const category = await categoriesApi.create(values);
-                toast.success(c.views.created, { description: category.name[locale] });
+                toast.success(c.views.created, { description: inLocale(category.name, locale) });
                 onCreated(category);
                 onOpenChange(false);
               } catch (error) {

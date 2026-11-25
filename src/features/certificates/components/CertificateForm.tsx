@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { publishStatusOptions } from "@/lib/publish-status";
 import { contentLocales, type Locale } from "@/i18n/config";
 import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
+import { languageLabel, withOptionalHint } from "@/components/admin/language-label";
 import { FormActions } from "@/components/shared/FormActions";
 import { FormSection } from "@/components/shared/FormSection";
 import { Button } from "@/components/ui/button";
@@ -166,8 +167,8 @@ export function CertificateForm({ mode, defaultValues, onSubmit, onCancel }: Cer
               return (
               <FormSection
                 key={language}
-                title={fmt(shell.contentIn, { language: shell.languages[language] })}
-                description={fmt(f.languageText, { language: shell.languages[language], path: `/${language}` })}
+                title={fmt(shell.contentIn, { language: languageLabel(shell, language) })}
+                description={withOptionalHint(shell, language, fmt(f.languageText, { language: shell.languages[language], path: `/${language}` }))}
               >
                 <FormField
                   control={form.control}

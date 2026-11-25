@@ -6,6 +6,7 @@ import { PencilIcon, PlusIcon, SearchXIcon, TagIcon, Trash2Icon } from "lucide-r
 import { toast } from "sonner";
 
 import { useTableState } from "@/hooks/use-table-state";
+import { inLocale } from "@/lib/localized";
 import { useAdminI18n } from "@/components/admin/AdminI18nProvider";
 import { DataTable, type DataTableColumn } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
@@ -54,7 +55,7 @@ export function CategoriesListView() {
         className: "min-w-56",
         cell: (category) => (
           <Link href={editHref(category)} className="grid rounded-md leading-tight outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/40">
-            <span className="font-medium">{category.name[locale]}</span>
+            <span className="font-medium">{inLocale(category.name, locale)}</span>
             <span className="font-mono text-xs text-muted-foreground">{category.slug}</span>
           </Link>
         ),
@@ -79,7 +80,7 @@ export function CategoriesListView() {
         className: "w-12 text-right",
         cell: (category) => (
           <RowActions
-            label={fmt(t.shell.actions.actionsFor, { name: category.name[locale] })}
+            label={fmt(t.shell.actions.actionsFor, { name: inLocale(category.name, locale) })}
             actions={[
               { label: t.shell.actions.edit, icon: PencilIcon, href: editHref(category) },
               { label: t.shell.actions.delete, icon: Trash2Icon, destructive: true, separated: true, onSelect: () => setToDelete(category) },
@@ -129,13 +130,13 @@ export function CategoriesListView() {
         onOpenChange={(open) => !open && setToDelete(null)}
         variant="destructive"
         title={c.remove.title}
-        description={rich(c.remove.text, { name: <span className="font-medium text-foreground">{toDelete?.name[locale]}</span> })}
+        description={rich(c.remove.text, { name: <span className="font-medium text-foreground">{(toDelete ? inLocale(toDelete.name, locale) : undefined)}</span> })}
         confirmLabel={c.remove.confirm}
         onConfirm={async () => {
           if (!toDelete) return;
           try {
             await categoriesApi.remove(toDelete.id);
-            toast.success(c.remove.deleted, { description: toDelete.name[locale] });
+            toast.success(c.remove.deleted, { description: inLocale(toDelete.name, locale) });
             list.reload();
           } catch (error) {
             toast.error(c.remove.failed, { description: error instanceof Error && error.message ? error.message : t.shell.toasts.tryAgain });

@@ -13,11 +13,13 @@ import {
   SettingsIcon,
   TagsIcon,
   UsersIcon,
+  MapPinIcon,
+  MessageSquareIcon,
   type LucideIcon,
 } from "lucide-react";
 
 /** Keys of `t.shell.nav`: menu labels and breadcrumb segments. */
-export type NavKey = "dashboard" | "products" | "categories" | "news" | "certificates" | "content" | "vacancies" | "applications" | "users" | "settings";
+export type NavKey = "dashboard" | "products" | "categories" | "distributors" | "messages" | "news" | "certificates" | "content" | "vacancies" | "applications" | "users" | "settings";
 
 export interface NavItem {
   key: NavKey;
@@ -45,7 +47,9 @@ export const adminNavigation: NavGroup[] = [
       { key: "categories", href: "/admin/categories", icon: TagsIcon, permission: "products.read" },
       { key: "news", href: "/admin/news", icon: NewspaperIcon, permission: "news.read" },
       { key: "certificates", href: "/admin/certificates", icon: AwardIcon, permission: "certificates.read" },
+      { key: "distributors", href: "/admin/distributors", icon: MapPinIcon, permission: "content.edit" },
       { key: "content", href: "/admin/content", icon: FilePenLineIcon, permission: "content.edit" },
+      { key: "messages", href: "/admin/messages", icon: MessageSquareIcon, permission: "content.edit" },
     ],
   },
   {
@@ -76,5 +80,5 @@ export function isNavItemActive(pathname: string, href: string) {
 }
 
 /** Path segments that have a page of their own, with their breadcrumb label in `t.shell.nav`. */
-export const NAV_SEGMENTS = ["admin", "dashboard", "products", "categories", "news", "certificates", "content", "vacancies", "applications", "users", "settings", "create", "edit"] as const;
+export const NAV_SEGMENTS = ["admin", "dashboard", "products", "categories", "distributors", "messages", "news", "certificates", "content", "vacancies", "applications", "users", "settings", "create", "edit"] as const;
 export type NavSegment = (typeof NAV_SEGMENTS)[number];

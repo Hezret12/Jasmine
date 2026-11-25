@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 
 import { baseMetadata, baseViewport } from "@/lib/seo";
 
 import { getAdminI18n } from "@/i18n/admin/server";
 import { requireStaffPage } from "@/server/auth";
+import { ADMIN_PATH_HEADER, safeAdminPath } from "@/server/auth/paths";
 import { AdminI18nProvider } from "@/components/admin/AdminI18nProvider";
 import { AdminUserProvider } from "@/components/admin/AdminUserProvider";
 import { AdminMain } from "@/components/admin/AdminMain";
@@ -25,7 +27,7 @@ export const viewport: Viewport = baseViewport;
  * re-render on client navigation, so every page and action checks again.
  */
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const user = await requireStaffPage();
+  const user = await requireStaffPage(safeAdminPath((await headers()).get(ADMIN_PATH_HEADER)));
   const staff = { name: user.name, email: user.email, username: user.username, role: user.role };
   const { locale, intl, t } = await getAdminI18n();
 

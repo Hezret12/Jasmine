@@ -81,6 +81,7 @@ export function CertificateShowcase({ certificates, locale, labels }: Certificat
                 <CertificateThumb
                   file={certificate.file}
                   sizes="(min-width: 1024px) 220px, (min-width: 640px) 34vw, 60vw"
+                  alt={`${certificate.code} — ${certificate.name[locale]}`}
                   className="h-[84%] w-auto rotate-[-1.5deg] shadow-xl transition-transform duration-500 group-hover:scale-[1.04] group-hover:rotate-0"
                 />
                 <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground shadow-md">

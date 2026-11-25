@@ -46,12 +46,13 @@ export function PhotoHero({ image, imageAlt, children, imageClassName, className
       <div className="container-page grid w-full items-center gap-8 py-10 pb-24 sm:gap-10 sm:py-12 sm:pb-28 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-16 lg:pb-32">
         <div className="max-w-2xl">{children}</div>
 
-        <div className="relative aspect-[4/3] animate-rise overflow-hidden rounded-[1.25rem] bg-muted shadow-2xl ring-1 ring-[var(--hero-line)] [--d:300] sm:aspect-[16/9] sm:rounded-[1.5rem] lg:aspect-[5/4]">
+        <div className="relative aspect-[4/3] animate-settle overflow-hidden rounded-[1.25rem] bg-muted shadow-2xl ring-1 ring-[var(--hero-line)] sm:aspect-[16/9] sm:rounded-[1.5rem] lg:aspect-[5/4]">
           <Image
             src={image}
             alt={imageAlt}
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 1280px) 580px, (min-width: 1024px) 46vw, 100vw"
             className={cn("animate-hero-image object-cover", imageClassName)}
           />

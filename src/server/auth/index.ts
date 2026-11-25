@@ -6,9 +6,11 @@
 import "server-only";
 
 import { cache } from "react";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
+import { defaultLocale, isLocale, LOCALE_COOKIE } from "@/i18n/config";
+import { homeForRole } from "@/lib/auth-routes";
 import { db } from "@/server/db";
 import { createAuth } from "@/server/auth/config";
 import { isStaffRole, type Role } from "@/server/auth/permissions";
@@ -33,10 +35,17 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
 
 export class UnauthorizedError extends Error {}
 
-/** For admin pages: staff only. Everyone else goes to the sign-in screen. */
+/**
+ * For admin pages: staff only. Signed-out visitors go to the sign-in screen; a
+ * signed-in customer goes to their own account page, never into the admin.
+ */
 export async function requireStaffPage(next = "/admin/dashboard") {
   const user = await getCurrentUser();
-  if (!user || !isStaffRole(user.role)) redirect(`/login?next=${encodeURIComponent(next)}`);
+  if (!user) redirect(`/login?next=${encodeURIComponent(next)}`);
+  if (!isStaffRole(user.role)) {
+    const saved = (await cookies()).get(LOCALE_COOKIE)?.value;
+    redirect(homeForRole(user.role, saved && isLocale(saved) ? saved : defaultLocale));
+  }
   return user;
 }
 

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { LogOutIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { authClient } from "@/lib/auth-client";
+import { signOutQuietly } from "@/lib/session-hint";
 import { Spinner } from "@/components/ui/spinner";
 
 interface SignOutButtonProps {
@@ -26,7 +26,7 @@ export function SignOutButton({ label, pendingLabel, redirectTo, className }: Si
       disabled={pending}
       onClick={async () => {
         setPending(true);
-        await authClient.signOut();
+        await signOutQuietly();
         router.replace(redirectTo);
         router.refresh();
       }}

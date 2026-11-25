@@ -8,6 +8,8 @@ import { asc, desc, eq, type SQL } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { unstable_cache } from "next/cache";
 
+import { withTurkmenFallback } from "@/lib/localized";
+
 import { APP_TIMEZONE } from "@/lib/constants";
 import { db } from "@/server/db";
 import { certificate, media } from "@/server/db/schema";
@@ -64,8 +66,9 @@ export async function loadCertificates({
 
 /** Published certificates by standard, newest of each first. Cached until they change in the admin. */
 export const getPublicCertificates = unstable_cache(
-  () => loadCertificates({ where: eq(certificate.status, "published"), orderBy: [asc(certificate.code), desc(certificate.issuedAt)] }),
-  ["certificates:published"],
+  async () =>
+    withTurkmenFallback(await loadCertificates({ where: eq(certificate.status, "published"), orderBy: [asc(certificate.code), desc(certificate.issuedAt)] })),
+  ["certificates:published:v2"],
   { tags: [CERTIFICATES_TAG] },
 );
 

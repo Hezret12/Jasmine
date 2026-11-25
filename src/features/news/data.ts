@@ -7,6 +7,8 @@ import "server-only";
 import { and, asc, desc, eq, inArray, type SQL } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 
+import { withTurkmenFallback } from "@/lib/localized";
+
 import { db } from "@/server/db";
 import { news, newsImage } from "@/server/db/schema";
 import { mediaByIds, mediaUrl } from "@/server/media";
@@ -54,13 +56,13 @@ export async function loadArticles({ where, orderBy = [desc(news.publishedAt), d
 }
 
 /** Published articles, newest first. Cached until news change in the admin. */
-export const getNewsArticles = unstable_cache(() => loadArticles({ where: eq(news.status, "published") }), ["news:published"], {
+export const getNewsArticles = unstable_cache(async () => withTurkmenFallback(await loadArticles({ where: eq(news.status, "published") })), ["news:published:v2"], {
   tags: [NEWS_TAG],
 });
 
 export const getNewsArticle = unstable_cache(
   async (slug: string): Promise<NewsArticle | undefined> =>
-    (await loadArticles({ where: and(eq(news.slug, slug), eq(news.status, "published")), limit: 1 }))[0],
-  ["news:article"],
+    withTurkmenFallback((await loadArticles({ where: and(eq(news.slug, slug), eq(news.status, "published")), limit: 1 }))[0]),
+  ["news:article:v2"],
   { tags: [NEWS_TAG] },
 );

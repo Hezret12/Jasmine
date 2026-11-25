@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { optionalTranslation } from "@/lib/optional-translation";
+
 import type { AdminDictionary } from "@/i18n/admin/dictionaries";
 import { PUBLISH_STATUSES } from "@/lib/publish-status";
 
@@ -13,7 +15,7 @@ const file = z.object({
   previewUrl: z.string().optional(),
 });
 
-/** Admin certificate form, with messages in the admin's language. Name and description are required in every language of the site. */
+/** Admin certificate form, with messages in the admin's language. Turkmen name and description are required, Russian and English optional. */
 export function createCertificateFormSchema(m: AdminDictionary["certificates"]["validation"]) {
   const name = z.string().trim().min(3, m.name).max(120, m.nameLong);
   const description = z.string().trim().min(10, m.description).max(300, m.descriptionLong);
@@ -26,12 +28,12 @@ export function createCertificateFormSchema(m: AdminDictionary["certificates"]["
       issuedAt: z.string().regex(isoDate, m.issuedAt),
       noExpiry: z.boolean(),
       expiresAt: z.string(),
-      nameRu: name,
+      nameRu: optionalTranslation(name),
       nameTk: name,
-      nameEn: name,
-      descriptionRu: description,
+      nameEn: optionalTranslation(name),
+      descriptionRu: optionalTranslation(description),
       descriptionTk: description,
-      descriptionEn: description,
+      descriptionEn: optionalTranslation(description),
       file: file.nullable().refine((value) => Boolean(value), m.file),
       status: z.enum(PUBLISH_STATUSES, { error: m.status }),
     })

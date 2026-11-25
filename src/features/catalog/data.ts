@@ -7,6 +7,8 @@ import "server-only";
 import { asc, eq, inArray, type SQL } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 
+import { withTurkmenFallback } from "@/lib/localized";
+
 import { db } from "@/server/db";
 import { product, productCategory, productSize } from "@/server/db/schema";
 import { mediaByIds, mediaUrl } from "@/server/media";
@@ -80,7 +82,7 @@ export async function loadFlavors({ where, orderBy = [asc(product.sortOrder), as
 
 /** Published products in catalog order. Cached until a product changes in the admin; bump the key
  * suffix when the shape of `Flavor` changes, so a cache kept from an older build is not reused. */
-export const getFlavors = unstable_cache(() => loadFlavors({ where: eq(product.status, "published") }), ["catalog:published:v2"], {
+export const getFlavors = unstable_cache(async () => withTurkmenFallback(await loadFlavors({ where: eq(product.status, "published") })), ["catalog:published:v3"], {
   tags: [CATALOG_TAG],
 });
 
